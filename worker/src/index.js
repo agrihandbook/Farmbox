@@ -47,6 +47,8 @@ const COMMON = [
   { n: 'Spider mites', k: 'Pest', s: 'Fine pale or yellow speckling (stippling) on the leaf, tiny moving dots and fine webbing on the underside', a: 'Check the underside with a hand lens, raise humidity, remove badly affected leaves, use a labelled miticide only if needed' },
   { n: 'Thrips', k: 'Pest', s: 'Silvery or pale streaks and speckles, tiny black specks of excreta, distorted young leaves and flowers', a: 'Blue sticky traps, check flowers and young leaves, remove weeds around the crop' },
   { n: 'Whitefly', k: 'Pest', s: 'Tiny white flying insects under the leaves, sticky honeydew, black sooty mould, yellow mottling', a: 'Yellow sticky traps, check undersides, control weeds' },
+  { n: 'Leaf curl virus', k: 'Disease', s: 'Young leaves small, crinkled, puckered or curled, often with yellowing or vein thickening, shortened internodes and a bushy stunted plant; spread by whitefly', a: 'No cure: remove and destroy infected plants early, control whitefly, use virus-free seedlings raised under insect net' },
+  { n: 'Mosaic virus', k: 'Disease', s: 'Light and dark green or yellow patches (mosaic) on young leaves, raised blisters, puckering and distortion, stunted growth; spread by aphids, thrips or hands and tools', a: 'No cure: remove infected plants, control aphids and thrips, wash hands and tools between plants, use clean seed' },
   { n: 'Aphids', k: 'Pest', s: 'Clusters of small soft insects on young shoots and leaf undersides, curled leaves, sticky honeydew', a: 'Check young shoots, encourage natural enemies, remove heavily infested tips' },
 ];
 function withCommon(list) {
@@ -61,15 +63,15 @@ function clean(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').tr
 /* field rules that separate look-alike problems on particular crops */
 const FIELD_RULES = [
   { when: /chil+i|capsicum|pepper|paprika|bell/i, rule: [
-    'Field rule for chilli and capsicum (the leaf curl complex, called murda):',
-    '  - leaves curling UPWARD (boat-shaped), with silvery or bronze scarring and tiny black specks on the underside, scarred flowers: thrips;',
-    '  - leaves curling DOWNWARD (inverted boat), thick, leathery and brittle, with a narrow strap-like tip and copper or bronze sheen on the underside: mites (yellow or broad mite);',
-    '  - small, crinkled, puckered leaves with yellow mosaic or vein clearing, shortened internodes and a bushy stunted plant, often with whitefly present: chilli leaf curl virus;',
-    '  - mixed signs are common; name the one the photo supports most and mention the other.',
+    'Field rule for chilli and capsicum (the leaf curl complex, called murda). Check in this order:',
+    '  1. VIRUS FIRST: light and dark green or yellow mosaic patches, raised blisters or puckering between the veins, crinkled or shrunken young leaves bunched at the growing tip, stunting. Any of these means a virus (mosaic virus, or leaf curl virus when leaves are small and curled with yellowing), whatever the direction of curl;',
+    '  2. thrips: leaves curling UPWARD (boat-shaped) with silvery or bronze scarring and tiny black specks on the underside, scarred flowers, and NO mosaic or blistering;',
+    '  3. mites (yellow or broad mite): leaves curling DOWNWARD, thick, glossy, leathery and brittle with a narrow strap-like tip and copper sheen underneath, and NO mosaic or blistering;',
+    '  4. mixed signs are common; name the one the photo supports most and mention the other. Puckered, blistered or mosaic young leaves should never be put down to mites alone.',
   ] },
   { when: /tomato|brinjal|eggplant|aubergine/i, rule: [
     'Field rule for tomato and brinjal:',
-    '  - upward rolling of young leaves with yellow margins and stunting, whitefly present: leaf curl virus;',
+    '  - upward rolling of young leaves with yellow margins and stunting, whitefly present: leaf curl virus; mosaic, blistering or fern-like narrow leaves: mosaic virus;',
     '  - silvery patches and distorted young leaves: thrips; fine yellow stippling and webbing: spider mites.',
   ] },
   { when: /cucumber|melon|gourd|pumpkin|squash|cucurbit|watermelon/i, rule: [
