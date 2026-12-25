@@ -36,25 +36,52 @@ function splitDataUrl(s) {
   return m ? { mime: m[1], data: m[2] } : null;
 }
 
+/* added to every crop's list when missing, so nutrient, salt and small sucking-pest problems can be named */
+const COMMON = [
+  { n: 'Potassium deficiency', k: 'Disorder', s: 'Yellowing that starts at the leaf edges and tips of older leaves, later turning brown and dry; a pale or scorched rim', a: 'Check the soil test or the feed recipe for potassium and correct it; in grow bags or hydroponics check feed and drain EC' },
+  { n: 'Salt or high EC burn', k: 'Disorder', s: 'Dry pale or brown leaf margins and tips, often on many leaves at once, worse in heat or after heavy feeding', a: 'Measure feed and drain EC, lower the feed strength, increase the drain or leach the medium' },
+  { n: 'Calcium deficiency', k: 'Disorder', s: 'Young leaves cupped, distorted or with burnt edges; blossom-end rot on fruit', a: 'Keep watering even, check calcium in the feed or soil, avoid high EC' },
+  { n: 'Magnesium deficiency', k: 'Disorder', s: 'Yellowing between the veins of older leaves while the veins stay green', a: 'Check magnesium in the feed or soil test and correct it' },
+  { n: 'Nitrogen deficiency', k: 'Disorder', s: 'Even pale green to yellow colour on older leaves first, slow growth', a: 'Check the nitrogen dose against the crop stage' },
+  { n: 'Iron deficiency', k: 'Disorder', s: 'Yellowing between the veins of the youngest leaves, veins stay green', a: 'Check the pH of the feed or soil; high pH locks iron out' },
+  { n: 'Spider mites', k: 'Pest', s: 'Fine pale or yellow speckling (stippling) on the leaf, tiny moving dots and fine webbing on the underside', a: 'Check the underside with a hand lens, raise humidity, remove badly affected leaves, use a labelled miticide only if needed' },
+  { n: 'Thrips', k: 'Pest', s: 'Silvery or pale streaks and speckles, tiny black specks of excreta, distorted young leaves and flowers', a: 'Blue sticky traps, check flowers and young leaves, remove weeds around the crop' },
+  { n: 'Whitefly', k: 'Pest', s: 'Tiny white flying insects under the leaves, sticky honeydew, black sooty mould, yellow mottling', a: 'Yellow sticky traps, check undersides, control weeds' },
+  { n: 'Aphids', k: 'Pest', s: 'Clusters of small soft insects on young shoots and leaf undersides, curled leaves, sticky honeydew', a: 'Check young shoots, encourage natural enemies, remove heavily infested tips' },
+];
+function withCommon(list) {
+  const key = v => String(v || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  const have = list.map(c => key(c.n));
+  const extra = COMMON.filter(c => { const k = key(c.n), root = k.split(' ')[0]; return !have.some(h => h === k || (root.length > 4 && h.includes(root))); });
+  return list.concat(extra);
+}
+
 function clean(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }
 
 function buildPrompt(item, part, symptoms, candidates) {
   const list = candidates.map((c, i) => `${i + 1}. ${c.n} [${c.k}] - signs: ${c.s}`).join('\n');
   return [
-    'You are an experienced plant protection specialist advising Indian farmers.',
+    'You are an experienced plant protection and crop nutrition specialist advising Indian farmers.',
     `Crop or enterprise: ${item || 'not given'}.`,
     part ? `Part of the plant shown: ${part}.` : 'The farmer did not say which part is shown.',
     symptoms.length ? `Signs the farmer ticked: ${symptoms.join('; ')}.` : '',
-    'Look carefully at every photo. Describe only what is actually visible: colour, shape and pattern of spots or lesions, insects or their eggs, webbing, frass, wilting, deformity, and where on the part it appears.',
-    'Then compare with this list of problems known for this crop:',
+    'Look carefully at every photo, the way a field officer would, and check each of these in turn:',
+    '  1. leaf edges and tips: any yellow, pale, brown or dry rim, even a thin one;',
+    '  2. colour of the leaf blade and between the veins: even, mottled, yellow between green veins;',
+    '  3. small marks: fine pale speckles or stippling, spots, rings, holes, tunnels, powdery or downy growth;',
+    '  4. insects, eggs, webbing, honeydew or black specks, especially on the underside;',
+    '  5. shape: curling, cupping, crinkling, wilting, distortion of young growth.',
+    'Then compare what you saw with this list of problems:',
     list,
     'Rules:',
-    '- Choose at most 3 problems from the list, best first, and only when the visible signs support them. Give each one by its number in the list (field id) and its name.',
-    '- confidence is "high" only when the signs are distinctive and clearly visible; "medium" when likely but other causes fit; "low" when it is a weak possibility.',
+    '- Early and mild problems matter most to farmers. If any of the signs above is visible, do not call the plant healthy: list the closest problems with low or medium confidence and say the signs are mild.',
+    '- Call the plant healthy (no matches) only when the leaves are evenly coloured to the edge, with no speckling, spots, insects or distortion.',
+    '- Choose at most 3 problems from the list, best first. Give each by its number in the list (field id) and its name, with a severity of mild, moderate or severe.',
+    '- confidence is "high" only when the signs are distinctive and clearly visible; "medium" when likely but other causes fit; "low" when it is a possibility worth checking.',
+    '- In seen, say exactly what you saw and where (for example: thin pale yellow rim along the leaf margin; scattered pale specks on the upper surface).',
     '- If the photos are blurred, too far, too dark, or do not show the problem, say so in quality and return no matches rather than guessing.',
-    '- If what you see is clearly a problem that is not in the list, put its common name in guess and explain briefly in note.',
-    '- If the plant looks healthy, return no matches and say so in note.',
-    '- Do not recommend chemicals or doses. Keep note under 60 words, plain English.',
+    '- If what you see is clearly a problem that is not in the list, put its common name in guess.',
+    '- In note, in plain English under 70 words, say what to check next to confirm (for example: look at the underside with a hand lens; measure feed and drain EC). Do not give chemical names or doses.',
   ].filter(Boolean).join('\n');
 }
 
@@ -71,6 +98,7 @@ const SCHEMA = {
           id: { type: 'INTEGER' },
           name: { type: 'STRING' },
           confidence: { type: 'STRING', enum: ['high', 'medium', 'low'] },
+          severity: { type: 'STRING', enum: ['mild', 'moderate', 'severe'] },
           seen: { type: 'STRING' },
         },
         required: ['id', 'name', 'confidence', 'seen'],
@@ -124,9 +152,9 @@ async function identify(req, env, headers) {
   const item = clean(body.item, 80);
   const part = clean(body.part, 40);
   const symptoms = (Array.isArray(body.symptoms) ? body.symptoms : []).slice(0, 20).map(s => clean(s, 80)).filter(Boolean);
-  const candidates = (Array.isArray(body.candidates) ? body.candidates : []).slice(0, 60).map(c => ({
+  const candidates = withCommon((Array.isArray(body.candidates) ? body.candidates : []).slice(0, 60).map(c => ({
     n: clean(c && c.n, 80), k: clean(c && c.k, 20), s: clean(c && c.s, 400), a: clean(c && c.a, 400),
-  })).filter(c => c.n);
+  })).filter(c => c.n));
 
   const parts = [{ text: buildPrompt(item, part, symptoms, candidates) }]
     .concat(images.map(d => ({ inline_data: { mime_type: d.mime, data: d.data } })));
@@ -166,7 +194,7 @@ async function identify(req, env, headers) {
   const matches = (result.matches || []).slice(0, 3).map(m => {
     const c = pick(m);
     if (!c || seenIds.has(c.n)) return null; seenIds.add(c.n);
-    return c ? { n: c.n, k: c.k, s: c.s, a: c.a, confidence: m.confidence, seen: clean(m.seen, 300) } : null;
+    return { n: c.n, k: c.k, s: c.s, a: c.a, confidence: m.confidence, severity: m.severity || '', seen: clean(m.seen, 300) };
   }).filter(Boolean);
   return reply({
     ok: true, matches,
