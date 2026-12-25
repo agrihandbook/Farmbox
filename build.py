@@ -33,7 +33,20 @@ body=swap(body," h+='<div class=\"fbx-note\">'+shown+' shown.</div></div>';",
 body=swap(body," if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();return}",
  " if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-dir')){var sb=body.querySelector('[data-act=\"gsearch2\"]');if(sb)sb.scrollIntoView({block:'center'})}return}",GUIDES)
 
-# 3. add the fixes layer at the end of the page content
+# 3. Your farms: every farm gets Edit and Delete (Remove used to appear only with two or more farms)
+body=swap(body,"(list.length>1?'<button class=\"fbx-btn ghost sm\" data-act=\"fdel\" data-v=\"'+e.id+'\">Remove</button>':'')",
+ "'<button class=\"fbx-btn ghost sm\" data-act=\"fedit\" data-v=\"'+e.id+'\">Edit</button><button class=\"fbx-btn ghost sm\" data-act=\"fdel\" data-v=\"'+e.id+'\">Delete</button>'")
+body=swap(body,"Remove this setup and everything in it?</span><button class=\"fbx-btn sm\" data-act=\"fdelok\" data-v=\"'+e.id+'\">Yes, remove</button>",
+ "Delete this farm and everything in it?</span><button class=\"fbx-btn sm\" data-act=\"fdelok\" data-v=\"'+e.id+'\">Yes, delete</button>")
+body=swap(body," bits.push(f.item?(f.item+(f.variant?' '+f.variant:'')):'Not set up yet');\n",
+ " bits.push(f.item?(f.item+(f.variant?' '+f.variant:'')):'Not set up yet');\n if(f.br&&!f.done)bits.push('unfinished');\n")
+# deleting the last farm leaves an empty list instead of a blank "Untitled setup"
+body=swap(body,"   var nx=S.farms[0];\n   if(!nx){nx=farmNewEntry(null);S.farms=[nx]}\n   S.active=nx.id;farmApply(nx);\n",
+ "   var nx=S.farms[0];\n   if(nx){S.active=nx.id;farmApply(nx)}\n   else{S.active='';F=fBlank();fSave();S.units=[];S.budgets=[];S.expenses=[];S.incomes=[];S.items=[];S.moves=[];S.unitSkip=false}\n")
+# 4. step navigation, Skip, delete unfinished setup: runs inside the app so it can use the app's own state
+body=swap(body,"\nload();render();\n})();","\n"+rd('src/core-patch.js')+"\nload();render();\n})();")
+
+# 5. add the fixes layer at the end of the page content
 body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'
 open(os.path.join(here,'blogger-paste.html'),'w',encoding='utf8').write(body)
 

@@ -25,11 +25,11 @@ for(const t of ['dash','setup','units','budget','expenses','income','guides','pr
 }
 await page.click('.fbx-tab[data-t="guides"]');await page.waitForTimeout(300);
 R.chips=await page.$$eval('[data-act="gseg"].fbx-pill',b=>b.map(x=>x.textContent).join(' | '));
-R.dirRows=await page.$$eval('.fbx-dir',b=>b.length);
+R.dirRows=await page.$$eval('.fbx-pickbox[data-for="gseg"] option',o=>o.length-1);
 await page.fill('[data-act="gsearch2"]','tomato');await page.waitForTimeout(300);
 R.searchAll=await page.$$eval('#fbxBody .fbx-opt strong',e=>e.map(x=>x.textContent));
 await page.fill('[data-act="gsearch2"]','');await page.waitForTimeout(300);
-await page.click('.fbx-dir');await page.waitForTimeout(300);
+await page.selectOption('.fbx-pickbox[data-for="gseg"] select',{index:1});await page.waitForTimeout(300);
 R.afterShowAll=await page.evaluate(()=>({items:document.querySelectorAll('#fbxBody .fbx-opt').length,active:(document.querySelector('.fbx-pill.on')||{}).textContent}));
 await page.screenshot({path:SHOTS+'v2-guides-showall.png'});
 // budget entry, then backup -> clear -> restore
