@@ -13,9 +13,10 @@ so users can keep a copy or move to another device.
 - `blogger-paste.html`  same app for pasting into the Blogger page (HTML view).
 - `farmbox-standalone.html`  same app as one plain file, no install or offline support.
 - `original/blogger-page-body.html`  content of the live Blogger page on 24 Dec 2026, kept for rollback.
-- `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `manifest.webmanifest`, `sw.js`, icons.
+- `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `core-patch.js`, `manifest.webmanifest`, `sw.js`, icons.
 - `build.py`  builds all outputs from `original/` and `src/`. Run `python3 build.py` after any change.
 - `test/make_pw_test.py`  writes a Playwright script that checks both builds on a 390 x 844 phone screen.
+- `test/make_ux_test.py`, `test/make_r3_test.py`  measure scrolling, and test the setup flow on phone and desktop.
 
 ## Changes from the Blogger version
 1. Phone layout uses the full screen width, with a shorter header.
@@ -27,6 +28,15 @@ so users can keep a copy or move to another device.
 7. Less scrolling on phones: branch and crop choices in two columns, Back and Continue stay on screen in
    Farm setup, form fields two per row, budget planner amounts beside their labels, Crop guides opens on a
    list of groups, guide filters on one scrolling line, and an empty dashboard hides cards that would only show zeros.
+
+8. Farm setup steps are buttons: go back to any earlier step, or forward to any step already reached.
+9. Skip on the optional steps (variety type, location, land, seed and variety). Branch, sub-branch and crop stay required.
+10. Delete an unfinished setup from the setup flow or from an "Unfinished setup" card on the dashboard,
+    which also has Continue and Edit from the start. Every farm in "Your farms" has Edit and Delete.
+11. Lists longer than 8 choices (branches, crops, guide groups, guide items) are dropdowns, on phone and desktop.
+12. Desktop: dashboard cards in two columns, budget planner and forms in columns, short option lists in a grid.
+
+The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
 Saved farm data keeps the same storage keys, so it stays compatible.
 

@@ -3416,6 +3416,7 @@ function farmDay(t){
 function farmMeta(e){
  var f=e.f||{},bits=[];
  bits.push(f.item?(f.item+(f.variant?' '+f.variant:'')):'Not set up yet');
+ if(f.br&&!f.done)bits.push('unfinished');
  var a=parseFloat(f.area)||0;
  if(a)bits.push(a+(a===1?' acre':' acres'));
  if(f.district)bits.push(f.district);
@@ -3472,9 +3473,9 @@ function farmsCard(){
   h+='<div class="fbx-farmmain"><input class="fbx-namein" data-act="fname" data-id="'+e.id+'" value="'+esc(e.name||'')+'" placeholder="Name this farm" aria-label="Name for this farm">';
   h+='<div class="fbx-meta">'+esc(farmMeta(e))+(on?' &middot; <b>open now</b>':'')+'</div></div>';
   if(ask){
-   h+='<div class="fbx-flex"><span class="fbx-hint" style="margin:0">Remove this setup and everything in it?</span><button class="fbx-btn sm" data-act="fdelok" data-v="'+e.id+'">Yes, remove</button><button class="fbx-btn ghost sm" data-act="fdelno">Keep it</button></div>';
+   h+='<div class="fbx-flex"><span class="fbx-hint" style="margin:0">Delete this farm and everything in it?</span><button class="fbx-btn sm" data-act="fdelok" data-v="'+e.id+'">Yes, delete</button><button class="fbx-btn ghost sm" data-act="fdelno">Keep it</button></div>';
   }else{
-   h+='<div class="fbx-flex">'+(on?'':'<button class="fbx-btn ghost sm" data-act="fopen" data-v="'+e.id+'">Open</button>')+(list.length>1?'<button class="fbx-btn ghost sm" data-act="fdel" data-v="'+e.id+'">Remove</button>':'')+'</div>';
+   h+='<div class="fbx-flex">'+(on?'':'<button class="fbx-btn ghost sm" data-act="fopen" data-v="'+e.id+'">Open</button>')+'<button class="fbx-btn ghost sm" data-act="fedit" data-v="'+e.id+'">Edit</button><button class="fbx-btn ghost sm" data-act="fdel" data-v="'+e.id+'">Delete</button>'+'</div>';
   }
   h+='</div>';
  });
@@ -3537,8 +3538,8 @@ root.addEventListener('click',function(ev){
   S.farms=(S.farms||[]).filter(function(x){return x.id!==v});
   if(S.active===v){
    var nx=S.farms[0];
-   if(!nx){nx=farmNewEntry(null);S.farms=[nx]}
-   S.active=nx.id;farmApply(nx);
+   if(nx){S.active=nx.id;farmApply(nx)}
+   else{S.active='';F=fBlank();fSave();S.units=[];S.budgets=[];S.expenses=[];S.incomes=[];S.items=[];S.moves=[];S.unitSkip=false}
   }
   S.ui.fdel='';save();render();toast('Setup removed');return;
  }
@@ -4580,6 +4581,83 @@ root.addEventListener('change',function(ev){
 });
 
 
+/* ===== Farm Box round 3 (inside the app): step chips you can click, Skip on optional steps,
+   delete an unfinished setup, and an "Unfinished setup" card on the dashboard ===== */
+var OPTIONAL_STEPS={'var':1,loc:1,land:1,pick:1};
+function draftOpen(){return !!(F.br&&!F.done)}
+function draftConfirm(){return !!(S.ui&&S.ui.draftDel)}
+function draftAsk(on){S.ui=S.ui||{};S.ui.draftDel=on?1:0}
+function draftDelete(){
+ var e=farmById(S.active);
+ if(e&&!(e.f&&e.f.done))S.farms=(S.farms||[]).filter(function(x){return x.id!==e.id});
+ var nx=(S.farms||[])[0];
+ if(nx){S.active=nx.id;farmApply(nx)}
+ else{S.active='';F=fBlank();fSave()}
+ draftAsk(false);save();
+}
+function draftConfirmRow(){
+ return '<div class="fbx-draft-ask"><span>Delete this unfinished setup? Anything already entered for it is removed too.</span>'+
+  '<button class="fbx-btn sm" data-act="sdelok">Yes, delete</button><button class="fbx-btn ghost sm" data-act="sdelno">Keep it</button></div>';
+}
+
+var _setupView=VIEWS.setup;
+VIEWS.setup=function(){
+ var h=_setupView();
+ if(!curSeg()&&!curBr())return h;
+ var steps=stepList();
+ F.reach=Math.min(Math.max(F.reach||0,F.step),steps.length-1);
+ /* step chips: earlier steps, and later ones already reached, open with a click */
+ h=h.replace(/<div class="fbx-st([^"]*)"><i>(\d+)<\/i>([^<]*)<\/div>/g,function(m,cls,n,label){
+  var i=+n-1,go=i!==F.step&&i<=F.reach;
+  return '<button type="button" class="fbx-st'+cls+(go?' fbx-st-go':'')+'"'+(go?' data-act="sjump" data-v="'+i+'" title="Go to '+label+'"':' disabled')+'><i>'+n+'</i>'+label+'</button>';
+ });
+ var k=steps[F.step];
+ var skip=OPTIONAL_STEPS[k]?'<button class="fbx-btn ghost fbx-skip" data-act="sskip">'+(F.step>=steps.length-1?'Skip and save':'Skip')+'</button>':'';
+ h=h.replace('<div class="fbx-wzfoot"><button class="fbx-back" data-act="sback">&larr; Back</button>',
+  '<div class="fbx-wzfoot"><button class="fbx-back" data-act="sback">&larr; Back</button><span class="fbx-wzgap"></span>'+skip);
+ if(!F.done){
+  var del=draftConfirm()?draftConfirmRow():'<button class="fbx-linkbtn" data-act="sdel">Delete this setup</button>';
+  h=h.replace('<p class="fbx-saved">','<div class="fbx-draftbar">'+del+'</div><p class="fbx-saved">');
+ }
+ return h;
+};
+
+var _dashView=VIEWS.dash;
+VIEWS.dash=function(){
+ var h=_dashView();
+ if(!draftOpen())return h;
+ var steps=stepList(),st=Math.min(F.step,steps.length-1);
+ var c='<div class="fbx-card fbx-draft"><p class="fbx-eyebrow">Unfinished setup</p>'+
+  '<h3 class="fbx-h2" style="margin:3px 0 2px">'+esc((F.name||'').trim()||farmDefaultName(F))+'</h3>'+
+  '<p class="fbx-hint" style="margin:0 0 10px">'+esc(summaryLine())+' Next: step '+(st+1)+' of '+steps.length+', '+esc(stepLabel(steps[st],st))+'.</p>';
+ c+=draftConfirm()?draftConfirmRow():'<div class="fbx-flex fbx-draft-btns"><button class="fbx-btn sm" data-act="dcont">Continue</button><button class="fbx-btn ghost sm" data-act="dedit">Edit from the start</button><button class="fbx-btn ghost sm" data-act="sdel">Delete</button></div>';
+ c+='</div>';
+ return c+h;
+};
+
+root.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act]');if(!t)return;
+ var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
+ /* a new choice early on changes the steps after it, so they have to be visited again */
+ if(a==='sbr'||a==='sseg'||a==='sitem'||a==='svar'||a==='sreset'){F.reach=F.step;fSave();if(tab==='setup')render();return}
+ if(a==='sjump'){var i=+v,sl=stepList();if(i>=0&&i<sl.length&&i<=(F.reach||0)){F.step=i;fSave();render();var c=body.querySelector('.fbx-prog');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})}return}
+ if(a==='sskip'){
+  var steps=stepList(),k=steps[F.step];
+  if(!OPTIONAL_STEPS[k])return;
+  if(F.step>=steps.length-1){F.done=true;fSave();farmCommit();tab='dash';render();toast('Farm saved');return}
+  F.step++;F.reach=Math.max(F.reach||0,F.step);fSave();render();return;
+ }
+ if(a==='sdel'){draftAsk(true);render();return}
+ if(a==='sdelno'){draftAsk(false);render();return}
+ if(a==='sdelok'){draftDelete();tab='dash';render();toast('Setup deleted');return}
+ if(a==='dcont'){tab='setup';render();window.scrollTo(0,0);return}
+ if(a==='dedit'){F.step=0;fSave();tab='setup';render();window.scrollTo(0,0);return}
+ if(a==='fedit'){
+  if(v&&v!==S.active){farmStash();var e=farmById(v);if(!e)return;S.active=e.id;farmApply(e);save()}
+  F.step=0;fSave();tab='setup';render();window.scrollTo(0,0);return;
+ }
+});
+
 load();render();
 })();
 
@@ -4662,11 +4740,75 @@ load();render();
 /* overflow:hidden on the app box stopped the tab row and the setup footer from sticking; clip keeps the rounded corners without that */
 #fbx{overflow:visible!important}
 @supports (overflow:clip){#fbx{overflow:clip!important}}
+
+/* ===== round 3: dropdowns, clickable steps, skip, unfinished setup, desktop layout ===== */
+#fbx .fbx-pick-hidden{display:none!important}
+#fbx .fbx-pickbox{margin:10px 0 4px;grid-column:1/-1}
+#fbx .fbx-pickbox label{display:block;font-size:12px;font-weight:600;color:#43544b;margin-bottom:5px}
+#fbx .fbx-picksel{width:100%;box-sizing:border-box;padding:11px 12px;font-size:15px;border:1px solid #cfcdbf;border-radius:11px;background:#fff;color:#14211b}
+#fbx .fbx-picksel:focus{outline:2px solid #c8973f;outline-offset:1px}
+#fbx .fbx-pickinfo{margin:6px 2px 0;font-size:12.5px;color:#6b7a72;line-height:1.45}
+/* step chips are buttons now */
+#fbx button.fbx-st{font-family:inherit;cursor:default}
+#fbx button.fbx-st.fbx-st-go{cursor:pointer}
+#fbx button.fbx-st.fbx-st-go:hover{border-color:#14352a;color:#14352a}
+#fbx button.fbx-st.fbx-st-go:focus-visible{outline:2px solid #c8973f;outline-offset:2px}
+#fbx button.fbx-st[disabled]:not(.on){opacity:.75}
+#fbx .fbx-prog{flex-wrap:wrap!important;overflow:visible!important}
+/* footer: Back on the left, Skip and Continue on the right */
+#fbx .fbx-wzgap{flex:1}
+#fbx .fbx-wzfoot .fbx-skip{margin-right:2px}
+/* delete the unfinished setup */
+#fbx .fbx-draftbar{display:flex;justify-content:flex-end;margin:-4px 0 2px}
+#fbx .fbx-linkbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:12.5px;color:#9c3a29;cursor:pointer;text-decoration:underline}
+#fbx .fbx-draft-ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding:10px 12px;border:1px solid #f0d2cb;background:#fdf4f2;border-radius:11px;font-size:13px;color:#5c2a20;box-sizing:border-box}
+#fbx .fbx-draft-ask span{flex:1 1 220px}
+#fbx .fbx-draft{border-left:4px solid #c8973f}
+#fbx .fbx-draft-btns{flex-wrap:wrap;gap:8px}
+/* with an unfinished setup the dashboard leads with it; the getting-started block repeats it */
+#fbxBody:has(> .fbx-draft) > .fbx-cta,#fbxBody:has(> .fbx-draft) > .fbx-steps3,#fbxBody:has(> .fbx-draft) > p.fbx-eyebrow:first-of-type{display:none}
+@media(max-width:600px){
+ #fbx .fbx-wzfoot .fbx-btn{padding-left:14px;padding-right:14px}
+ #fbx .fbx-prog{gap:5px}
+ #fbx button.fbx-st{padding:4px 9px 4px 4px;font-size:11px}
+}
+/* desktop and tablet */
+@media(min-width:601px){
+ /* short option lists in columns instead of one long column */
+ #fbx .fbx-card:has(> .fbx-opt:not(.fbx-pick-hidden)){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:stretch}
+ #fbx .fbx-card:has(> .fbx-opt:not(.fbx-pick-hidden)) > :not(.fbx-opt){grid-column:1/-1}
+ #fbx .fbx-card:has(> .fbx-opt:not(.fbx-pick-hidden)) > .fbx-opt{margin:0}
+ #fbx .fbx-pickbox{max-width:560px}
+ /* dashboard cards side by side */
+ #fbx[data-tab="dash"] .fbx-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+ #fbx[data-tab="dash"] .fbx-body > *{margin:0!important}
+ #fbx[data-tab="dash"] .fbx-body > .fbx-cta,#fbx[data-tab="dash"] .fbx-body > .fbx-draft,#fbx[data-tab="dash"] .fbx-body > .fbx-stats,#fbx[data-tab="dash"] .fbx-body > p.fbx-eyebrow{grid-column:1/-1}
+ /* the budget planner and long forms in two columns */
+ #fbx .fbx-kv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #fbx .fbx-kvrow{flex-wrap:nowrap}
+ #fbx .fbx-kvrow label{flex:1 1 auto}
+ #fbx .fbx-kvrow input{flex:0 0 120px;width:120px}
+ #fbx .fbx-kvrow .fbx-hint{display:none}
+ #fbx form .fbx-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+ #fbx form .fbx-grid .fbx-f:has([name="desc"]){grid-column:span 2}
+ /* guide directory in columns */
+ #fbx .fbx-card:has(> .fbx-dir:not(.fbx-pick-hidden)){display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:10px}
+ #fbx .fbx-card:has(> .fbx-dir:not(.fbx-pick-hidden)) > :not(.fbx-dir){grid-column:1/-1}
+}
+/* Your farms: Edit and Delete side by side, not full-width stacked */
+#fbx .fbx-farmrow > .fbx-flex{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;width:auto}
+#fbx .fbx-farmrow > .fbx-flex > .fbx-btn{width:auto;flex:0 0 auto}
+@media(max-width:600px){#fbx .fbx-farmrow{gap:8px}}
+/* desktop dashboard: the plant protection card takes the full row, so no half-empty row */
+@media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-card:has(> .fbx-flex > .fbx-flex > [data-v="protect"]){grid-column:1/-1}}
+/* while a setup is unfinished, its card replaces the "Your farm" card, which would repeat it */
+#fbxBody:has(> .fbx-draft) > .fbx-card:has(#fbxPlanTitle){display:none}
 </style>
 <script>
 (function(){
 /* ===== tab row: fade edges while there are hidden tabs, keep the open tab in view ===== */
 var tabs=document.getElementById('fbxTabs');
+var app0=document.getElementById('fbx');
 if(tabs){
  /* a side fades only while a tab is actually cut off on that side */
  var edges=function(){
@@ -4702,6 +4844,65 @@ function tidyDash(){
  });
 }
 if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,{childList:true});tidyDash()}
+
+/* ===== long choice lists become a dropdown (phone and desktop) =====
+   The app still renders its buttons; they are hidden and the dropdown clicks the chosen one,
+   so every choice keeps going through the app's own handlers. */
+var PICK_ACTS={sbr:'branch',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
+var PICK_MIN=9;
+function pickWord(act,first){
+ if(act==='sitem'){var h=fbody&&fbody.querySelector('h3');var m=h&&/^Which\s+(\w+)/.exec(h.textContent);return m?m[1].toLowerCase():'one'}
+ return PICK_ACTS[act];
+}
+function optText(btn){
+ var st=btn.querySelector('strong'),sm=btn.querySelector('small');
+ var name=(st?st.textContent:btn.childNodes[0]&&btn.childNodes[0].textContent||btn.textContent).trim();
+ var extra='';
+ if(btn.classList.contains('fbx-dir')){var sp=btn.querySelector('span');extra=sp?sp.textContent.replace(/[^\d]/g,''):'';return name+(extra?' ('+extra+')':'')}
+ if(sm){extra=sm.textContent.trim();var cnt=/\u00b7\s*(\d+)\s+\w+\s*$/.exec(extra);if(cnt)return name+' ('+cnt[1]+')'}
+ return name;
+}
+function enhanceLists(){
+ if(!fbody)return;
+ Object.keys(PICK_ACTS).forEach(function(act){
+  var btns=[].filter.call(fbody.querySelectorAll('button[data-act="'+act+'"]'),function(b){return (b.classList.contains('fbx-opt')||b.classList.contains('fbx-dir'))&&!b.closest('.fbx-pickwrap')});
+  if(btns.length<PICK_MIN)return;
+  var parent=btns[0].parentNode;
+  btns=btns.filter(function(b){return b.parentNode===parent});
+  if(btns.length<PICK_MIN||parent.querySelector(':scope > .fbx-pickbox[data-for="'+act+'"]'))return;
+  var sel=document.createElement('select');sel.className='fbx-picksel';
+  var word=pickWord(act);
+  var o0=document.createElement('option');o0.value='';o0.textContent='Choose '+(/^[aeiou]/i.test(word)?'an ':'a ')+word;sel.appendChild(o0);
+  var group=null,current=-1,hide=[];
+  [].forEach.call(parent.children,function(el){
+   var nx=el.nextElementSibling,nx2=nx&&nx.matches('p.fbx-hint')?nx.nextElementSibling:null;
+   if(el.matches('p.fbx-eyebrow')&&(btns.indexOf(nx)>=0||btns.indexOf(nx2)>=0)){
+    group=document.createElement('optgroup');group.label=el.textContent.replace(/\s*\u00b7\s*\d+\s*$/,'');sel.appendChild(group);hide.push(el);return;
+   }
+   if(el.matches('p.fbx-hint')&&btns.indexOf(el.nextElementSibling)>=0&&el.previousElementSibling&&el.previousElementSibling.matches('p.fbx-eyebrow')){hide.push(el);return}
+   var i=btns.indexOf(el);if(i<0)return;
+   var o=document.createElement('option');o.value=String(i);o.textContent=optText(el);
+   if(el.classList.contains('on')){o.selected=true;current=i}
+   (group||sel).appendChild(o);hide.push(el);
+  });
+  hide.forEach(function(el){el.classList.add('fbx-pick-hidden')});
+  var box=document.createElement('div');box.className='fbx-f fbx-pickbox';box.setAttribute('data-for',act);
+  var lab=document.createElement('label');lab.textContent=o0.textContent.replace(/^Choose/,'Pick');
+  box.appendChild(lab);box.appendChild(sel);
+  /* details of the current choice, so nothing the cards showed is lost */
+  var info=document.createElement('p');info.className='fbx-pickinfo';
+  function showInfo(i){var b=btns[i],sm=b&&b.querySelector('small');info.textContent=sm?sm.textContent.trim():'';info.style.display=info.textContent?'':'none'}
+  showInfo(current);
+  box.appendChild(info);
+  parent.insertBefore(box,btns[0].previousElementSibling&&btns[0].previousElementSibling.classList.contains('fbx-pick-hidden')?btns[0].previousElementSibling:btns[0]);
+  sel.addEventListener('change',function(){var i=+sel.value;if(sel.value===''||!btns[i])return;showInfo(i);btns[i].click()});
+ });
+}
+if(fbody&&window.MutationObserver){new MutationObserver(function(){enhanceLists()}).observe(fbody,{childList:true});enhanceLists()}
+
+/* the open tab is mirrored on the app box so the layout can differ by tab */
+if(tabs&&app0){var markTab=function(){var on=tabs.querySelector('.fbx-tab.on');if(on)app0.setAttribute('data-tab',on.getAttribute('data-t'))};markTab();
+ if(window.MutationObserver)new MutationObserver(markTab).observe(tabs,{attributes:true,subtree:true,attributeFilter:['class']})}
 
 /* ===== backup and restore of the farm data kept in this browser ===== */
 var KEYS=['agrihandbook_farmbox_v1','agrihandbook_farmbox_seg_v2'];

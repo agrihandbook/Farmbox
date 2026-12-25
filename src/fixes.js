@@ -1,6 +1,7 @@
 (function(){
 /* ===== tab row: fade edges while there are hidden tabs, keep the open tab in view ===== */
 var tabs=document.getElementById('fbxTabs');
+var app0=document.getElementById('fbx');
 if(tabs){
  /* a side fades only while a tab is actually cut off on that side */
  var edges=function(){
@@ -36,6 +37,65 @@ function tidyDash(){
  });
 }
 if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,{childList:true});tidyDash()}
+
+/* ===== long choice lists become a dropdown (phone and desktop) =====
+   The app still renders its buttons; they are hidden and the dropdown clicks the chosen one,
+   so every choice keeps going through the app's own handlers. */
+var PICK_ACTS={sbr:'branch',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
+var PICK_MIN=9;
+function pickWord(act,first){
+ if(act==='sitem'){var h=fbody&&fbody.querySelector('h3');var m=h&&/^Which\s+(\w+)/.exec(h.textContent);return m?m[1].toLowerCase():'one'}
+ return PICK_ACTS[act];
+}
+function optText(btn){
+ var st=btn.querySelector('strong'),sm=btn.querySelector('small');
+ var name=(st?st.textContent:btn.childNodes[0]&&btn.childNodes[0].textContent||btn.textContent).trim();
+ var extra='';
+ if(btn.classList.contains('fbx-dir')){var sp=btn.querySelector('span');extra=sp?sp.textContent.replace(/[^\d]/g,''):'';return name+(extra?' ('+extra+')':'')}
+ if(sm){extra=sm.textContent.trim();var cnt=/\u00b7\s*(\d+)\s+\w+\s*$/.exec(extra);if(cnt)return name+' ('+cnt[1]+')'}
+ return name;
+}
+function enhanceLists(){
+ if(!fbody)return;
+ Object.keys(PICK_ACTS).forEach(function(act){
+  var btns=[].filter.call(fbody.querySelectorAll('button[data-act="'+act+'"]'),function(b){return (b.classList.contains('fbx-opt')||b.classList.contains('fbx-dir'))&&!b.closest('.fbx-pickwrap')});
+  if(btns.length<PICK_MIN)return;
+  var parent=btns[0].parentNode;
+  btns=btns.filter(function(b){return b.parentNode===parent});
+  if(btns.length<PICK_MIN||parent.querySelector(':scope > .fbx-pickbox[data-for="'+act+'"]'))return;
+  var sel=document.createElement('select');sel.className='fbx-picksel';
+  var word=pickWord(act);
+  var o0=document.createElement('option');o0.value='';o0.textContent='Choose '+(/^[aeiou]/i.test(word)?'an ':'a ')+word;sel.appendChild(o0);
+  var group=null,current=-1,hide=[];
+  [].forEach.call(parent.children,function(el){
+   var nx=el.nextElementSibling,nx2=nx&&nx.matches('p.fbx-hint')?nx.nextElementSibling:null;
+   if(el.matches('p.fbx-eyebrow')&&(btns.indexOf(nx)>=0||btns.indexOf(nx2)>=0)){
+    group=document.createElement('optgroup');group.label=el.textContent.replace(/\s*\u00b7\s*\d+\s*$/,'');sel.appendChild(group);hide.push(el);return;
+   }
+   if(el.matches('p.fbx-hint')&&btns.indexOf(el.nextElementSibling)>=0&&el.previousElementSibling&&el.previousElementSibling.matches('p.fbx-eyebrow')){hide.push(el);return}
+   var i=btns.indexOf(el);if(i<0)return;
+   var o=document.createElement('option');o.value=String(i);o.textContent=optText(el);
+   if(el.classList.contains('on')){o.selected=true;current=i}
+   (group||sel).appendChild(o);hide.push(el);
+  });
+  hide.forEach(function(el){el.classList.add('fbx-pick-hidden')});
+  var box=document.createElement('div');box.className='fbx-f fbx-pickbox';box.setAttribute('data-for',act);
+  var lab=document.createElement('label');lab.textContent=o0.textContent.replace(/^Choose/,'Pick');
+  box.appendChild(lab);box.appendChild(sel);
+  /* details of the current choice, so nothing the cards showed is lost */
+  var info=document.createElement('p');info.className='fbx-pickinfo';
+  function showInfo(i){var b=btns[i],sm=b&&b.querySelector('small');info.textContent=sm?sm.textContent.trim():'';info.style.display=info.textContent?'':'none'}
+  showInfo(current);
+  box.appendChild(info);
+  parent.insertBefore(box,btns[0].previousElementSibling&&btns[0].previousElementSibling.classList.contains('fbx-pick-hidden')?btns[0].previousElementSibling:btns[0]);
+  sel.addEventListener('change',function(){var i=+sel.value;if(sel.value===''||!btns[i])return;showInfo(i);btns[i].click()});
+ });
+}
+if(fbody&&window.MutationObserver){new MutationObserver(function(){enhanceLists()}).observe(fbody,{childList:true});enhanceLists()}
+
+/* the open tab is mirrored on the app box so the layout can differ by tab */
+if(tabs&&app0){var markTab=function(){var on=tabs.querySelector('.fbx-tab.on');if(on)app0.setAttribute('data-tab',on.getAttribute('data-t'))};markTab();
+ if(window.MutationObserver)new MutationObserver(markTab).observe(tabs,{attributes:true,subtree:true,attributeFilter:['class']})}
 
 /* ===== backup and restore of the farm data kept in this browser ===== */
 var KEYS=['agrihandbook_farmbox_v1','agrihandbook_farmbox_seg_v2'];
