@@ -37,13 +37,14 @@ so users can keep a copy or move to another device.
 12. Desktop: dashboard cards in two columns, budget planner and forms in columns, short option lists in a grid.
 
 13. Several farms: every unit, budget line, expense, sale and stock item belongs to the open farm.
-    Every farm section (Dashboard, Farm setup, Units, Budget, Expenses, Income, Stock, Cost per kg) starts with
+    Farm setup, Units, Budget, Expenses, Income, Stock and Cost per kg start with
     a Farm menu to switch farm, compare all farms or set up a new one. The header shows the open farm's name.
     Data tabs ask for a farm first when none is saved.
 14. AgriHandbook logo from the website: the full lockup in the top bar, the mark on the Farm Box badge,
     the site's own favicon and iPhone icon, and app icons drawn from the same mark (`src/logo-*.svg`).
 15. Workbench (top of Crop guides, and the Workbench button on the dashboard) holds every section for the open farm:
-    cultivation guide, plant protection, units, budget, expenses, income, stock and cost per kg, with the farm menu.
+    cultivation guide, plant protection, units, budget, expenses, income, stock and cost per kg.
+    The Dashboard and the Workbench have no farm menu; switch farm with Open in "Your farms" or a section's menu.
 16. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
