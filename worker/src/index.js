@@ -92,7 +92,11 @@ async function askGemini(env, model, parts) {
     }),
   });
   const text = await res.text();
-  if (!res.ok) { const e = new Error(`gemini ${res.status}`); e.status = res.status; e.detail = text.slice(0, 300); throw e; }
+  if (!res.ok) {
+    const e = new Error(`gemini ${res.status}`); e.status = res.status;
+    try { const j = JSON.parse(text); e.detail = clean(j && j.error && (j.error.status + ': ' + j.error.message), 240); } catch { e.detail = clean(text, 240); }
+    throw e;
+  }
   const data = JSON.parse(text);
   const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
   return JSON.parse(out);
@@ -125,14 +129,15 @@ async function identify(req, env, headers) {
     .concat(images.map(d => ({ inline_data: { mime_type: d.mime, data: d.data } })));
 
   const models = (env.GEMINI_MODELS || 'gemini-flash-latest').split(',').map(s => s.trim()).filter(Boolean);
-  let result = null, used = '', lastErr = null;
+  let result = null, used = '';
+  const tried = [];
   for (const m of models) {
     try { result = await askGemini(env, m, parts); used = m; break; }
-    catch (e) { lastErr = e; if (e.status && e.status < 500 && ![400, 403, 404, 429].includes(e.status)) break; }
+    catch (e) { tried.push({ model: m, status: e.status || 0, why: e.detail || e.message }); }
   }
   if (!result) {
-    console.log('gemini failed', lastErr && lastErr.status, lastErr && lastErr.detail);
-    return reply({ ok: false, error: 'reader unavailable' }, 502, headers);
+    console.log('gemini failed', JSON.stringify(tried));
+    return reply({ ok: false, error: 'reader unavailable', tried }, 502, headers);
   }
 
   const byName = new Map(candidates.map(c => [c.n.toLowerCase(), c]));
