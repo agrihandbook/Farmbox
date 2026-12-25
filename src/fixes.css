@@ -188,3 +188,13 @@
 /* in the workbench the crop is the farm's, so the crop picker and "change crop" are not needed */
 #fbx .fbx-wb-protect > .fbx-card:first-child,#fbx .fbx-wb-protect [data-act="ppclear"]{display:none}
 #fbx .fbx-wb-protect .fbx-card:has(> .fbx-f > [data-act="ppsearch"]){display:none}
+
+/* ===== round 8: links to AgriHandbook ===== */
+#fbx .fbx-related{border-left:4px solid #c8973f}
+#fbx .fbx-related-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#fbx .fbx-related-list a{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #e4e2d7;border-radius:11px;background:#fff;text-decoration:none;color:#14211b}
+#fbx .fbx-related-list a:hover{border-color:#14352a;background:#fbfaf5}
+#fbx .fbx-related-tag{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#2b7a52;background:#eef3ee;border-radius:999px;padding:3px 8px;white-space:nowrap}
+#fbx .fbx-related-t{flex:1 1 auto;font-size:13.5px;font-weight:600;line-height:1.35}
+#fbx .fbx-related-go{flex:0 0 auto;color:#6b7a72}
+@media(min-width:601px){#fbx .fbx-related-list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}#fbx[data-tab="dash"] .fbx-body > .fbx-related{grid-column:1/-1}}

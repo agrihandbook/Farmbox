@@ -293,3 +293,82 @@ root.addEventListener('click',function(ev){
  if(a==='ppextradel'){var i=+v;PPT.extra=(PPT.extra||[]).filter(function(x,j){return j!==i});PPT.ai=null;render();return}
  if(a==='ppdrop'||a==='ppclear'||a==='ppick'){PPT.extra=[];PPT.part='';if(a!=='ppdrop')return;render();return}
 });
+
+/* ===== round 8: links to AgriHandbook posts and calculators where they help =====
+   The list of posts and pages is read from the site's feed once a day (so new posts show up without an app
+   update), with a copy built into the app for first use and offline. */
+var SITE='https://www.agrihandbook.com';
+var LINKS_KEY='agrihandbook_links_v1';
+var LINKS=(function(){try{var c=JSON.parse(localStorage.getItem(LINKS_KEY)||'null');if(c&&c.list&&c.list.length)return c.list}catch(e){}return LINKS_SNAPSHOT})();
+(function refreshLinks(){
+ try{var c=JSON.parse(localStorage.getItem(LINKS_KEY)||'null');if(c&&c.at&&Date.now()-c.at<864e5)return}catch(e){}
+ var got={},need=2;
+ function take(kind){return function(d){
+  try{(d.feed.entry||[]).forEach(function(x){var u=(x.link||[]).filter(function(l){return l.rel==='alternate'})[0];if(!u)return;
+   got[u.href]={t:x.title.$t,u:u.href.replace(SITE,''),l:(x.category||[]).map(function(c){return c.term}),k:kind}})}catch(e){}
+  if(--need)return;
+  var list=Object.keys(got).map(function(k){return got[k]});
+  if(list.length>20){LINKS=list;try{localStorage.setItem(LINKS_KEY,JSON.stringify({at:Date.now(),list:list}))}catch(e){};var c=body.querySelector('.fbx-related');if(c)placeRelated()}
+ }}
+ ['posts','pages'].forEach(function(kind){
+  var cb='__fbxLinks_'+kind;window[cb]=take(kind==='posts'?'post':'page');
+  var sc=document.createElement('script');sc.async=true;sc.src=SITE+'/feeds/'+kind+'/summary?alt=json-in-script&max-results=500&callback='+cb;
+  document.head.appendChild(sc);
+ });
+})();
+
+var CROP_ALIASES={paddy:['rice'],rice:['paddy'],chickpea:['gram','bengal gram'],gram:['chickpea'],'bengal gram':['chickpea','gram'],capsicum:['bell pepper'],'bell pepper':['capsicum'],brinjal:['eggplant'],soybean:['soyabean'],soyabean:['soybean'],chilli:['chili','hot pepper'],'napier grass':['napier'],'hybrid napier':['napier']};
+function cropWords(name){
+ var n=String(name||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim();if(!n)return [];
+ var w=[n],first=n.split(' ')[0];
+ if(first.length>3&&first!==n)w.push(first);
+ (CROP_ALIASES[n]||CROP_ALIASES[first]||[]).forEach(function(a){w.push(a)});
+ return w;
+}
+function hasWord(t,w){return new RegExp('(^|[^a-z])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)','i').test(t)}
+function linkFind(re){return LINKS.filter(function(x){return re.test(x.t)})}
+function soilless(){return /hydro|soilless|coco|substrate|nft|dwc|vertical|cea/i.test([F.system,F.br,F.seg,(curSeg()||{}).name].join(' '))}
+function cropLinks(crop){
+ var w=cropWords(crop);if(!w.length)return {guide:[],mandi:[]};
+ var m=function(x){return w.some(function(v){return hasWord(x.t,v)})};
+ var guide=LINKS.filter(function(x){return x.k==='post'&&m(x)&&/profit|cultivation|guide|farming/i.test(x.t)});
+ /* soil and soilless guides for the same crop: the one that fits the farm first */
+ guide.sort(function(a,b){var h=soilless(),ha=/hydropon|soilless|vertical/i.test(a.t),hb=/hydropon|soilless|vertical/i.test(b.t);return (h?(hb-ha):(ha-hb))});
+ var mandi=LINKS.filter(function(x){return m(x)&&/prices today/i.test(x.t)});
+ return {guide:guide,mandi:mandi};
+}
+function relatedFor(where,crop){
+ var c=cropLinks(crop),out=[],add=function(list,tag){(list||[]).forEach(function(x){if(x&&!out.some(function(o){return o.u===x.u}))out.push({t:x.t,u:x.u,tag:tag})})};
+ var calc=function(re){return linkFind(re)};
+ var mandiHub=calc(/^mandi prices today/i),schemes=calc(/government schemes and subsidy/i),fert=calc(/fertili[sz]er application/i),pop=calc(/plant population (and spacing )?calculator/i),
+     popRec=calc(/recommended plant populations/i),orchard=calc(/orchard planting systems/i),drip=calc(/drip irrigation subsidy calculator/i),kcc=calc(/kisan credit card/i),
+     pmfby=calc(/fasal bima/i),hydroCalc=calc(/hydroponic nutrient calculator/i),ec=calc(/feed ec|drain ec/i),hydroMgmt=calc(/nutrient management in hydroponics/i),
+     protectPage=calc(/^plant protection:/i),hire=calc(/custom hiring centre/i);
+ var fruit=/fruit|pomology|orchard|plantation/i.test([F.br,F.seg,(curSeg()||{}).name].join(' '));
+ var hydro=soilless();
+ if(where==='dash'){add(c.guide.slice(0,1),'Crop guide');add(c.mandi,'Mandi prices');add(schemes,'Schemes');if(!c.mandi.length)add(mandiHub,'Mandi prices')}
+ else if(where==='setup'){add(pop,'Calculator');add(popRec,'Guide');if(fruit)add(orchard,'Guide');add(c.guide.slice(0,1),'Crop guide')}
+ else if(where==='units'){add(c.guide.slice(0,1),'Crop guide');add(pop,'Calculator');if(hydro)add(calc(/what hydroponics really costs/i),'Guide')}
+ else if(where==='budget'){add(c.guide.slice(0,2),'Cost and profit');add(hydro?hydroCalc:fert,'Calculator');add(drip,'Subsidy');add(kcc,'Credit');add(schemes,'Schemes')}
+ else if(where==='expenses'||where==='stock'){add(c.guide.slice(0,1),'Cost and profit');add(hydro?hydroCalc:fert,'Calculator');if(hydro)add(ec,'Guide');add(hire,'Machinery')}
+ else if(where==='income'||where==='cost'){add(c.mandi,'Mandi prices');add(mandiHub,'Mandi prices');add(c.guide.slice(0,1),'Cost and profit');add(pmfby,'Insurance')}
+ else if(where==='protect'){add(hydro?ec:fert,hydro?'Guide':'Deficiency symptoms');if(hydro)add(hydroMgmt,'Guide');add(protectPage,'Reference');add(c.guide.slice(0,1),'Crop guide');add(pmfby,'Crop insurance')}
+ else if(where==='guide'){add(c.guide.slice(0,2),'Crop guide');add(pop,'Calculator');add(hydro?hydroCalc:fert,'Calculator');add(c.mandi,'Mandi prices')}
+ return out.slice(0,5);
+}
+function relatedCard(){
+ var where=tab,crop=(curItem()||{}).n||'';
+ if(tab==='guides'){if(!curItem())return '';where=WSEC}
+ if(tab==='protect'||(tab==='guides'&&WSEC==='protect'))crop=PPT.item||crop;
+ if(where==='setup'&&!(F.br))return '';
+ if(!{dash:1,setup:1,units:1,budget:1,expenses:1,income:1,stock:1,cost:1,protect:1,guide:1}[where])return '';
+ var list=relatedFor(where,crop);if(!list.length)return '';
+ return '<div class="fbx-card fbx-related"><p class="fbx-eyebrow">On AgriHandbook</p><h3 class="fbx-h2" style="margin:2px 0 8px">Read and calculate'+(crop?' for '+esc(crop):'')+'</h3><ul class="fbx-related-list">'+
+  list.map(function(x){return '<li><a href="'+esc(SITE+x.u)+'" target="_blank" rel="noopener"><span class="fbx-related-tag">'+esc(x.tag)+'</span><span class="fbx-related-t">'+esc(x.t.split(':')[0])+'</span><span class="fbx-related-go" aria-hidden="true">\u2197</span></a></li>'}).join('')+'</ul></div>';
+}
+function placeRelated(){
+ var old=body.querySelector('.fbx-related');if(old)old.remove();
+ var h=relatedCard();if(h)body.insertAdjacentHTML('beforeend',h);
+}
+var _renderWithLinks=render;
+render=function(){_renderWithLinks();placeRelated()};
