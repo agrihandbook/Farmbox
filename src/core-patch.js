@@ -197,3 +197,99 @@ root.addEventListener('click',function(ev){
  if(a==='farmopen'){switchFarm(v);return}
  if(a==='wsec'){var nv=body.querySelector('.fbx-wb-nav');if(nv&&nv.getBoundingClientRect().top<0)nv.scrollIntoView({block:'start'});return}
 });
+
+/* ===== round 7: photo diagnosis through our own reader, up to 3 photos, the affected part,
+   and the workbench's plant protection uses the full diagnosis tool ===== */
+var PHOTO_API='https://farmbox-photo.ramesha-prasanna1994.workers.dev/identify';
+var PHOTO_MAX=3;
+var PARTS=['Leaf','Underside of leaf','Stem or branch','Fruit or pod','Flower','Root or base','Whole plant'];
+PPT.extra=PPT.extra||[];PPT.part=PPT.part||'';
+function pptPhotos(){return [PPT.photo].concat(PPT.extra||[]).filter(Boolean).slice(0,PHOTO_MAX)}
+function pptSymLabels(){var on=PPT.sym||[];return SYMS.filter(function(s){return on.indexOf(s[0])>=0}).map(function(s){return s[1]})}
+
+pptRead=function(){
+ var prof=ppProf(PPT.item);
+ if(!PPT.photo||!prof||PPT.reading)return;
+ PPT.reading=true;PPT.aiErr='';render();
+ var finish=function(ok,data,msg){
+  PPT.reading=false;
+  if(ok)PPT.ai=data;
+  else{PPT.ai=null;PPT.aiErr=msg||'The photo reader did not answer. Press Read the photo again in a minute, or tick the signs below for the matches.'}
+  render();
+ };
+ var cands=pptCandidates(prof);
+ var send=function(url,payload,ms,cb){
+  var x=new XMLHttpRequest();x.open('POST',url,true);x.setRequestHeader('content-type','application/json');x.timeout=ms;
+  x.onload=function(){var d=null;try{d=JSON.parse(x.responseText||'{}')}catch(e){}cb(x.status,d)};
+  x.onerror=function(){cb(0,null)};x.ontimeout=function(){cb(-1,null)};
+  x.send(JSON.stringify(payload));
+ };
+ var legacy=function(){
+  /* the earlier Base44 reader stays as a backup while the new one beds in */
+  send(PP_API,{image:PPT.photo,item:PPT.item,candidates:cands},60000,function(st,d){
+   if(st===200&&d&&d.ok)finish(true,{matches:d.matches||[],guess:d.guess||'',note:d.note||''});
+   else finish(false,null,st===0?'The photo reader could not be reached. Check the connection and press Read the photo again.':null);
+  });
+ };
+ send(PHOTO_API,{images:pptPhotos(),item:PPT.item,part:PPT.part,symptoms:pptSymLabels(),candidates:cands},65000,function(st,d){
+  if(st===200&&d&&d.ok){finish(true,{matches:d.matches||[],guess:d.guess||'',note:d.note||'',observed:d.observed||'',quality:d.quality||''});return}
+  if(st===429&&d&&d.error){finish(false,null,'You have sent a lot of photos in a short time. Wait a few minutes and try again.');return}
+  if(st===413){finish(false,null,'The photos are too large. Try fewer or smaller photos.');return}
+  legacy();
+ });
+};
+
+/* the photo card: extra photos, the affected part, and what the reader saw */
+var _protectView=VIEWS.protect;
+VIEWS.protect=function(){
+ var h=_protectView();
+ if(!PPT.item)return h;
+ var tip='<p class="fbx-hint fbx-phototip">For the best reading: a sharp close-up in daylight, the problem filling most of the photo. Add the underside of the leaf or the whole plant as extra photos.</p>';
+ h=h.replace('<div class="fbx-f"><label>Upload a photo of the affected part</label>',tip+'<div class="fbx-f"><label>Upload a photo of the affected part</label>');
+ if(!PPT.photo)return h;
+ var at=h.indexOf('alt="the photo you uploaded"');if(at<0)return h;
+ var end=h.indexOf('</div>',at)+6;
+ var extra=(PPT.extra||[]).map(function(src,i){return '<div class="fbx-thumb"><img src="'+src+'" alt="extra photo '+(i+2)+'"><button type="button" class="fbx-thumb-x" data-act="ppextradel" data-v="'+i+'" aria-label="Remove this photo">\u00d7</button></div>'}).join('');
+ var more=pptPhotos().length<PHOTO_MAX?'<label class="fbx-thumb fbx-thumb-add"><input type="file" accept="image/*" data-act="ppphoto2"><span>+ Add photo</span></label>':'';
+ var parts='<div class="fbx-f fbx-partpick"><label>Which part is shown?</label><select data-act="pppart"><option value="">Choose the part</option>'+PARTS.map(function(p){return '<option'+(PPT.part===p?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'</select></div>';
+ h=h.slice(0,end)+'<div class="fbx-thumbs">'+extra+more+'</div><p class="fbx-hint" style="margin:4px 0 8px">'+pptPhotos().length+' of '+PHOTO_MAX+' photos.</p>'+parts+h.slice(end);
+ h=h.replace('<p class="fbx-hint" style="margin:2px 0 0">The photo is sent to the plant protection reader, which names the closest problems below. It is not saved and not shown to anyone.</p>',
+  '<p class="fbx-hint" style="margin:2px 0 0">The photos, the crop, the part and the signs you tick are sent to Google Gemini, which compares them with the problems listed for this crop. Farm Box does not keep the photos.</p>');
+ if(PPT.ai&&PPT.ai.observed)h=h.replace('<p class="fbx-eyebrow">From your photo</p>','<p class="fbx-eyebrow">From your photo</p><p class="fbx-observed"><b>What the reader saw:</b> '+esc(PPT.ai.observed)+'</p>');
+ return h;
+};
+
+/* the workbench's plant protection section opens the full tool on the farm's crop */
+var _wbBench=guideWorkbench;
+guideWorkbench=function(){
+ if(WSEC==='protect'){
+  var it=curItem();
+  if(it&&ppProf(it.n)){
+   if(PPT.item!==it.n){PPT.item=it.n;PPT.sym=[];PPT.photo='';PPT.extra=[];PPT.ai=null;PPT.aiErr='';pptSave()}
+   var h=_wbBench();
+   var cut=h.indexOf('<div class="fbx-wb-body">');
+   return (cut>=0?h.slice(0,cut):h)+'<div class="fbx-wb-body fbx-wb-protect">'+VIEWS.protect()+'</div>';
+  }
+ }
+ return _wbBench();
+};
+
+root.addEventListener('change',function(ev){
+ var t=ev.target,a=t.getAttribute&&t.getAttribute('data-act');
+ if(a==='pppart'){PPT.part=t.value;return}
+ if(a==='ppphoto2'){
+  var f=t.files&&t.files[0];if(!f)return;
+  if(pptPhotos().length>=PHOTO_MAX){toast('Three photos is the limit');return}
+  toast('Preparing the photo');
+  pptShrink(f,function(url){
+   if(!url){toast('That file could not be read. Try a jpg or png photo.');return}
+   PPT.extra=(PPT.extra||[]).concat([url]).slice(0,PHOTO_MAX-1);PPT.ai=null;PPT.aiErr='';render();toast('Photo added');
+  });
+ }
+});
+root.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act]');if(!t)return;
+ var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
+ if(a==='ppextradel'){var i=+v;PPT.extra=(PPT.extra||[]).filter(function(x,j){return j!==i});PPT.ai=null;render();return}
+ if(a==='ppdrop'||a==='ppclear'||a==='ppick'){PPT.extra=[];PPT.part='';if(a!=='ppdrop')return;render();return}
+});

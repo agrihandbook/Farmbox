@@ -173,3 +173,18 @@
  #fbx .fbx-wb-nav::-webkit-scrollbar{display:none}
  #fbx .fbx-wb-tab{flex:0 0 auto;padding:7px 12px;font-size:12.5px}
 }
+
+/* ===== round 7: photo diagnosis ===== */
+#fbx img[alt="the photo you uploaded"]{max-height:280px;width:auto;max-width:100%;object-fit:contain;display:block}
+#fbx .fbx-phototip{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#faf8f1;border:1px solid #ece8d8}
+#fbx .fbx-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+#fbx .fbx-thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid #e4e2d7;background:#fff;flex:0 0 auto}
+#fbx .fbx-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#fbx .fbx-thumb-x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,42,33,.85);color:#fff;font-size:15px;line-height:24px;cursor:pointer;padding:0}
+#fbx .fbx-thumb-add{display:flex;align-items:center;justify-content:center;border-style:dashed;cursor:pointer;color:#14352a;font-size:12.5px;font-weight:600;text-align:center}
+#fbx .fbx-thumb-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#fbx .fbx-partpick{max-width:320px;margin:4px 0 10px}
+#fbx .fbx-observed{margin:6px 0 8px;font-size:13px;line-height:1.55;color:#2c3b33}
+/* in the workbench the crop is the farm's, so the crop picker and "change crop" are not needed */
+#fbx .fbx-wb-protect > .fbx-card:first-child,#fbx .fbx-wb-protect [data-act="ppclear"]{display:none}
+#fbx .fbx-wb-protect .fbx-card:has(> .fbx-f > [data-act="ppsearch"]){display:none}
