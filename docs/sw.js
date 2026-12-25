@@ -1,6 +1,6 @@
 /* Farm Box offline support. Bump VERSION when the app files change. */
-var VERSION='farmbox-v4';
-var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+var VERSION='farmbox-v6';
+var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon-32.png','./apple-touch-180.png'];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
 });

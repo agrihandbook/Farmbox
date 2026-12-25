@@ -7,8 +7,9 @@
 <meta name="description" content="Farm Box by AgriHandbook: set up your farm, add production units, plan the budget, track expenses and income, and see cost per kg and profit.">
 <meta name="theme-color" content="#0f2a21">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Farm Box">
 
@@ -16,16 +17,18 @@
 html,body{margin:0;padding:0}
 body{background:#f4f3ed}
 #fbx{margin:0 auto!important}
-.fbx-site-bar{background:#0f2a21;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.fbx-site-bar a{color:#fff;text-decoration:none}
-.fbx-site-bar a+a{font-weight:400;font-size:13px;opacity:.85}
+.fbx-site-bar{position:relative;z-index:7;background:rgba(247,244,236,.94);border-bottom:1px solid #e4e2d7;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.fbx-site-logo{display:block;line-height:0}
+.fbx-site-logo svg{display:block;width:230px;height:auto}
+.fbx-site-back{color:#16452e;text-decoration:none;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid #e4e2d7;background:#fff}
+@media(max-width:600px){.fbx-site-logo svg{width:176px}.fbx-site-back{padding:6px 10px;font-size:12px}}
 .fbx-site-foot{text-align:center;padding:4px 12px 22px;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#6b7a72}
 .fbx-site-foot a{color:#0f2a21}
 @media(max-width:600px){.fbx-data{border-radius:0;border-left:0;border-right:0}}
 </style>
 </head>
 <body>
-<div class="fbx-site-bar"><a href="https://www.agrihandbook.com/">AgriHandbook</a><a href="https://www.agrihandbook.com/">Back to the library</a></div>
+<div class="fbx-site-bar"><a class="fbx-site-logo" href="https://www.agrihandbook.com/" aria-label="AgriHandbook home"><svg aria-label='AgriHandbook' class='ag-lockup' role='img' viewBox='0 0 253.878 42' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='agLg' x1='0.15' x2='0.85' y1='0' y2='1'><stop offset='0' stop-color='#E5C07B'></stop><stop offset='1' stop-color='#C8973F'></stop></linearGradient></defs><title>AgriHandbook</title><g transform='translate(0,1)'><g transform='scale(0.333333)'><rect fill='#0F2A21' height='120' rx='26' width='120'></rect><path d='M60 21 C78 36 91 51 91 67 C91 83 77 94 60 94 C43 94 29 83 29 67 C29 51 42 36 60 21 Z' fill='url(#agLg)'></path><path d='M60 27 L60 103' opacity='0.9' stroke='#0F2A21' stroke-linecap='round' stroke-width='3.2'></path><path d='M60 47 L44 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 47 L76 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L41 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L79 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L45 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L75 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path></g></g><g transform='translate(53,27)'><path d='M0.6 0 7.1 -21.2H13.1L19.6 0H15.4L9.6 -18.7H10.4L4.7 0ZM4.5 -4.4V-8.2H15.7V-4.4Z M28.6 7.5Q27.3 7.5 26 7.1Q24.8 6.7 23.9 5.9Q22.9 5.1 22.3 4.1L26 2.3Q26.4 3 27.1 3.3Q27.8 3.7 28.7 3.7Q29.6 3.7 30.4 3.4Q31.2 3.1 31.6 2.5Q32.1 1.9 32.1 1V-3.6H32.6V-15.9H36.1V1.1Q36.1 1.7 36 2.2Q36 2.7 35.9 3.2Q35.5 4.7 34.4 5.6Q33.4 6.6 31.9 7.1Q30.4 7.5 28.6 7.5ZM28.3 0.4Q26.1 0.4 24.4 -0.7Q22.8 -1.8 21.9 -3.7Q20.9 -5.6 20.9 -8Q20.9 -10.4 21.9 -12.3Q22.8 -14.2 24.5 -15.3Q26.2 -16.4 28.5 -16.4Q30.8 -16.4 32.3 -15.3Q33.8 -14.2 34.6 -12.3Q35.4 -10.4 35.4 -8Q35.4 -5.6 34.6 -3.7Q33.8 -1.8 32.2 -0.7Q30.6 0.4 28.3 0.4ZM28.9 -3.1Q30.3 -3.1 31.1 -3.7Q31.9 -4.3 32.2 -5.4Q32.6 -6.5 32.6 -8Q32.6 -9.4 32.2 -10.5Q31.9 -11.6 31.1 -12.2Q30.3 -12.8 29.1 -12.8Q27.7 -12.8 26.9 -12.1Q26 -11.5 25.6 -10.4Q25.2 -9.3 25.2 -8Q25.2 -6.6 25.6 -5.5Q26 -4.4 26.8 -3.8Q27.6 -3.1 28.9 -3.1Z M39.8 0V-15.9H43.4V-12L43 -12.5Q43.3 -13.4 43.8 -14Q44.3 -14.7 45.1 -15.2Q45.6 -15.5 46.3 -15.7Q47 -15.9 47.7 -16Q48.5 -16 49.2 -15.9V-12.2Q48.5 -12.4 47.6 -12.3Q46.8 -12.3 46 -11.9Q45.3 -11.6 44.9 -11.1Q44.4 -10.5 44.1 -9.8Q43.9 -9.1 43.9 -8.1V0Z M51.9 -18.1V-21.7H55.9V-18.1ZM51.9 0V-15.9H55.9V0Z' fill='#12271F'></path><g transform='translate(58.2425,0)'><path d='M2.1 0V-21.2H5.6V-12.3H15.7V-21.2H19.2V0H15.7V-9H5.6V0Z M27.4 0.4Q25.7 0.4 24.5 -0.2Q23.3 -0.9 22.7 -2Q22.1 -3.1 22.1 -4.4Q22.1 -5.5 22.4 -6.4Q22.8 -7.4 23.6 -8Q24.4 -8.7 25.7 -9.1Q26.7 -9.4 27.9 -9.7Q29.2 -9.9 30.7 -10.2Q32.3 -10.4 33.9 -10.6L32.6 -9.9Q32.7 -11.5 31.9 -12.3Q31.2 -13.1 29.4 -13.1Q28.3 -13.1 27.3 -12.6Q26.3 -12.1 25.9 -10.9L22.6 -11.9Q23.2 -13.9 24.9 -15.1Q26.5 -16.4 29.4 -16.4Q31.5 -16.4 33.1 -15.7Q34.7 -15 35.5 -13.4Q35.9 -12.6 36 -11.7Q36.1 -10.8 36.1 -9.8V0H33V-3.5L33.5 -2.9Q32.4 -1.2 31 -0.4Q29.6 0.4 27.4 0.4ZM28.1 -2.4Q29.3 -2.4 30.2 -2.8Q31 -3.2 31.5 -3.9Q32 -4.5 32.2 -5Q32.5 -5.7 32.5 -6.6Q32.6 -7.5 32.6 -8L33.7 -7.7Q32.1 -7.4 30.9 -7.2Q29.8 -7.1 28.9 -6.9Q28.1 -6.7 27.5 -6.5Q26.9 -6.3 26.4 -6Q26 -5.7 25.8 -5.3Q25.5 -4.9 25.5 -4.4Q25.5 -3.8 25.8 -3.4Q26.1 -2.9 26.7 -2.7Q27.3 -2.4 28.1 -2.4Z M50.6 0V-7.7Q50.6 -8.4 50.5 -9.3Q50.4 -10.3 50 -11.1Q49.6 -11.9 48.9 -12.5Q48.1 -13 46.8 -13Q46.2 -13 45.5 -12.8Q44.8 -12.6 44.3 -12.1Q43.8 -11.5 43.4 -10.6Q43.1 -9.6 43.1 -8.2L41 -9.1Q41 -11.1 41.8 -12.8Q42.6 -14.4 44.1 -15.4Q45.6 -16.4 47.9 -16.4Q49.7 -16.4 50.8 -15.8Q52 -15.2 52.6 -14.3Q53.3 -13.4 53.6 -12.3Q54 -11.3 54.1 -10.4Q54.2 -9.5 54.2 -8.9V0ZM39.5 0V-15.9H42.7V-11H43.1V0Z M64 0.4Q61.8 0.4 60.1 -0.7Q58.5 -1.8 57.6 -3.7Q56.7 -5.6 56.7 -8Q56.7 -10.4 57.6 -12.3Q58.5 -14.2 60.2 -15.3Q61.9 -16.4 64.1 -16.4Q66.4 -16.4 67.9 -15.3Q69.5 -14.2 70.3 -12.3Q71.1 -10.4 71.1 -8Q71.1 -5.6 70.3 -3.7Q69.5 -1.8 67.9 -0.7Q66.3 0.4 64 0.4ZM64.5 -2.7Q66 -2.7 66.8 -3.4Q67.7 -4.1 68.1 -5.2Q68.5 -6.4 68.5 -8Q68.5 -9.5 68.1 -10.7Q67.7 -11.9 66.9 -12.5Q66 -13.2 64.6 -13.2Q63.2 -13.2 62.3 -12.5Q61.4 -11.8 60.9 -10.6Q60.5 -9.4 60.5 -8Q60.5 -6.5 60.9 -5.3Q61.3 -4.1 62.2 -3.4Q63.1 -2.7 64.5 -2.7ZM68.5 0V-11.2H68.1V-21.2H71.7V0Z M83.1 0.4Q80.7 0.4 79.1 -0.7Q77.6 -1.8 76.8 -3.7Q76 -5.6 76 -8Q76 -10.4 76.8 -12.3Q77.6 -14.2 79.1 -15.3Q80.6 -16.4 82.9 -16.4Q85.2 -16.4 86.8 -15.3Q88.5 -14.2 89.4 -12.3Q90.3 -10.4 90.3 -8Q90.3 -5.6 89.4 -3.7Q88.5 -1.8 86.9 -0.7Q85.2 0.4 83.1 0.4ZM75.4 0V-21.2H78.9V-11.2H78.5V0ZM82.5 -2.7Q83.9 -2.7 84.8 -3.4Q85.7 -4.1 86.1 -5.3Q86.6 -6.5 86.6 -8Q86.6 -9.4 86.1 -10.6Q85.7 -11.8 84.7 -12.5Q83.8 -13.2 82.4 -13.2Q81 -13.2 80.2 -12.5Q79.3 -11.9 78.9 -10.7Q78.5 -9.5 78.5 -8Q78.5 -6.4 78.9 -5.2Q79.3 -4.1 80.2 -3.4Q81.1 -2.7 82.5 -2.7Z M100.2 0.4Q97.8 0.4 96 -0.6Q94.2 -1.7 93.3 -3.6Q92.3 -5.5 92.3 -8Q92.3 -10.5 93.3 -12.4Q94.3 -14.2 96.1 -15.3Q97.9 -16.4 100.2 -16.4Q102.6 -16.4 104.4 -15.3Q106.2 -14.2 107.2 -12.3Q108.2 -10.4 108.2 -8Q108.2 -5.5 107.2 -3.6Q106.2 -1.7 104.4 -0.6Q102.6 0.4 100.2 0.4ZM100.2 -2.9Q102.3 -2.9 103.4 -4.3Q104.4 -5.7 104.4 -8Q104.4 -10.3 103.3 -11.7Q102.3 -13 100.2 -13Q98.8 -13 97.9 -12.4Q96.9 -11.8 96.5 -10.6Q96 -9.5 96 -8Q96 -5.6 97.1 -4.3Q98.2 -2.9 100.2 -2.9Z M118 0.4Q115.6 0.4 113.9 -0.6Q112.1 -1.7 111.1 -3.6Q110.1 -5.5 110.1 -8Q110.1 -10.5 111.1 -12.4Q112.1 -14.2 113.9 -15.3Q115.7 -16.4 118 -16.4Q120.4 -16.4 122.2 -15.3Q124 -14.2 125 -12.3Q126 -10.4 126 -8Q126 -5.5 125 -3.6Q124 -1.7 122.2 -0.6Q120.4 0.4 118 0.4ZM118 -2.9Q120.2 -2.9 121.2 -4.3Q122.2 -5.7 122.2 -8Q122.2 -10.3 121.2 -11.7Q120.1 -13 118 -13Q116.6 -13 115.7 -12.4Q114.8 -11.8 114.3 -10.6Q113.9 -9.5 113.9 -8Q113.9 -5.6 114.9 -4.3Q116 -2.9 118 -2.9Z M128.8 0 128.8 -21.2H132.4V-8.3L138.3 -15.9H142.7L136.5 -8L143.2 0H138.5L132.4 -7.7V0Z' fill='#C8973F'></path></g></g><g transform='translate(53,39.4)'><path d='M0.2 0 2.1 -6.2H3.6L5.6 0H4.5L2.8 -5.6H3L1.2 0ZM1.3 -1.3V-2.3H4.5V-1.3Z M10.3 0.1Q9.7 0.1 9.1 -0.1Q8.6 -0.3 8.2 -0.7Q7.8 -1.1 7.6 -1.7Q7.4 -2.3 7.4 -3.1Q7.4 -4.1 7.8 -4.8Q8.1 -5.6 8.8 -5.9Q9.4 -6.3 10.3 -6.3Q11.4 -6.3 12.1 -5.8Q12.8 -5.3 13 -4.3L11.9 -4.1Q11.8 -4.7 11.4 -5Q11 -5.3 10.3 -5.3Q9.7 -5.3 9.3 -5.1Q8.9 -4.8 8.7 -4.3Q8.5 -3.8 8.5 -3.1Q8.5 -2.4 8.7 -1.9Q8.9 -1.4 9.3 -1.1Q9.7 -0.9 10.3 -0.8Q10.8 -0.8 11.2 -1Q11.5 -1.2 11.7 -1.5Q12 -1.9 12 -2.4H10.9V-3.2H13.1Q13.1 -3.2 13.1 -3Q13.2 -2.9 13.2 -2.9Q13.2 -2 12.8 -1.3Q12.5 -0.6 11.8 -0.3Q11.2 0.1 10.3 0.1Z M15.4 0V-6.2H17.9Q18 -6.2 18.2 -6.2Q18.3 -6.2 18.4 -6.2Q19 -6.1 19.3 -5.8Q19.7 -5.5 19.8 -5.1Q20 -4.7 20 -4.2Q20 -3.4 19.6 -2.9Q19.2 -2.3 18.4 -2.2L18 -2.2H16.4V0ZM18.9 0 17.7 -2.5 18.8 -2.8 20.1 0ZM16.4 -3.1H17.9Q18 -3.1 18.1 -3.1Q18.2 -3.1 18.3 -3.2Q18.5 -3.2 18.7 -3.4Q18.8 -3.6 18.9 -3.8Q18.9 -4 18.9 -4.2Q18.9 -4.4 18.9 -4.6Q18.8 -4.8 18.7 -5Q18.5 -5.1 18.3 -5.2Q18.2 -5.2 18.1 -5.2Q18 -5.2 17.9 -5.2H16.4Z M22.5 0V-6.2H23.5V0Z M28.8 0.1Q27.8 0.1 27.2 -0.3Q26.5 -0.7 26.2 -1.4Q25.8 -2.1 25.8 -3.1Q25.8 -4.1 26.2 -4.8Q26.5 -5.5 27.2 -5.9Q27.8 -6.3 28.8 -6.3Q29.8 -6.3 30.6 -5.8Q31.3 -5.3 31.6 -4.3L30.5 -4.1Q30.3 -4.7 29.9 -5Q29.5 -5.3 28.8 -5.3Q28.1 -5.3 27.7 -5.1Q27.3 -4.8 27.1 -4.3Q26.9 -3.8 26.9 -3.1Q26.9 -2.4 27.1 -1.9Q27.3 -1.4 27.7 -1.1Q28.1 -0.8 28.8 -0.8Q29.5 -0.8 29.9 -1.2Q30.3 -1.5 30.5 -2.1L31.6 -1.8Q31.3 -0.9 30.6 -0.4Q29.8 0.1 28.8 0.1Z M36.3 0.1Q35.6 0.1 35 -0.2Q34.5 -0.5 34.2 -1Q33.9 -1.6 33.9 -2.3V-6.2L34.9 -6.2V-2.3Q34.9 -2 35 -1.7Q35.1 -1.4 35.3 -1.2Q35.5 -1 35.8 -0.9Q36.1 -0.8 36.3 -0.8Q36.6 -0.8 36.9 -0.9Q37.2 -1 37.4 -1.2Q37.6 -1.4 37.7 -1.7Q37.8 -2 37.8 -2.3V-6.2H38.8V-2.3Q38.8 -1.6 38.5 -1Q38.2 -0.5 37.6 -0.2Q37.1 0.1 36.3 0.1Z M41.5 0V-6.2H42.5V-1H45.3V0Z M48.8 0V-5.2H46.8V-6.2H51.9V-5.2H49.9V0Z M56.4 0.1Q55.7 0.1 55.1 -0.2Q54.5 -0.5 54.2 -1Q53.9 -1.6 53.9 -2.3V-6.2L54.9 -6.2V-2.3Q54.9 -2 55.1 -1.7Q55.2 -1.4 55.4 -1.2Q55.6 -1 55.9 -0.9Q56.1 -0.8 56.4 -0.8Q56.7 -0.8 56.9 -0.9Q57.2 -1 57.4 -1.2Q57.6 -1.4 57.7 -1.7Q57.8 -2 57.8 -2.3V-6.2H58.9V-2.3Q58.9 -1.6 58.6 -1Q58.3 -0.5 57.7 -0.2Q57.1 0.1 56.4 0.1Z M61.4 0V-6.2H64Q64.1 -6.2 64.2 -6.2Q64.4 -6.2 64.5 -6.2Q65 -6.1 65.4 -5.8Q65.7 -5.5 65.9 -5.1Q66.1 -4.7 66.1 -4.2Q66.1 -3.4 65.7 -2.9Q65.3 -2.3 64.5 -2.2L64.1 -2.2H62.5V0ZM65 0 63.8 -2.5 64.8 -2.8 66.2 0ZM62.5 -3.1H64Q64 -3.1 64.1 -3.1Q64.3 -3.1 64.3 -3.2Q64.6 -3.2 64.8 -3.4Q64.9 -3.6 65 -3.8Q65 -4 65 -4.2Q65 -4.4 65 -4.6Q64.9 -4.8 64.8 -5Q64.6 -5.1 64.3 -5.2Q64.3 -5.2 64.1 -5.2Q64 -5.2 64 -5.2H62.5Z M68.5 0V-6.2H72.5V-5.2H69.5V-3.7H71.9V-2.7H69.5V-1H72.5V0Z M77.9 0V-6.2H80.5Q80.6 -6.2 80.7 -6.2Q80.9 -6.2 81 -6.2Q81.5 -6.1 81.9 -5.8Q82.2 -5.5 82.4 -5.1Q82.5 -4.7 82.5 -4.2Q82.5 -3.4 82.2 -2.9Q81.8 -2.3 81 -2.2L80.5 -2.2H79V0ZM81.5 0 80.3 -2.5 81.3 -2.8 82.6 0ZM79 -3.1H80.4Q80.5 -3.1 80.6 -3.1Q80.7 -3.1 80.8 -3.2Q81.1 -3.2 81.2 -3.4Q81.4 -3.6 81.4 -3.8Q81.5 -4 81.5 -4.2Q81.5 -4.4 81.4 -4.6Q81.4 -4.8 81.2 -5Q81.1 -5.1 80.8 -5.2Q80.7 -5.2 80.6 -5.2Q80.5 -5.2 80.4 -5.2H79Z M84.9 0V-6.2H88.9V-5.2H86V-3.7H88.4V-2.7H86V-1H88.9V0Z M91.3 0V-6.2H95.1V-5.2H92.4V-3.6H94.5V-2.6H92.4V0Z M97.2 0V-6.2H101.2V-5.2H98.2V-3.7H100.7V-2.7H98.2V-1H101.2V0Z M103.6 0V-6.2H106.1Q106.2 -6.2 106.3 -6.2Q106.5 -6.2 106.6 -6.2Q107.1 -6.1 107.5 -5.8Q107.8 -5.5 108 -5.1Q108.2 -4.7 108.2 -4.2Q108.2 -3.4 107.8 -2.9Q107.4 -2.3 106.6 -2.2L106.2 -2.2H104.6V0ZM107.1 0 105.9 -2.5 106.9 -2.8 108.3 0ZM104.6 -3.1H106.1Q106.2 -3.1 106.3 -3.1Q106.4 -3.1 106.5 -3.2Q106.7 -3.2 106.9 -3.4Q107 -3.6 107.1 -3.8Q107.1 -4 107.1 -4.2Q107.1 -4.4 107.1 -4.6Q107 -4.8 106.9 -5Q106.7 -5.1 106.5 -5.2Q106.4 -5.2 106.3 -5.2Q106.2 -5.2 106.1 -5.2H104.6Z M110.6 0V-6.2H114.6V-5.2H111.6V-3.7H114.1V-2.7H111.6V-1H114.6V0Z M117 0V-6.2H118L120.9 -1.8V-6.2H121.9V0H120.9L118 -4.4V0Z M127.1 0.1Q126.2 0.1 125.5 -0.3Q124.9 -0.7 124.5 -1.4Q124.1 -2.1 124.1 -3.1Q124.1 -4.1 124.5 -4.8Q124.9 -5.5 125.5 -5.9Q126.2 -6.3 127.1 -6.3Q128.2 -6.3 128.9 -5.8Q129.6 -5.3 129.9 -4.3L128.8 -4.1Q128.7 -4.7 128.2 -5Q127.8 -5.3 127.1 -5.3Q126.5 -5.3 126.1 -5.1Q125.7 -4.8 125.4 -4.3Q125.2 -3.8 125.2 -3.1Q125.2 -2.4 125.4 -1.9Q125.7 -1.4 126.1 -1.1Q126.5 -0.8 127.1 -0.8Q127.8 -0.8 128.2 -1.2Q128.7 -1.5 128.8 -2.1L129.9 -1.8Q129.6 -0.9 128.9 -0.4Q128.2 0.1 127.1 0.1Z M132.2 0V-6.2H136.2V-5.2H133.2V-3.7H135.7V-2.7H133.2V-1H136.2V0Z M141.7 0V-6.2H142.8V-1H145.5V0Z M147.7 0V-6.2H148.7V0Z M151.3 0V-6.2H153.8Q154.4 -6.2 154.8 -5.9Q155.2 -5.7 155.4 -5.3Q155.6 -4.9 155.6 -4.5Q155.6 -4 155.4 -3.6Q155.1 -3.3 154.7 -3.1V-3.4Q155.3 -3.2 155.6 -2.8Q155.9 -2.4 155.9 -1.8Q155.9 -1.3 155.7 -0.9Q155.5 -0.5 155.1 -0.2Q154.7 0 154 0ZM152.4 -1H153.9Q154.2 -1 154.4 -1.1Q154.6 -1.2 154.7 -1.4Q154.9 -1.6 154.9 -1.9Q154.9 -2.1 154.8 -2.3Q154.6 -2.5 154.4 -2.6Q154.2 -2.8 153.9 -2.8H152.4ZM152.4 -3.7H153.8Q154 -3.7 154.2 -3.8Q154.4 -3.9 154.5 -4.1Q154.6 -4.2 154.6 -4.5Q154.6 -4.8 154.4 -5Q154.2 -5.2 153.8 -5.2H152.4Z M158.1 0V-6.2H160.7Q160.8 -6.2 160.9 -6.2Q161.1 -6.2 161.2 -6.2Q161.7 -6.1 162.1 -5.8Q162.4 -5.5 162.6 -5.1Q162.8 -4.7 162.8 -4.2Q162.8 -3.4 162.4 -2.9Q162 -2.3 161.2 -2.2L160.8 -2.2H159.2V0ZM161.7 0 160.5 -2.5 161.5 -2.8 162.8 0ZM159.2 -3.1H160.6Q160.7 -3.1 160.8 -3.1Q160.9 -3.1 161 -3.2Q161.3 -3.2 161.4 -3.4Q161.6 -3.6 161.6 -3.8Q161.7 -4 161.7 -4.2Q161.7 -4.4 161.6 -4.6Q161.6 -4.8 161.4 -5Q161.3 -5.1 161 -5.2Q160.9 -5.2 160.8 -5.2Q160.7 -5.2 160.6 -5.2H159.2Z M164.7 0 166.7 -6.2H168.2L170.1 0H169.1L167.3 -5.6H167.5L165.8 0ZM165.8 -1.3V-2.3H169.1V-1.3Z M172.3 0V-6.2H174.8Q174.9 -6.2 175.1 -6.2Q175.2 -6.2 175.3 -6.2Q175.9 -6.1 176.2 -5.8Q176.6 -5.5 176.7 -5.1Q176.9 -4.7 176.9 -4.2Q176.9 -3.4 176.5 -2.9Q176.1 -2.3 175.3 -2.2L174.9 -2.2H173.3V0ZM175.8 0 174.6 -2.5 175.6 -2.8 177 0ZM173.3 -3.1H174.8Q174.9 -3.1 175 -3.1Q175.1 -3.1 175.2 -3.2Q175.4 -3.2 175.6 -3.4Q175.7 -3.6 175.8 -3.8Q175.8 -4 175.8 -4.2Q175.8 -4.4 175.8 -4.6Q175.7 -4.8 175.6 -5Q175.4 -5.1 175.2 -5.2Q175.1 -5.2 175 -5.2Q174.9 -5.2 174.8 -5.2H173.3Z M180.8 0V-2.5L178.7 -6.2H179.9L181.3 -3.7L182.7 -6.2H183.9L181.8 -2.5V0Z' fill='#6B7A72'></path></g></svg></a><a class="fbx-site-back" href="https://www.agrihandbook.com/">Back to the library</a></div>
 
 <style>
 /* Farm Box page only: drop the sidebar (the MORE box with search, date and labels) and run the tool full width */
@@ -330,7 +333,7 @@ body{background:#f4f3ed}
 </style>
 <div class="fbx" id="fbx">
   <div class="fbx-top">
-    <div class="fbx-leaf"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 8-5 13-12 13H5c0-8 5-13 12-13z"/><path d="M4 20c2-6 6-9 11-11"/></svg></div>
+    <div class="fbx-leaf"><svg class='fbx-mark' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='AgriHandbook'><defs><linearGradient id='agLgM' x1='0.15' x2='0.85' y1='0' y2='1'><stop offset='0' stop-color='#E5C07B'></stop><stop offset='1' stop-color='#C8973F'></stop></linearGradient></defs><rect fill='#0F2A21' height='120' rx='26' width='120'></rect><path d='M60 21 C78 36 91 51 91 67 C91 83 77 94 60 94 C43 94 29 83 29 67 C29 51 42 36 60 21 Z' fill='url(#agLgM)'></path><path d='M60 27 L60 103' opacity='0.9' stroke='#0F2A21' stroke-linecap='round' stroke-width='3.2'></path><path d='M60 47 L44 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 47 L76 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L41 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L79 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L45 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L75 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path></svg></div>
     <div class="fbx-brand">Farm Box</div>
   </div>
   <div class="fbx-hero">
@@ -4673,24 +4676,21 @@ function switchFarm(id){
  S.active=e.id;farmApply(e);save();render();toast('Now showing '+farmNameOf(e));
 }
 
-/* header: the title becomes a farm switcher once there is a farm */
-var heroRow=root.querySelector('.fbx-hero .fbx-hero-row');
-var farmBox=document.createElement('div');farmBox.className='fbx-farmpick';
-farmBox.innerHTML='<label for="fbxFarmSel">Farm</label><select id="fbxFarmSel" aria-label="Open farm"></select>';
-if(heroRow&&heroRow.firstElementChild)heroRow.firstElementChild.insertBefore(farmBox,heroRow.firstElementChild.firstChild);
-var farmSel=farmBox.querySelector('select');
-farmSel.addEventListener('change',function(){
- var v=farmSel.value;
+/* header: the title shows the open farm's name */
+function renderFarmPick(){
+ var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
+ if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
+ else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+}
+function farmOptions(){
+ var list=S.farms||[];
+ return list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
+  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
+}
+function onFarmMenu(v){
  if(v==='__new'){startNewFarm();return}
  if(v==='__all'){tab='dash';render();var c=body.querySelector('.fbx-compare');if(c)c.scrollIntoView({block:'start'});return}
  switchFarm(v);
-});
-function renderFarmPick(){
- var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');
- if(!list.length){farmBox.style.display='none';if(h1){h1.style.display='';h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance'}return}
- farmBox.style.display='';if(h1)h1.style.display='none';
- farmSel.innerHTML=list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
-  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
 }
 
 /* data tabs say which farm the entries go to, and ask for a farm when there is none */
@@ -4702,12 +4702,15 @@ function farmFirstCard(){
   '<button class="fbx-btn" data-act="'+(draft?'dcont':'wzstart')+'">'+(draft?'Continue the setup':'Set up a farm')+'</button></div>';
 }
 function farmStrip(){
- var list=S.farms||[];
- return '<div class="fbx-farmstrip"><span>Entries here belong to <b>'+esc(openFarmName())+'</b>, season '+esc(S.season)+'.</span>'+
-  (list.length>1?'<button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmpick">Change farm</button>':'')+'</div>';
+ if(!(S.farms||[]).length)return '';
+ var word={setup:'Setting up',dash:'Showing'}[tab]||'Entries go to';
+ return '<div class="fbx-farmstrip"><label class="fbx-farmstrip-l" for="fbxFarmMenu">'+word+'</label>'+
+  '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
+  '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
 }
+var BASE_VIEWS={};
 Object.keys(FARM_TABS).forEach(function(k){
- var base=VIEWS[k];if(!base)return;
+ var base=VIEWS[k];if(!base)return;BASE_VIEWS[k]=base;
  VIEWS[k]=function(){
   if(!(S.farms||[]).length&&!hasLooseData())return farmFirstCard();
   return farmStrip()+base();
@@ -4733,20 +4736,53 @@ function compareCard(){
 }
 var _dashView2=VIEWS.dash;
 VIEWS.dash=function(){
- var h=_dashView2(),c=compareCard();
+ var h=farmStrip()+_dashView2(),c=compareCard();
  if(!c)return h;
  var at='<div class="fbx-stats">';
  return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
 };
 
-var _renderBase=render;
-render=function(){_renderBase();renderFarmPick()};
+var _setupView2=VIEWS.setup;
+VIEWS.setup=function(){return farmStrip()+_setupView2()};
 
+/* ===== round 6: the workbench holds everything for the open farm, not only the guide and protection ===== */
+var WB_SECTIONS=[['guide',null],['protect',null],['units','Units'],['budget','Budget'],['expenses','Expenses'],['income','Income'],['stock','Stock'],['cost','Cost per kg']];
+function wbLabel(k){for(var i=0;i<WB_SECTIONS.length;i++)if(WB_SECTIONS[i][0]===k)return WB_SECTIONS[i][1]||wsecLabel(k);return k}
+guideWorkbench=function(){
+ var it=curItem();
+ if(!it)return '<div class="fbx-card"><h3 class="fbx-h2">Your workbench</h3><p class="fbx-hint">The workbench opens on the crop you set up: its guide, plant protection, units, budget, expenses, sales, stock and cost per kg in one place. Pick your branch and crop in Farm setup once, and it fills itself.</p><button class="fbx-btn sm" data-act="wzstart">Set up my farm &rarr;</button></div>';
+ var ok=WB_SECTIONS.some(function(x){return x[0]===WSEC&&(x[1]===null||BASE_VIEWS[x[0]])});
+ if(!ok)WSEC='guide';
+ var bar='<div class="fbx-card fbx-wb"><div class="fbx-wb-head"><div><p class="fbx-eyebrow">Workbench</p><h3 class="fbx-h2" style="margin:2px 0 0">'+esc(openFarmName()||it.n)+'</h3>'+
+  '<p class="fbx-hint" style="margin:2px 0 0">Everything for this farm in one place. Entries made here are the same as in the tabs above.</p></div></div>'+
+  farmStrip()+
+  '<div class="fbx-wb-nav" role="tablist">'+WB_SECTIONS.filter(function(x){return x[1]===null||BASE_VIEWS[x[0]]}).map(function(x){
+   var on=WSEC===x[0];
+   return '<button class="fbx-wb-tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" data-act="wsec" data-v="'+x[0]+'">'+esc(wbLabel(x[0]))+'</button>';
+  }).join('')+'</div></div>';
+ var inner=(WSEC==='guide'||WSEC==='protect')?'<div class="fbx-card">'+stepBody(WSEC)+'</div>':BASE_VIEWS[WSEC]();
+ return bar+'<div class="fbx-wb-body">'+inner+'</div>';
+};
+/* in the Crop guides tab, the guide library follows only the guide and protection sections */
+var _guidesView=VIEWS.guides;
+VIEWS.guides=function(){
+ if(WSEC!=='guide'&&WSEC!=='protect'&&curItem()&&!(typeof GVIEW!=='undefined'&&GVIEW.item))return guideWorkbench();
+ return _guidesView();
+};
+
+var _renderBase=render;
+function wbNavCentre(){var nv=body.querySelector('.fbx-wb-nav'),on=nv&&nv.querySelector('.fbx-wb-tab.on');if(!on||nv.scrollWidth<=nv.clientWidth)return;nv.scrollLeft=Math.max(0,on.offsetLeft-nv.offsetLeft-(nv.clientWidth-on.offsetWidth)/2)}
+render=function(){_renderBase();renderFarmPick();wbNavCentre()};
+
+root.addEventListener('change',function(ev){
+ var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='farmmenu')return;
+ onFarmMenu(t.value);
+});
 root.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='farmopen'){switchFarm(v);return}
- if(a==='farmpick'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){farmSel.focus();try{farmSel.showPicker&&farmSel.showPicker()}catch(e){}},300);return}
+ if(a==='wsec'){var nv=body.querySelector('.fbx-wb-nav');if(nv&&nv.getBoundingClientRect().top<0)nv.scrollIntoView({block:'start'});return}
 });
 
 load();render();
@@ -4896,14 +4932,6 @@ load();render();
 #fbxBody:has(> .fbx-draft) > .fbx-card:has(#fbxPlanTitle){display:none}
 
 /* ===== round 4: farm switcher in the header, farm strip on data tabs, all-farms comparison ===== */
-#fbx .fbx-farmpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin-bottom:2px}
-#fbx .fbx-farmpick label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c8973f}
-#fbx .fbx-farmpick select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;padding:2px 30px 2px 0;font:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#14211b;cursor:pointer;text-overflow:ellipsis}
-#fbx .fbx-farmpick select:hover,#fbx .fbx-farmpick select:focus{border-color:#cfcdbf;background-color:#fff;padding-left:8px;outline:none}
-#fbx .fbx-hero-row > div:first-child{min-width:0;flex:1 1 auto}
-@media(max-width:600px){#fbx .fbx-farmpick select{font-size:18px}}
-#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;padding:9px 12px;border-radius:11px;background:#eef3ee;border:1px solid #d8e3da;font-size:13px;color:#2c3b33}
-#fbx .fbx-farmstrip b{color:#14352a}
 #fbx .fbx-linkbtn-plain{color:#14352a;font-weight:600}
 #fbx .fbx-farmfirst{border-left:4px solid #c8973f}
 #fbx .fbx-compare .fbx-tbl td,#fbx .fbx-compare .fbx-tbl th{white-space:nowrap}
@@ -4912,6 +4940,31 @@ load();render();
 #fbx .fbx-compare .fbx-tbl tr.on th,#fbx .fbx-compare .fbx-tbl tr.on td{background:#f3f8f3}
 #fbx .fbx-compare .fbx-tbl td.neg{color:#9c3a29}
 @media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-compare{grid-column:1/-1}}
+
+/* ===== round 5: farm menu at the top of each section, site logo ===== */
+#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:12px;background:#eef3ee;border:1px solid #d8e3da;font-size:12.5px;color:#43544b}
+#fbx .fbx-farmstrip-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#2b7a52}
+#fbx .fbx-farmmenu{flex:1 1 180px;min-width:0;max-width:420px;padding:8px 34px 8px 12px;border:1px solid #c9d8cc;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:15px;font-weight:700;color:#14211b;cursor:pointer}
+#fbx .fbx-farmmenu:focus{outline:2px solid #c8973f;outline-offset:1px}
+#fbx .fbx-farmstrip-s{margin-left:auto;color:#6b7a72}
+@media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-farmstrip{grid-column:1/-1}}
+#fbx .fbx-leaf .fbx-mark{width:34px;height:34px;display:block}
+#fbx .fbx-leaf:has(.fbx-mark){background:none!important;box-shadow:none!important;padding:0!important;width:34px;height:34px}
+
+/* ===== round 6: workbench with every section for the open farm ===== */
+#fbx .fbx-wb{border-top:4px solid #2b7a52}
+#fbx .fbx-wb .fbx-farmstrip{margin:12px 0 10px}
+#fbx .fbx-wb-nav{display:flex;flex-wrap:wrap;gap:6px}
+#fbx .fbx-wb-tab{padding:8px 13px;border-radius:999px;border:1px solid #dcdacd;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#43544b;cursor:pointer;white-space:nowrap}
+#fbx .fbx-wb-tab:hover{border-color:#14352a;color:#14352a}
+#fbx .fbx-wb-tab.on{background:#14352a;border-color:#14352a;color:#fff}
+#fbx .fbx-wb-tab:focus-visible{outline:2px solid #c8973f;outline-offset:2px}
+#fbx .fbx-wb-body > .fbx-card:first-child{margin-top:0}
+@media(max-width:600px){
+ #fbx .fbx-wb-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
+ #fbx .fbx-wb-nav::-webkit-scrollbar{display:none}
+ #fbx .fbx-wb-tab{flex:0 0 auto;padding:7px 12px;font-size:12.5px}
+}
 </style>
 <script>
 (function(){

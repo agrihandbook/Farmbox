@@ -68,6 +68,7 @@ await page.route('https://www.agrihandbook.com/p/farm-box-farm-profile-productio
 });
 await page.evaluate(()=>localStorage.clear()).catch(()=>{});
 await page.goto('https://www.agrihandbook.com/p/farm-box-farm-profile-production-units.html',{waitUntil:'domcontentloaded',timeout:45000});
+await page.evaluate(()=>localStorage.clear());await page.reload({waitUntil:'domcontentloaded',timeout:45000});
 await page.waitForTimeout(2500);
 R.blogger=await page.evaluate(()=>{const W=document.documentElement.clientWidth;const f=document.getElementById('fbx').getBoundingClientRect();const t=document.getElementById('fbxTabs').getBoundingClientRect();
  return {sideScroll:document.documentElement.scrollWidth-W,appLeft:Math.round(f.left),appWidth:Math.round(f.width),appTop:Math.round(f.top+scrollY),tabsTop:Math.round(t.top+scrollY),backupBox:!!document.getElementById('fbxData'),

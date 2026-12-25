@@ -90,24 +90,21 @@ function switchFarm(id){
  S.active=e.id;farmApply(e);save();render();toast('Now showing '+farmNameOf(e));
 }
 
-/* header: the title becomes a farm switcher once there is a farm */
-var heroRow=root.querySelector('.fbx-hero .fbx-hero-row');
-var farmBox=document.createElement('div');farmBox.className='fbx-farmpick';
-farmBox.innerHTML='<label for="fbxFarmSel">Farm</label><select id="fbxFarmSel" aria-label="Open farm"></select>';
-if(heroRow&&heroRow.firstElementChild)heroRow.firstElementChild.insertBefore(farmBox,heroRow.firstElementChild.firstChild);
-var farmSel=farmBox.querySelector('select');
-farmSel.addEventListener('change',function(){
- var v=farmSel.value;
+/* header: the title shows the open farm's name */
+function renderFarmPick(){
+ var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
+ if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
+ else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+}
+function farmOptions(){
+ var list=S.farms||[];
+ return list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
+  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
+}
+function onFarmMenu(v){
  if(v==='__new'){startNewFarm();return}
  if(v==='__all'){tab='dash';render();var c=body.querySelector('.fbx-compare');if(c)c.scrollIntoView({block:'start'});return}
  switchFarm(v);
-});
-function renderFarmPick(){
- var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');
- if(!list.length){farmBox.style.display='none';if(h1){h1.style.display='';h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance'}return}
- farmBox.style.display='';if(h1)h1.style.display='none';
- farmSel.innerHTML=list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
-  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
 }
 
 /* data tabs say which farm the entries go to, and ask for a farm when there is none */
@@ -119,12 +116,15 @@ function farmFirstCard(){
   '<button class="fbx-btn" data-act="'+(draft?'dcont':'wzstart')+'">'+(draft?'Continue the setup':'Set up a farm')+'</button></div>';
 }
 function farmStrip(){
- var list=S.farms||[];
- return '<div class="fbx-farmstrip"><span>Entries here belong to <b>'+esc(openFarmName())+'</b>, season '+esc(S.season)+'.</span>'+
-  (list.length>1?'<button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmpick">Change farm</button>':'')+'</div>';
+ if(!(S.farms||[]).length)return '';
+ var word={setup:'Setting up',dash:'Showing'}[tab]||'Entries go to';
+ return '<div class="fbx-farmstrip"><label class="fbx-farmstrip-l" for="fbxFarmMenu">'+word+'</label>'+
+  '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
+  '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
 }
+var BASE_VIEWS={};
 Object.keys(FARM_TABS).forEach(function(k){
- var base=VIEWS[k];if(!base)return;
+ var base=VIEWS[k];if(!base)return;BASE_VIEWS[k]=base;
  VIEWS[k]=function(){
   if(!(S.farms||[]).length&&!hasLooseData())return farmFirstCard();
   return farmStrip()+base();
@@ -150,18 +150,51 @@ function compareCard(){
 }
 var _dashView2=VIEWS.dash;
 VIEWS.dash=function(){
- var h=_dashView2(),c=compareCard();
+ var h=farmStrip()+_dashView2(),c=compareCard();
  if(!c)return h;
  var at='<div class="fbx-stats">';
  return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
 };
 
-var _renderBase=render;
-render=function(){_renderBase();renderFarmPick()};
+var _setupView2=VIEWS.setup;
+VIEWS.setup=function(){return farmStrip()+_setupView2()};
 
+/* ===== round 6: the workbench holds everything for the open farm, not only the guide and protection ===== */
+var WB_SECTIONS=[['guide',null],['protect',null],['units','Units'],['budget','Budget'],['expenses','Expenses'],['income','Income'],['stock','Stock'],['cost','Cost per kg']];
+function wbLabel(k){for(var i=0;i<WB_SECTIONS.length;i++)if(WB_SECTIONS[i][0]===k)return WB_SECTIONS[i][1]||wsecLabel(k);return k}
+guideWorkbench=function(){
+ var it=curItem();
+ if(!it)return '<div class="fbx-card"><h3 class="fbx-h2">Your workbench</h3><p class="fbx-hint">The workbench opens on the crop you set up: its guide, plant protection, units, budget, expenses, sales, stock and cost per kg in one place. Pick your branch and crop in Farm setup once, and it fills itself.</p><button class="fbx-btn sm" data-act="wzstart">Set up my farm &rarr;</button></div>';
+ var ok=WB_SECTIONS.some(function(x){return x[0]===WSEC&&(x[1]===null||BASE_VIEWS[x[0]])});
+ if(!ok)WSEC='guide';
+ var bar='<div class="fbx-card fbx-wb"><div class="fbx-wb-head"><div><p class="fbx-eyebrow">Workbench</p><h3 class="fbx-h2" style="margin:2px 0 0">'+esc(openFarmName()||it.n)+'</h3>'+
+  '<p class="fbx-hint" style="margin:2px 0 0">Everything for this farm in one place. Entries made here are the same as in the tabs above.</p></div></div>'+
+  farmStrip()+
+  '<div class="fbx-wb-nav" role="tablist">'+WB_SECTIONS.filter(function(x){return x[1]===null||BASE_VIEWS[x[0]]}).map(function(x){
+   var on=WSEC===x[0];
+   return '<button class="fbx-wb-tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" data-act="wsec" data-v="'+x[0]+'">'+esc(wbLabel(x[0]))+'</button>';
+  }).join('')+'</div></div>';
+ var inner=(WSEC==='guide'||WSEC==='protect')?'<div class="fbx-card">'+stepBody(WSEC)+'</div>':BASE_VIEWS[WSEC]();
+ return bar+'<div class="fbx-wb-body">'+inner+'</div>';
+};
+/* in the Crop guides tab, the guide library follows only the guide and protection sections */
+var _guidesView=VIEWS.guides;
+VIEWS.guides=function(){
+ if(WSEC!=='guide'&&WSEC!=='protect'&&curItem()&&!(typeof GVIEW!=='undefined'&&GVIEW.item))return guideWorkbench();
+ return _guidesView();
+};
+
+var _renderBase=render;
+function wbNavCentre(){var nv=body.querySelector('.fbx-wb-nav'),on=nv&&nv.querySelector('.fbx-wb-tab.on');if(!on||nv.scrollWidth<=nv.clientWidth)return;nv.scrollLeft=Math.max(0,on.offsetLeft-nv.offsetLeft-(nv.clientWidth-on.offsetWidth)/2)}
+render=function(){_renderBase();renderFarmPick();wbNavCentre()};
+
+root.addEventListener('change',function(ev){
+ var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='farmmenu')return;
+ onFarmMenu(t.value);
+});
 root.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='farmopen'){switchFarm(v);return}
- if(a==='farmpick'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){farmSel.focus();try{farmSel.showPicker&&farmSel.showPicker()}catch(e){}},300);return}
+ if(a==='wsec'){var nv=body.querySelector('.fbx-wb-nav');if(nv&&nv.getBoundingClientRect().top<0)nv.scrollIntoView({block:'start'});return}
 });
