@@ -20,6 +20,23 @@ if(tabs){
  edges();
 }
 
+/* ===== empty dashboard: hide the cards that would only show zeros and repeat the same actions ===== */
+var fbody=document.getElementById('fbxBody');
+function tidyDash(){
+ if(!fbody)return;
+ var cta=fbody.querySelector('.fbx-cta [data-act="wzstart"]');
+ var stats=fbody.querySelectorAll(':scope > .fbx-stats .fbx-stat b');
+ if(!cta||!stats.length)return;
+ var allZero=[].every.call(stats,function(b){return /^\s*\u20b9?\s*0\s*$/.test(b.textContent)});
+ if(!allZero)return;
+ [].forEach.call(fbody.children,function(c){
+  if(c.classList.contains('fbx-stats')){c.classList.add('fbx-empty-hide');return}
+  var h=c.querySelector('h3');var t=h?h.textContent.trim():'';
+  if(t==='The season so far'||t==='What needs attention'||t==='Inventory')c.classList.add('fbx-empty-hide');
+ });
+}
+if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,{childList:true});tidyDash()}
+
 /* ===== backup and restore of the farm data kept in this browser ===== */
 var KEYS=['agrihandbook_farmbox_v1','agrihandbook_farmbox_seg_v2'];
 var FORMAT='agrihandbook-farmbox-backup';
@@ -28,7 +45,7 @@ if(!app)return;
 var box=document.createElement('div');
 box.className='fbx-data';box.id='fbxData';
 box.innerHTML='<h3>Your farm data</h3>'+
- '<p>Farm Box saves everything only in this browser. Clearing browser data or changing phone removes it. Download a backup file to keep it safe, or to move it to another device.</p>'+
+ '<p>Saved only on this device. Keep a backup file so clearing the browser or changing phone does not lose it.</p>'+
  '<div class="fbx-data-row"><button type="button" data-fbx="backup">Download backup</button>'+
  '<label class="fbx-data-btn">Restore from backup<input type="file" accept=".json,application/json" data-fbx="restore"></label></div>'+
  '<div class="fbx-data-msg" role="status"></div>';

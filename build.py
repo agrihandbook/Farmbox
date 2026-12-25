@@ -23,18 +23,15 @@ body=swap(body,"var GVIEW={seg:'',q:'',item:''};",
  "var GVIEW={seg:'',q:'',item:''};\n"
  "var SEGSHORT={live:'Livestock',protection:'Plant protection',seed:'Breeding',eng:'Engineering',ext:'Economics',soil:'Soil science',post:'Post-harvest',vet:'Animal health'};",GUIDES)
 body=swap(body,"esc(s.name.split(' ')[0])","esc(SEGSHORT[s.id]||s.name.split(' ')[0])",GUIDES)
-# 2. list only the first 6 items per group until a group, or a search, is chosen
+# 2. until a group or a search is chosen, list the groups (name and count) instead of all 307 items
 body=swap(body,
  "  shown+=items.length;\n",
- "  var cap=!GVIEW.seg&&!q&&items.length>6,list=cap?items.slice(0,6):items;\n  shown+=list.length;\n",GUIDES)
-body=swap(body,"  items.forEach(function(it){\n   html+='<button class=\"fbx-opt\" data-act=\"gopen\"",
- "  list.forEach(function(it){\n   html+='<button class=\"fbx-opt\" data-act=\"gopen\"",GUIDES)
-# the "show all" button goes after each group's items
-body=swap(body,"</small></span></button>';\n  });\n });",
- "</small></span></button>';\n  });\n  if(cap)html+='<button class=\"fbx-more-btn\" data-act=\"gseg\" data-v=\"'+s.id+'\">Show all '+items.length+' in '+esc(s.name)+'</button>';\n });",GUIDES)
-# after "show all", bring the list back into view
+ "  if(!GVIEW.seg&&!q){html+='<button class=\"fbx-dir\" data-act=\"gseg\" data-v=\"'+s.id+'\">'+esc(s.name)+'<span>'+items.length+' &rsaquo;</span></button>';return}\n  shown+=items.length;\n",GUIDES)
+body=swap(body," h+='<div class=\"fbx-note\">'+shown+' shown.</div></div>';",
+ " h+='<div class=\"fbx-note\">'+((!GVIEW.seg&&!GVIEW.q)?'Pick a group to see its items, or search by name.':shown+' shown.')+'</div></div>';",GUIDES)
+# opening a group from the list scrolls back up to the search box
 body=swap(body," if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();return}",
- " if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-more-btn')){var sb=body.querySelector('[data-act=\"gsearch2\"]');if(sb)sb.scrollIntoView({block:'center'})}return}",GUIDES)
+ " if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-dir')){var sb=body.querySelector('[data-act=\"gsearch2\"]');if(sb)sb.scrollIntoView({block:'center'})}return}",GUIDES)
 
 # 3. add the fixes layer at the end of the page content
 body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'
@@ -76,7 +73,7 @@ app_dir=os.path.join(here,'docs'); os.makedirs(app_dir,exist_ok=True)
 head_add=('<link rel="manifest" href="manifest.webmanifest">\n'
  '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n'
  '<link rel="apple-touch-icon" href="icon-192.png">\n'
- '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+ '<meta name="mobile-web-app-capable" content="yes">\n'
  '<meta name="apple-mobile-web-app-title" content="Farm Box">\n')
 reg=("<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){"
  "window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>\n")
