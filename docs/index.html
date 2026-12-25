@@ -4658,6 +4658,97 @@ root.addEventListener('click',function(ev){
  }
 });
 
+/* ===== round 4: one farm is always "open"; make that visible and switchable everywhere ===== */
+var FARM_TABS={units:1,budget:1,expenses:1,income:1,stock:1,cost:1};
+function farmLabel(e){var f=e.f||{};if(!(e.name||'').trim()&&!f.br)return 'New farm (not set up yet)';return farmNameOf(e)+(f.br&&!f.done?' (unfinished)':'')}
+function openFarmName(){var e=farmById(S.active);return e?farmNameOf(e):((F.name||'').trim()||(F.br?farmDefaultName(F):''))}
+function startNewFarm(){
+ farmStash();S.farms=S.farms||[];
+ var e=farmNewEntry(null);S.farms.push(e);S.active=e.id;farmApply(e);save();
+ tab='setup';F.step=0;F.reach=0;fSave();render();window.scrollTo(0,0);toast('New farm started');
+}
+function switchFarm(id){
+ if(!id||id===S.active)return;
+ farmStash();var e=farmById(id);if(!e)return;
+ S.active=e.id;farmApply(e);save();render();toast('Now showing '+farmNameOf(e));
+}
+
+/* header: the title becomes a farm switcher once there is a farm */
+var heroRow=root.querySelector('.fbx-hero .fbx-hero-row');
+var farmBox=document.createElement('div');farmBox.className='fbx-farmpick';
+farmBox.innerHTML='<label for="fbxFarmSel">Farm</label><select id="fbxFarmSel" aria-label="Open farm"></select>';
+if(heroRow&&heroRow.firstElementChild)heroRow.firstElementChild.insertBefore(farmBox,heroRow.firstElementChild.firstChild);
+var farmSel=farmBox.querySelector('select');
+farmSel.addEventListener('change',function(){
+ var v=farmSel.value;
+ if(v==='__new'){startNewFarm();return}
+ if(v==='__all'){tab='dash';render();var c=body.querySelector('.fbx-compare');if(c)c.scrollIntoView({block:'start'});return}
+ switchFarm(v);
+});
+function renderFarmPick(){
+ var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');
+ if(!list.length){farmBox.style.display='none';if(h1){h1.style.display='';h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance'}return}
+ farmBox.style.display='';if(h1)h1.style.display='none';
+ farmSel.innerHTML=list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
+  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
+}
+
+/* data tabs say which farm the entries go to, and ask for a farm when there is none */
+function hasLooseData(){return !!((S.budgets||[]).length||(S.expenses||[]).length||(S.incomes||[]).length||(S.units||[]).length||(S.items||[]).length)}
+function farmFirstCard(){
+ var draft=F.br&&!F.done;
+ return '<div class="fbx-card fbx-farmfirst"><p class="fbx-eyebrow">One farm at a time</p><h3 class="fbx-h2" style="margin:3px 0 4px">'+(draft?'Finish setting up '+esc(openFarmName())+' first':'Set up a farm first')+'</h3>'+
+  '<p class="fbx-hint" style="margin:0 0 12px">Units, budget, expenses, sales and stock are kept separately for each farm, so Farm Box needs to know which farm they belong to. Only the branch and crop are required, everything else can be skipped.</p>'+
+  '<button class="fbx-btn" data-act="'+(draft?'dcont':'wzstart')+'">'+(draft?'Continue the setup':'Set up a farm')+'</button></div>';
+}
+function farmStrip(){
+ var list=S.farms||[];
+ return '<div class="fbx-farmstrip"><span>Entries here belong to <b>'+esc(openFarmName())+'</b>, season '+esc(S.season)+'.</span>'+
+  (list.length>1?'<button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmpick">Change farm</button>':'')+'</div>';
+}
+Object.keys(FARM_TABS).forEach(function(k){
+ var base=VIEWS[k];if(!base)return;
+ VIEWS[k]=function(){
+  if(!(S.farms||[]).length&&!hasLooseData())return farmFirstCard();
+  return farmStrip()+base();
+ };
+});
+
+/* dashboard: compare every farm for the season, one tap opens a farm */
+function farmTotals(e){
+ var live=e.id===S.active,b=live?S.budgets:(e.budgets||[]),x=live?S.expenses:(e.expenses||[]),i=live?S.incomes:(e.incomes||[]);
+ var inS=function(r){return !r.season||r.season===S.season};
+ var planned=sum(b.filter(inS),function(r){return r.planned}),spent=sum(x.filter(inS),function(r){return r.amount}),income=sum(i.filter(inS),function(r){return r.amount});
+ return {planned:planned,spent:spent,income:income,net:income-spent};
+}
+function moneyS(n){return (n<0?'\u2212':'')+money(Math.abs(n))}
+function compareCard(){
+ var list=S.farms||[];if(list.length<2)return '';
+ var tot={planned:0,spent:0,income:0,net:0};
+ var rows=list.map(function(e){var t=farmTotals(e);for(var k in tot)tot[k]+=t[k];
+  return '<tr'+(e.id===S.active?' class="on"':'')+'><th><button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmopen" data-v="'+esc(e.id)+'">'+esc(farmLabel(e))+'</button>'+(e.id===S.active?' <small>open</small>':'')+'</th><td>'+money(t.planned)+'</td><td>'+money(t.spent)+'</td><td>'+money(t.income)+'</td><td class="'+(t.net<0?'neg':'')+'">'+moneyS(t.net)+'</td></tr>'}).join('');
+ return '<div class="fbx-card fbx-compare"><h3 class="fbx-h2">All farms, season '+esc(S.season)+'</h3><p class="fbx-hint">Tap a farm to open it. The rest of Farm Box then shows that farm.</p>'+
+  '<div class="fbx-tablewrap"><table class="fbx-tbl"><thead><tr><th>Farm</th><th>Planned</th><th>Spent</th><th>Income</th><th>Net</th></tr></thead><tbody>'+rows+
+  '<tr><th>All farms</th><td>'+money(tot.planned)+'</td><td>'+money(tot.spent)+'</td><td>'+money(tot.income)+'</td><td class="'+(tot.net<0?'neg':'')+'">'+moneyS(tot.net)+'</td></tr></tbody></table></div></div>';
+}
+var _dashView2=VIEWS.dash;
+VIEWS.dash=function(){
+ var h=_dashView2(),c=compareCard();
+ if(!c)return h;
+ var at='<div class="fbx-stats">';
+ return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
+};
+
+var _renderBase=render;
+render=function(){_renderBase();renderFarmPick()};
+
+root.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act]');if(!t)return;
+ var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
+ if(a==='farmopen'){switchFarm(v);return}
+ if(a==='farmpick'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){farmSel.focus();try{farmSel.showPicker&&farmSel.showPicker()}catch(e){}},300);return}
+});
+
 load();render();
 })();
 
@@ -4803,6 +4894,24 @@ load();render();
 @media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-card:has(> .fbx-flex > .fbx-flex > [data-v="protect"]){grid-column:1/-1}}
 /* while a setup is unfinished, its card replaces the "Your farm" card, which would repeat it */
 #fbxBody:has(> .fbx-draft) > .fbx-card:has(#fbxPlanTitle){display:none}
+
+/* ===== round 4: farm switcher in the header, farm strip on data tabs, all-farms comparison ===== */
+#fbx .fbx-farmpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin-bottom:2px}
+#fbx .fbx-farmpick label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c8973f}
+#fbx .fbx-farmpick select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;padding:2px 30px 2px 0;font:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#14211b;cursor:pointer;text-overflow:ellipsis}
+#fbx .fbx-farmpick select:hover,#fbx .fbx-farmpick select:focus{border-color:#cfcdbf;background-color:#fff;padding-left:8px;outline:none}
+#fbx .fbx-hero-row > div:first-child{min-width:0;flex:1 1 auto}
+@media(max-width:600px){#fbx .fbx-farmpick select{font-size:18px}}
+#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;padding:9px 12px;border-radius:11px;background:#eef3ee;border:1px solid #d8e3da;font-size:13px;color:#2c3b33}
+#fbx .fbx-farmstrip b{color:#14352a}
+#fbx .fbx-linkbtn-plain{color:#14352a;font-weight:600}
+#fbx .fbx-farmfirst{border-left:4px solid #c8973f}
+#fbx .fbx-compare .fbx-tbl td,#fbx .fbx-compare .fbx-tbl th{white-space:nowrap}
+#fbx .fbx-compare .fbx-tbl th .fbx-linkbtn{font-size:13px;text-align:left}
+#fbx .fbx-compare .fbx-tbl th small{color:#6b7a72;font-weight:500}
+#fbx .fbx-compare .fbx-tbl tr.on th,#fbx .fbx-compare .fbx-tbl tr.on td{background:#f3f8f3}
+#fbx .fbx-compare .fbx-tbl td.neg{color:#9c3a29}
+@media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-compare{grid-column:1/-1}}
 </style>
 <script>
 (function(){

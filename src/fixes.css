@@ -138,3 +138,21 @@
 @media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-card:has(> .fbx-flex > .fbx-flex > [data-v="protect"]){grid-column:1/-1}}
 /* while a setup is unfinished, its card replaces the "Your farm" card, which would repeat it */
 #fbxBody:has(> .fbx-draft) > .fbx-card:has(#fbxPlanTitle){display:none}
+
+/* ===== round 4: farm switcher in the header, farm strip on data tabs, all-farms comparison ===== */
+#fbx .fbx-farmpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin-bottom:2px}
+#fbx .fbx-farmpick label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c8973f}
+#fbx .fbx-farmpick select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;padding:2px 30px 2px 0;font:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#14211b;cursor:pointer;text-overflow:ellipsis}
+#fbx .fbx-farmpick select:hover,#fbx .fbx-farmpick select:focus{border-color:#cfcdbf;background-color:#fff;padding-left:8px;outline:none}
+#fbx .fbx-hero-row > div:first-child{min-width:0;flex:1 1 auto}
+@media(max-width:600px){#fbx .fbx-farmpick select{font-size:18px}}
+#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;padding:9px 12px;border-radius:11px;background:#eef3ee;border:1px solid #d8e3da;font-size:13px;color:#2c3b33}
+#fbx .fbx-farmstrip b{color:#14352a}
+#fbx .fbx-linkbtn-plain{color:#14352a;font-weight:600}
+#fbx .fbx-farmfirst{border-left:4px solid #c8973f}
+#fbx .fbx-compare .fbx-tbl td,#fbx .fbx-compare .fbx-tbl th{white-space:nowrap}
+#fbx .fbx-compare .fbx-tbl th .fbx-linkbtn{font-size:13px;text-align:left}
+#fbx .fbx-compare .fbx-tbl th small{color:#6b7a72;font-weight:500}
+#fbx .fbx-compare .fbx-tbl tr.on th,#fbx .fbx-compare .fbx-tbl tr.on td{background:#f3f8f3}
+#fbx .fbx-compare .fbx-tbl td.neg{color:#9c3a29}
+@media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-compare{grid-column:1/-1}}
