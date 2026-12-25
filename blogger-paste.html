@@ -302,7 +302,7 @@
 </style>
 <div class="fbx" id="fbx">
   <div class="fbx-top">
-    <div class="fbx-leaf"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 8-5 13-12 13H5c0-8 5-13 12-13z"/><path d="M4 20c2-6 6-9 11-11"/></svg></div>
+    <div class="fbx-leaf"><svg class='fbx-mark' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='AgriHandbook'><defs><linearGradient id='agLgM' x1='0.15' x2='0.85' y1='0' y2='1'><stop offset='0' stop-color='#E5C07B'></stop><stop offset='1' stop-color='#C8973F'></stop></linearGradient></defs><rect fill='#0F2A21' height='120' rx='26' width='120'></rect><path d='M60 21 C78 36 91 51 91 67 C91 83 77 94 60 94 C43 94 29 83 29 67 C29 51 42 36 60 21 Z' fill='url(#agLgM)'></path><path d='M60 27 L60 103' opacity='0.9' stroke='#0F2A21' stroke-linecap='round' stroke-width='3.2'></path><path d='M60 47 L44 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 47 L76 41' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L41 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 63 L79 58' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L45 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path><path d='M60 79 L75 75' opacity='0.72' stroke='#0F2A21' stroke-linecap='round' stroke-width='2.3'></path></svg></div>
     <div class="fbx-brand">Farm Box</div>
   </div>
   <div class="fbx-hero">
@@ -4645,24 +4645,21 @@ function switchFarm(id){
  S.active=e.id;farmApply(e);save();render();toast('Now showing '+farmNameOf(e));
 }
 
-/* header: the title becomes a farm switcher once there is a farm */
-var heroRow=root.querySelector('.fbx-hero .fbx-hero-row');
-var farmBox=document.createElement('div');farmBox.className='fbx-farmpick';
-farmBox.innerHTML='<label for="fbxFarmSel">Farm</label><select id="fbxFarmSel" aria-label="Open farm"></select>';
-if(heroRow&&heroRow.firstElementChild)heroRow.firstElementChild.insertBefore(farmBox,heroRow.firstElementChild.firstChild);
-var farmSel=farmBox.querySelector('select');
-farmSel.addEventListener('change',function(){
- var v=farmSel.value;
+/* header: the title shows the open farm's name */
+function renderFarmPick(){
+ var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
+ if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
+ else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+}
+function farmOptions(){
+ var list=S.farms||[];
+ return list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
+  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
+}
+function onFarmMenu(v){
  if(v==='__new'){startNewFarm();return}
  if(v==='__all'){tab='dash';render();var c=body.querySelector('.fbx-compare');if(c)c.scrollIntoView({block:'start'});return}
  switchFarm(v);
-});
-function renderFarmPick(){
- var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');
- if(!list.length){farmBox.style.display='none';if(h1){h1.style.display='';h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance'}return}
- farmBox.style.display='';if(h1)h1.style.display='none';
- farmSel.innerHTML=list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
-  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
 }
 
 /* data tabs say which farm the entries go to, and ask for a farm when there is none */
@@ -4674,9 +4671,11 @@ function farmFirstCard(){
   '<button class="fbx-btn" data-act="'+(draft?'dcont':'wzstart')+'">'+(draft?'Continue the setup':'Set up a farm')+'</button></div>';
 }
 function farmStrip(){
- var list=S.farms||[];
- return '<div class="fbx-farmstrip"><span>Entries here belong to <b>'+esc(openFarmName())+'</b>, season '+esc(S.season)+'.</span>'+
-  (list.length>1?'<button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmpick">Change farm</button>':'')+'</div>';
+ if(!(S.farms||[]).length)return '';
+ var word={setup:'Setting up',dash:'Showing'}[tab]||'Entries go to';
+ return '<div class="fbx-farmstrip"><label class="fbx-farmstrip-l" for="fbxFarmMenu">'+word+'</label>'+
+  '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
+  '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
 }
 Object.keys(FARM_TABS).forEach(function(k){
  var base=VIEWS[k];if(!base)return;
@@ -4705,20 +4704,26 @@ function compareCard(){
 }
 var _dashView2=VIEWS.dash;
 VIEWS.dash=function(){
- var h=_dashView2(),c=compareCard();
+ var h=farmStrip()+_dashView2(),c=compareCard();
  if(!c)return h;
  var at='<div class="fbx-stats">';
  return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
 };
 
+var _setupView2=VIEWS.setup;
+VIEWS.setup=function(){return farmStrip()+_setupView2()};
+
 var _renderBase=render;
 render=function(){_renderBase();renderFarmPick()};
 
+root.addEventListener('change',function(ev){
+ var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='farmmenu')return;
+ onFarmMenu(t.value);
+});
 root.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='farmopen'){switchFarm(v);return}
- if(a==='farmpick'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){farmSel.focus();try{farmSel.showPicker&&farmSel.showPicker()}catch(e){}},300);return}
 });
 
 load();render();
@@ -4868,14 +4873,6 @@ load();render();
 #fbxBody:has(> .fbx-draft) > .fbx-card:has(#fbxPlanTitle){display:none}
 
 /* ===== round 4: farm switcher in the header, farm strip on data tabs, all-farms comparison ===== */
-#fbx .fbx-farmpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin-bottom:2px}
-#fbx .fbx-farmpick label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c8973f}
-#fbx .fbx-farmpick select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;min-width:0;border:1px solid transparent;border-radius:10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center;padding:2px 30px 2px 0;font:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#14211b;cursor:pointer;text-overflow:ellipsis}
-#fbx .fbx-farmpick select:hover,#fbx .fbx-farmpick select:focus{border-color:#cfcdbf;background-color:#fff;padding-left:8px;outline:none}
-#fbx .fbx-hero-row > div:first-child{min-width:0;flex:1 1 auto}
-@media(max-width:600px){#fbx .fbx-farmpick select{font-size:18px}}
-#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;padding:9px 12px;border-radius:11px;background:#eef3ee;border:1px solid #d8e3da;font-size:13px;color:#2c3b33}
-#fbx .fbx-farmstrip b{color:#14352a}
 #fbx .fbx-linkbtn-plain{color:#14352a;font-weight:600}
 #fbx .fbx-farmfirst{border-left:4px solid #c8973f}
 #fbx .fbx-compare .fbx-tbl td,#fbx .fbx-compare .fbx-tbl th{white-space:nowrap}
@@ -4884,6 +4881,16 @@ load();render();
 #fbx .fbx-compare .fbx-tbl tr.on th,#fbx .fbx-compare .fbx-tbl tr.on td{background:#f3f8f3}
 #fbx .fbx-compare .fbx-tbl td.neg{color:#9c3a29}
 @media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-compare{grid-column:1/-1}}
+
+/* ===== round 5: farm menu at the top of each section, site logo ===== */
+#fbx .fbx-farmstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:12px;background:#eef3ee;border:1px solid #d8e3da;font-size:12.5px;color:#43544b}
+#fbx .fbx-farmstrip-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#2b7a52}
+#fbx .fbx-farmmenu{flex:1 1 180px;min-width:0;max-width:420px;padding:8px 34px 8px 12px;border:1px solid #c9d8cc;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314352a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:15px;font-weight:700;color:#14211b;cursor:pointer}
+#fbx .fbx-farmmenu:focus{outline:2px solid #c8973f;outline-offset:1px}
+#fbx .fbx-farmstrip-s{margin-left:auto;color:#6b7a72}
+@media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-farmstrip{grid-column:1/-1}}
+#fbx .fbx-leaf .fbx-mark{width:34px;height:34px;display:block}
+#fbx .fbx-leaf:has(.fbx-mark){background:none!important;box-shadow:none!important;padding:0!important;width:34px;height:34px}
 </style>
 <script>
 (function(){

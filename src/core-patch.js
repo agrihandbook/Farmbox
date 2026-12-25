@@ -90,24 +90,21 @@ function switchFarm(id){
  S.active=e.id;farmApply(e);save();render();toast('Now showing '+farmNameOf(e));
 }
 
-/* header: the title becomes a farm switcher once there is a farm */
-var heroRow=root.querySelector('.fbx-hero .fbx-hero-row');
-var farmBox=document.createElement('div');farmBox.className='fbx-farmpick';
-farmBox.innerHTML='<label for="fbxFarmSel">Farm</label><select id="fbxFarmSel" aria-label="Open farm"></select>';
-if(heroRow&&heroRow.firstElementChild)heroRow.firstElementChild.insertBefore(farmBox,heroRow.firstElementChild.firstChild);
-var farmSel=farmBox.querySelector('select');
-farmSel.addEventListener('change',function(){
- var v=farmSel.value;
+/* header: the title shows the open farm's name */
+function renderFarmPick(){
+ var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
+ if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
+ else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+}
+function farmOptions(){
+ var list=S.farms||[];
+ return list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
+  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
+}
+function onFarmMenu(v){
  if(v==='__new'){startNewFarm();return}
  if(v==='__all'){tab='dash';render();var c=body.querySelector('.fbx-compare');if(c)c.scrollIntoView({block:'start'});return}
  switchFarm(v);
-});
-function renderFarmPick(){
- var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');
- if(!list.length){farmBox.style.display='none';if(h1){h1.style.display='';h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance'}return}
- farmBox.style.display='';if(h1)h1.style.display='none';
- farmSel.innerHTML=list.map(function(e){return '<option value="'+esc(e.id)+'"'+(e.id===S.active?' selected':'')+'>'+esc(farmLabel(e))+'</option>'}).join('')+
-  '<option disabled>\u2500\u2500\u2500\u2500\u2500\u2500</option>'+(list.length>1?'<option value="__all">Compare all farms</option>':'')+'<option value="__new">+ Set up a new farm</option>';
 }
 
 /* data tabs say which farm the entries go to, and ask for a farm when there is none */
@@ -119,9 +116,11 @@ function farmFirstCard(){
   '<button class="fbx-btn" data-act="'+(draft?'dcont':'wzstart')+'">'+(draft?'Continue the setup':'Set up a farm')+'</button></div>';
 }
 function farmStrip(){
- var list=S.farms||[];
- return '<div class="fbx-farmstrip"><span>Entries here belong to <b>'+esc(openFarmName())+'</b>, season '+esc(S.season)+'.</span>'+
-  (list.length>1?'<button class="fbx-linkbtn fbx-linkbtn-plain" data-act="farmpick">Change farm</button>':'')+'</div>';
+ if(!(S.farms||[]).length)return '';
+ var word={setup:'Setting up',dash:'Showing'}[tab]||'Entries go to';
+ return '<div class="fbx-farmstrip"><label class="fbx-farmstrip-l" for="fbxFarmMenu">'+word+'</label>'+
+  '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
+  '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
 }
 Object.keys(FARM_TABS).forEach(function(k){
  var base=VIEWS[k];if(!base)return;
@@ -150,18 +149,24 @@ function compareCard(){
 }
 var _dashView2=VIEWS.dash;
 VIEWS.dash=function(){
- var h=_dashView2(),c=compareCard();
+ var h=farmStrip()+_dashView2(),c=compareCard();
  if(!c)return h;
  var at='<div class="fbx-stats">';
  return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
 };
 
+var _setupView2=VIEWS.setup;
+VIEWS.setup=function(){return farmStrip()+_setupView2()};
+
 var _renderBase=render;
 render=function(){_renderBase();renderFarmPick()};
 
+root.addEventListener('change',function(ev){
+ var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='farmmenu')return;
+ onFarmMenu(t.value);
+});
 root.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='farmopen'){switchFarm(v);return}
- if(a==='farmpick'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){farmSel.focus();try{farmSel.showPicker&&farmSel.showPicker()}catch(e){}},300);return}
 });

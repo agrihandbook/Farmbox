@@ -43,6 +43,11 @@ body=swap(body," bits.push(f.item?(f.item+(f.variant?' '+f.variant:'')):'Not set
 # deleting the last farm leaves an empty list instead of a blank "Untitled setup"
 body=swap(body,"   var nx=S.farms[0];\n   if(!nx){nx=farmNewEntry(null);S.farms=[nx]}\n   S.active=nx.id;farmApply(nx);\n",
  "   var nx=S.farms[0];\n   if(nx){S.active=nx.id;farmApply(nx)}\n   else{S.active='';F=fBlank();fSave();S.units=[];S.budgets=[];S.expenses=[];S.incomes=[];S.items=[];S.moves=[];S.unitSkip=false}\n")
+# the Farm Box badge uses the AgriHandbook mark from the website
+import re as _re
+_m=_re.search(r'<div class="fbx-leaf">(<svg.*?</svg>)</div>',body,_re.S)
+assert _m, 'fbx-leaf svg not found'
+body=body[:_m.start(1)]+rd('src/logo-mark.svg')+body[_m.end(1):]
 # 4. step navigation, Skip, delete unfinished setup: runs inside the app so it can use the app's own state
 body=swap(body,"\nload();render();\n})();","\n"+rd('src/core-patch.js')+"\nload();render();\n})();")
 
@@ -62,21 +67,24 @@ shell='''<!doctype html>
 html,body{margin:0;padding:0}
 body{background:#f4f3ed}
 #fbx{margin:0 auto!important}
-.fbx-site-bar{background:#0f2a21;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.fbx-site-bar a{color:#fff;text-decoration:none}
-.fbx-site-bar a+a{font-weight:400;font-size:13px;opacity:.85}
+.fbx-site-bar{position:relative;z-index:7;background:rgba(247,244,236,.94);border-bottom:1px solid #e4e2d7;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.fbx-site-logo{display:block;line-height:0}
+.fbx-site-logo svg{display:block;width:230px;height:auto}
+.fbx-site-back{color:#16452e;text-decoration:none;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid #e4e2d7;background:#fff}
+@media(max-width:600px){.fbx-site-logo svg{width:176px}.fbx-site-back{padding:6px 10px;font-size:12px}}
 .fbx-site-foot{text-align:center;padding:4px 12px 22px;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#6b7a72}
 .fbx-site-foot a{color:#0f2a21}
 @media(max-width:600px){.fbx-data{border-radius:0;border-left:0;border-right:0}}
 </style>
 </head>
 <body>
-<div class="fbx-site-bar"><a href="https://www.agrihandbook.com/">AgriHandbook</a><a href="https://www.agrihandbook.com/">Back to the library</a></div>
+<div class="fbx-site-bar"><a class="fbx-site-logo" href="https://www.agrihandbook.com/" aria-label="AgriHandbook home">@@LOGO@@</a><a class="fbx-site-back" href="https://www.agrihandbook.com/">Back to the library</a></div>
 '''+body+'''
 <div class="fbx-site-foot"><a href="https://www.agrihandbook.com/p/privacy-policy.html">Privacy</a> &middot; <a href="https://www.agrihandbook.com/p/disclaimer.html">Disclaimer</a></div>
 </body>
 </html>
 '''
+shell=shell.replace('@@LOGO@@',rd('src/logo-lockup.svg'))
 open(os.path.join(here,'farmbox-standalone.html'),'w',encoding='utf8').write(shell)
 print('built', len(body), len(shell))
 
@@ -84,8 +92,9 @@ print('built', len(body), len(shell))
 import shutil
 app_dir=os.path.join(here,'docs'); os.makedirs(app_dir,exist_ok=True)
 head_add=('<link rel="manifest" href="manifest.webmanifest">\n'
+ '<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n'
  '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n'
- '<link rel="apple-touch-icon" href="icon-192.png">\n'
+ '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-180.png">\n'
  '<meta name="mobile-web-app-capable" content="yes">\n'
  '<meta name="apple-mobile-web-app-title" content="Farm Box">\n')
 reg=("<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){"
@@ -96,7 +105,7 @@ open(os.path.join(app_dir,'index.html'),'w',encoding='utf8').write(page)
 for f in ('manifest.webmanifest','sw.js'): shutil.copy(os.path.join(here,'src',f),os.path.join(app_dir,f))
 open(os.path.join(app_dir,'CNAME'),'w').write('app.agrihandbook.com\n')
 open(os.path.join(app_dir,'.nojekyll'),'w').write('')
-for f in ('icon-192.png','icon-512.png'):
+for f in ('icon-192.png','icon-512.png','icon-maskable-512.png','favicon-32.png','apple-touch-180.png'):
     src=os.path.join(here,'src',f)
     if os.path.exists(src): shutil.copy(src,os.path.join(app_dir,f))
     else: print('missing icon',f)
