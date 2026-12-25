@@ -49,7 +49,7 @@ function buildPrompt(item, part, symptoms, candidates) {
     'Then compare with this list of problems known for this crop:',
     list,
     'Rules:',
-    '- Choose at most 3 problems from the list, best first, and only when the visible signs support them. Use the exact names from the list.',
+    '- Choose at most 3 problems from the list, best first, and only when the visible signs support them. Give each one by its number in the list (field id) and its name.',
     '- confidence is "high" only when the signs are distinctive and clearly visible; "medium" when likely but other causes fit; "low" when it is a weak possibility.',
     '- If the photos are blurred, too far, too dark, or do not show the problem, say so in quality and return no matches rather than guessing.',
     '- If what you see is clearly a problem that is not in the list, put its common name in guess and explain briefly in note.',
@@ -68,11 +68,12 @@ const SCHEMA = {
       items: {
         type: 'OBJECT',
         properties: {
+          id: { type: 'INTEGER' },
           name: { type: 'STRING' },
           confidence: { type: 'STRING', enum: ['high', 'medium', 'low'] },
           seen: { type: 'STRING' },
         },
-        required: ['name', 'confidence', 'seen'],
+        required: ['id', 'name', 'confidence', 'seen'],
       },
     },
     guess: { type: 'STRING' },
@@ -153,9 +154,18 @@ async function identify(req, env, headers) {
     return reply({ ok: false, error: 'reader unavailable', tried }, 502, headers);
   }
 
-  const byName = new Map(candidates.map(c => [c.n.toLowerCase(), c]));
+  const norm = v => String(v || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const pick = m => {
+    const i = Number(m.id);
+    if (Number.isInteger(i) && i >= 1 && i <= candidates.length) return candidates[i - 1];
+    const n = norm(m.name);
+    if (!n) return null;
+    return candidates.find(c => norm(c.n) === n) || candidates.find(c => { const k = norm(c.n); return k && (n.includes(k) || k.includes(n)); }) || null;
+  };
+  const seenIds = new Set();
   const matches = (result.matches || []).slice(0, 3).map(m => {
-    const c = byName.get(String(m.name || '').toLowerCase());
+    const c = pick(m);
+    if (!c || seenIds.has(c.n)) return null; seenIds.add(c.n);
     return c ? { n: c.n, k: c.k, s: c.s, a: c.a, confidence: m.confidence, seen: clean(m.seen, 300) } : null;
   }).filter(Boolean);
   return reply({
