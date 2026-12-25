@@ -157,7 +157,10 @@ VIEWS.dash=function(){
 };
 
 var _setupView2=VIEWS.setup;
-VIEWS.setup=function(){return farmStrip()+_setupView2()};
+VIEWS.setup=function(){
+ var h=farmStrip()+_setupView2();
+ return h.replace('<div id="fbxWx">','<p class="fbx-hint fbx-locnote">The district and state, or your position if you press Use my location, are sent to Open-Meteo only to get the weather. Everything you type here stays on this device; the position is not saved.</p><div id="fbxWx">');
+};
 
 /* ===== round 6: the workbench holds everything for the open farm, not only the guide and protection ===== */
 var WB_SECTIONS=[['guide',null],['protect',null],['units','Units'],['budget','Budget'],['expenses','Expenses'],['income','Income'],['stock','Stock'],['cost','Cost per kg']];
@@ -254,7 +257,7 @@ VIEWS.protect=function(){
  var parts='<div class="fbx-f fbx-partpick"><label>Which part is shown?</label><select data-act="pppart"><option value="">Choose the part</option>'+PARTS.map(function(p){return '<option'+(PPT.part===p?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'</select></div>';
  h=h.slice(0,end)+'<div class="fbx-thumbs">'+extra+more+'</div><p class="fbx-hint" style="margin:4px 0 8px">'+pptPhotos().length+' of '+PHOTO_MAX+' photos.</p>'+parts+h.slice(end);
  h=h.replace('<p class="fbx-hint" style="margin:2px 0 0">The photo is sent to the plant protection reader, which names the closest problems below. It is not saved and not shown to anyone.</p>',
-  '<p class="fbx-hint" style="margin:2px 0 0">The photos, the crop, the part and the signs you tick are sent to Google Gemini, which compares them with the problems listed for this crop. Farm Box does not keep the photos.</p>');
+  '<p class="fbx-hint" style="margin:2px 0 0">The photos, the crop, the part and the signs you tick are sent through the AgriHandbook photo reader (or its Base44 backup) to Google Gemini, which compares them with the problems listed for this crop. Farm Box does not keep the photos. Google may keep and review what is sent to its free Gemini service, so leave people and documents out of the frame.</p>');
  if(PPT.ai&&PPT.ai.observed)h=h.replace('<p class="fbx-eyebrow">From your photo</p>','<p class="fbx-eyebrow">From your photo</p><p class="fbx-observed"><b>What the reader saw:</b> '+esc(PPT.ai.observed)+'</p>');
  return h;
 };

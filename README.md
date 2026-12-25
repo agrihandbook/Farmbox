@@ -51,7 +51,10 @@ so users can keep a copy or move to another device.
 17. "On AgriHandbook" links in each section, picked for the open farm's crop: crop guides, mandi prices,
     calculators and schemes. The app reads the site's post list once a day, so new posts appear without an app
     update; `src/links-snapshot.json` (refreshed by `build.py`) is the built-in copy.
-18. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+18. Data disclosures: "How Farm Box handles your data" in the farm data box, notes where data leaves the
+    device (photo diagnosis, Use my location), and `privacy/farm-box-privacy-section.html` for the site's
+    privacy policy page.
+19. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 

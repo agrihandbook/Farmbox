@@ -1,0 +1,20 @@
+Farm Box
+
+Farm Box is the farm planning tool at app.agrihandbook.com (https://app.agrihandbook.com/) and on the Farm Box page (https://www.agrihandbook.com/p/farm-box-farm-profile-production-units.html) of this site. It works without an account.
+
+What Farm Box stores, and where
+
+Everything you enter is saved in your own browser, on your own device, using the browser's local storage. This includes your farms and their names, setup answers (crop, variety, land, soil, and the state, district and village or survey number you type), production units, budgets, expenses with vendors and payment method, sales with buyers and quantities, stock, and your plant protection choices. It is not sent to AgriHandbook or stored on any server, and we cannot see it.
+If you add a soil test report, it is read on your device and only the file name and the values found in it are kept. Farm Box also keeps a copy of the list of AgriHandbook posts so it can link to them, and an offline copy of the app's own files. Neither contains anything about you.
+The data stays until you delete it. You can delete a farm with its Delete button, or remove everything by clearing this site's data in your browser settings. Data saved on www.agrihandbook.com and on app.agrihandbook.com is kept separately, and clearing one does not clear the other.
+Backup files you download from Farm Box contain all of your farm data in plain text. They are saved where you choose, and you are responsible for keeping them private.
+
+What Farm Box sends, and to whom
+
+Farm Box sends information out only when you use these features:
+
+- Photo diagnosis. When you press Read the photo, the photos, the crop name, the part of the plant shown, the signs you ticked and the list of problems known for that crop are sent to the AgriHandbook photo reader, which runs on Cloudflare, and from there to Google's Gemini service for analysis. If that reader is unavailable, the same request goes to a backup reader hosted on Base44, which also uses Gemini. Farm Box does not store your photos. Cloudflare sees your network address when the request arrives, and the reader keeps it in memory for up to ten minutes only to limit how many photos one visitor can send. Under Google's terms for its unpaid Gemini service, Google may keep content sent to it and have it reviewed by people to improve its products. Please do not photograph people, documents or anything private. See Google's Gemini API terms (https://ai.google.dev/gemini-api/terms).
+- Weather. When you ask for the weather, the district and state you entered, or your device's position if you press Use my location, are sent to Open-Meteo (https://open-meteo.com/en/terms) to get the forecast. Your browser asks your permission before sharing your position, and Farm Box does not save it.
+- Links to AgriHandbook. Once a day Farm Box reads the list of posts from this site so it can link to them. No information about you or your farm is sent.
+
+The app at app.agrihandbook.com is served by GitHub Pages, which, like any web host, receives your network address when the page loads. The Farm Box page on www.agrihandbook.com is part of this site, so the analytics and advertising described above also apply there.
