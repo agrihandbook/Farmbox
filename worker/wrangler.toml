@@ -5,6 +5,6 @@ workers_dev = true
 
 [vars]
 # Tried in order. The first that answers is used; the rest are fallbacks
-# (for example when billing is not on for a Pro model).
-GEMINI_MODELS = "gemini-pro-latest,gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest"
+# (for example when a model is busy). Put "gemini-pro-latest," first once billing is on.
+GEMINI_MODELS = "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest"
 ALLOWED_ORIGINS = "https://app.agrihandbook.com,https://www.agrihandbook.com,https://agrihandbook.com"
