@@ -81,17 +81,19 @@ const SCHEMA = {
   required: ['quality', 'observed', 'matches', 'note'],
 };
 
-async function askGemini(env, model, parts) {
+async function askGemini(env, model, parts, ms) {
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), ms);
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
+    signal: ctl.signal,
     headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
       contents: [{ role: 'user', parts }],
       generationConfig: { temperature: 0.2, responseMimeType: 'application/json', responseSchema: SCHEMA },
     }),
   });
-  const text = await res.text();
+  const text = await res.text().finally(() => clearTimeout(timer));
   if (!res.ok) {
     const e = new Error(`gemini ${res.status}`); e.status = res.status;
     try { const j = JSON.parse(text); e.detail = clean(j && j.error && (j.error.status + ': ' + j.error.message), 240); } catch { e.detail = clean(text, 240); }
@@ -131,9 +133,20 @@ async function identify(req, env, headers) {
   const models = (env.GEMINI_MODELS || 'gemini-flash-latest').split(',').map(s => s.trim()).filter(Boolean);
   let result = null, used = '';
   const tried = [];
-  for (const m of models) {
-    try { result = await askGemini(env, m, parts); used = m; break; }
-    catch (e) { tried.push({ model: m, status: e.status || 0, why: e.detail || e.message }); }
+  /* stay inside the app's 60 second wait: about 50 seconds in all */
+  const start = Date.now(), budget = 50_000;
+  outer: for (const m of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const left = budget - (Date.now() - start);
+      if (left < 4000) { tried.push({ model: m, status: 0, why: 'skipped, out of time' }); break outer; }
+      try { result = await askGemini(env, m, parts, Math.min(left, 30_000)); used = m; break outer; }
+      catch (e) {
+        const why = e.name === 'AbortError' ? 'timed out' : (e.detail || e.message);
+        tried.push({ model: m, status: e.status || 0, why });
+        if (e.status === 503 && attempt === 0) { await new Promise(r => setTimeout(r, 1200)); continue; }
+        break;
+      }
+    }
   }
   if (!result) {
     console.log('gemini failed', JSON.stringify(tried));
