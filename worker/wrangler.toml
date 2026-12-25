@@ -1,0 +1,10 @@
+name = "farmbox-photo"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Tried in order. The first that answers is used; the rest are fallbacks
+# (for example when billing is not on for a Pro model).
+GEMINI_MODELS = "gemini-pro-latest,gemini-flash-latest"
+ALLOWED_ORIGINS = "https://app.agrihandbook.com,https://www.agrihandbook.com,https://agrihandbook.com"
