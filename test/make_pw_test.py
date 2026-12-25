@@ -9,6 +9,8 @@ js=r'''async (page) => {
 const SA=%s, BP=%s, ORIG_HEAD=%s, ORIG_LEN=%d;
 const SHOTS='/projects/sandbox/.kiro/artifacts/screenshots/';
 const R={errors:[]};
+const quickFarm=async()=>{await page.click('.fbx-tab[data-t="setup"]');await page.waitForTimeout(250);const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Agronomy/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:'Paddy'});await page.waitForTimeout(250);for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}};
+
 page.on('pageerror',e=>R.errors.push(e.message));
 await page.unrouteAll({behavior:'ignoreErrors'});
 await page.setViewportSize({width:390,height:844});
@@ -33,6 +35,7 @@ await page.selectOption('.fbx-pickbox[data-for="gseg"] select',{index:1});await 
 R.afterShowAll=await page.evaluate(()=>({items:document.querySelectorAll('#fbxBody .fbx-opt').length,active:(document.querySelector('.fbx-pill.on')||{}).textContent}));
 await page.screenshot({path:SHOTS+'v2-guides-showall.png'});
 // budget entry, then backup -> clear -> restore
+await quickFarm();
 await page.click('.fbx-tab[data-t="budget"]');await page.waitForTimeout(200);
 await page.fill('form[data-act="budget"] input[name="planned"]','12345');
 await page.click('form[data-act="budget"] button[type="submit"]');await page.waitForTimeout(300);
@@ -72,7 +75,7 @@ R.blogger=await page.evaluate(()=>{const W=document.documentElement.clientWidth;
 await page.evaluate(()=>{const n=document.querySelector('.ag-notice, [class*="notice"] [aria-label="Close"], .ag-toast-close');});
 await page.evaluate(()=>window.scrollTo(0,document.getElementById('fbx').getBoundingClientRect().top+scrollY-10));
 await page.screenshot({path:SHOTS+'v2-blogger-dash.png'});
-await page.click('.fbx-tab[data-t="budget"]');await page.waitForTimeout(400);
+await quickFarm();await page.click('.fbx-tab[data-t="budget"]');await page.waitForTimeout(400);
 R.blogger.budgetTipBg=await page.evaluate(()=>{const e=document.getElementById('fbxTip');return e&&getComputedStyle(e).backgroundColor});
 await page.screenshot({path:SHOTS+'v2-blogger-budget.png'});
 for(const t of ['setup','units','expenses','income','guides','protect','cost']){await page.click('.fbx-tab[data-t="'+t+'"]');await page.waitForTimeout(250)}

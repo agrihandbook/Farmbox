@@ -16,7 +16,7 @@ so users can keep a copy or move to another device.
 - `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `core-patch.js`, `manifest.webmanifest`, `sw.js`, icons.
 - `build.py`  builds all outputs from `original/` and `src/`. Run `python3 build.py` after any change.
 - `test/make_pw_test.py`  writes a Playwright script that checks both builds on a 390 x 844 phone screen.
-- `test/make_ux_test.py`, `test/make_r3_test.py`  measure scrolling, and test the setup flow on phone and desktop.
+- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
 
 ## Changes from the Blogger version
 1. Phone layout uses the full screen width, with a shorter header.
@@ -35,6 +35,11 @@ so users can keep a copy or move to another device.
     which also has Continue and Edit from the start. Every farm in "Your farms" has Edit and Delete.
 11. Lists longer than 8 choices (branches, crops, guide groups, guide items) are dropdowns, on phone and desktop.
 12. Desktop: dashboard cards in two columns, budget planner and forms in columns, short option lists in a grid.
+
+13. Several farms: every unit, budget line, expense, sale and stock item belongs to the open farm.
+    The header shows the open farm as a dropdown on every tab (switch farm, compare all, set up a new farm),
+    data tabs say which farm entries go to, and they ask for a farm first when none is saved.
+14. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
