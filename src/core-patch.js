@@ -122,8 +122,9 @@ function farmStrip(){
   '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
   '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
 }
+var BASE_VIEWS={};
 Object.keys(FARM_TABS).forEach(function(k){
- var base=VIEWS[k];if(!base)return;
+ var base=VIEWS[k];if(!base)return;BASE_VIEWS[k]=base;
  VIEWS[k]=function(){
   if(!(S.farms||[]).length&&!hasLooseData())return farmFirstCard();
   return farmStrip()+base();
@@ -158,8 +159,34 @@ VIEWS.dash=function(){
 var _setupView2=VIEWS.setup;
 VIEWS.setup=function(){return farmStrip()+_setupView2()};
 
+/* ===== round 6: the workbench holds everything for the open farm, not only the guide and protection ===== */
+var WB_SECTIONS=[['guide',null],['protect',null],['units','Units'],['budget','Budget'],['expenses','Expenses'],['income','Income'],['stock','Stock'],['cost','Cost per kg']];
+function wbLabel(k){for(var i=0;i<WB_SECTIONS.length;i++)if(WB_SECTIONS[i][0]===k)return WB_SECTIONS[i][1]||wsecLabel(k);return k}
+guideWorkbench=function(){
+ var it=curItem();
+ if(!it)return '<div class="fbx-card"><h3 class="fbx-h2">Your workbench</h3><p class="fbx-hint">The workbench opens on the crop you set up: its guide, plant protection, units, budget, expenses, sales, stock and cost per kg in one place. Pick your branch and crop in Farm setup once, and it fills itself.</p><button class="fbx-btn sm" data-act="wzstart">Set up my farm &rarr;</button></div>';
+ var ok=WB_SECTIONS.some(function(x){return x[0]===WSEC&&(x[1]===null||BASE_VIEWS[x[0]])});
+ if(!ok)WSEC='guide';
+ var bar='<div class="fbx-card fbx-wb"><div class="fbx-wb-head"><div><p class="fbx-eyebrow">Workbench</p><h3 class="fbx-h2" style="margin:2px 0 0">'+esc(openFarmName()||it.n)+'</h3>'+
+  '<p class="fbx-hint" style="margin:2px 0 0">Everything for this farm in one place. Entries made here are the same as in the tabs above.</p></div></div>'+
+  farmStrip()+
+  '<div class="fbx-wb-nav" role="tablist">'+WB_SECTIONS.filter(function(x){return x[1]===null||BASE_VIEWS[x[0]]}).map(function(x){
+   var on=WSEC===x[0];
+   return '<button class="fbx-wb-tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" data-act="wsec" data-v="'+x[0]+'">'+esc(wbLabel(x[0]))+'</button>';
+  }).join('')+'</div></div>';
+ var inner=(WSEC==='guide'||WSEC==='protect')?'<div class="fbx-card">'+stepBody(WSEC)+'</div>':BASE_VIEWS[WSEC]();
+ return bar+'<div class="fbx-wb-body">'+inner+'</div>';
+};
+/* in the Crop guides tab, the guide library follows only the guide and protection sections */
+var _guidesView=VIEWS.guides;
+VIEWS.guides=function(){
+ if(WSEC!=='guide'&&WSEC!=='protect'&&curItem()&&!(typeof GVIEW!=='undefined'&&GVIEW.item))return guideWorkbench();
+ return _guidesView();
+};
+
 var _renderBase=render;
-render=function(){_renderBase();renderFarmPick()};
+function wbNavCentre(){var nv=body.querySelector('.fbx-wb-nav'),on=nv&&nv.querySelector('.fbx-wb-tab.on');if(!on||nv.scrollWidth<=nv.clientWidth)return;nv.scrollLeft=Math.max(0,on.offsetLeft-nv.offsetLeft-(nv.clientWidth-on.offsetWidth)/2)}
+render=function(){_renderBase();renderFarmPick();wbNavCentre()};
 
 root.addEventListener('change',function(ev){
  var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='farmmenu')return;
@@ -169,4 +196,5 @@ root.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='farmopen'){switchFarm(v);return}
+ if(a==='wsec'){var nv=body.querySelector('.fbx-wb-nav');if(nv&&nv.getBoundingClientRect().top<0)nv.scrollIntoView({block:'start'});return}
 });

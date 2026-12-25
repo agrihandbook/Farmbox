@@ -158,3 +158,18 @@
 @media(min-width:601px){#fbx[data-tab="dash"] .fbx-body > .fbx-farmstrip{grid-column:1/-1}}
 #fbx .fbx-leaf .fbx-mark{width:34px;height:34px;display:block}
 #fbx .fbx-leaf:has(.fbx-mark){background:none!important;box-shadow:none!important;padding:0!important;width:34px;height:34px}
+
+/* ===== round 6: workbench with every section for the open farm ===== */
+#fbx .fbx-wb{border-top:4px solid #2b7a52}
+#fbx .fbx-wb .fbx-farmstrip{margin:12px 0 10px}
+#fbx .fbx-wb-nav{display:flex;flex-wrap:wrap;gap:6px}
+#fbx .fbx-wb-tab{padding:8px 13px;border-radius:999px;border:1px solid #dcdacd;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#43544b;cursor:pointer;white-space:nowrap}
+#fbx .fbx-wb-tab:hover{border-color:#14352a;color:#14352a}
+#fbx .fbx-wb-tab.on{background:#14352a;border-color:#14352a;color:#fff}
+#fbx .fbx-wb-tab:focus-visible{outline:2px solid #c8973f;outline-offset:2px}
+#fbx .fbx-wb-body > .fbx-card:first-child{margin-top:0}
+@media(max-width:600px){
+ #fbx .fbx-wb-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
+ #fbx .fbx-wb-nav::-webkit-scrollbar{display:none}
+ #fbx .fbx-wb-tab{flex:0 0 auto;padding:7px 12px;font-size:12.5px}
+}

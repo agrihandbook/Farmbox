@@ -16,7 +16,7 @@ so users can keep a copy or move to another device.
 - `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `core-patch.js`, `manifest.webmanifest`, `sw.js`, icons.
 - `build.py`  builds all outputs from `original/` and `src/`. Run `python3 build.py` after any change.
 - `test/make_pw_test.py`  writes a Playwright script that checks both builds on a 390 x 844 phone screen.
-- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
+- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`, `test/make_r6_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
 
 ## Changes from the Blogger version
 1. Phone layout uses the full screen width, with a shorter header.
@@ -42,7 +42,9 @@ so users can keep a copy or move to another device.
     Data tabs ask for a farm first when none is saved.
 14. AgriHandbook logo from the website: the full lockup in the top bar, the mark on the Farm Box badge,
     the site's own favicon and iPhone icon, and app icons drawn from the same mark (`src/logo-*.svg`).
-15. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+15. Workbench (top of Crop guides, and the Workbench button on the dashboard) holds every section for the open farm:
+    cultivation guide, plant protection, units, budget, expenses, income, stock and cost per kg, with the farm menu.
+16. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
