@@ -3028,16 +3028,15 @@ function viewGuides(){
   if(GVIEW.seg&&GVIEW.seg!==s.id)return;
   var items=s.items.filter(function(it){return !q||it.n.toLowerCase().indexOf(q)>=0});
   if(!items.length)return;
-  var cap=!GVIEW.seg&&!q&&items.length>6,list=cap?items.slice(0,6):items;
-  shown+=list.length;
+  if(!GVIEW.seg&&!q){html+='<button class="fbx-dir" data-act="gseg" data-v="'+s.id+'">'+esc(s.name)+'<span>'+items.length+' &rsaquo;</span></button>';return}
+  shown+=items.length;
   html+='<p class="fbx-eyebrow" style="margin:14px 0 7px">'+esc(s.name)+' \u00b7 '+items.length+'</p>';
-  list.forEach(function(it){
+  items.forEach(function(it){
    html+='<button class="fbx-opt" data-act="gopen" data-v="'+esc(it.n)+'"><span class="fbx-ico">'+icOf(s.ic)+'</span><span><strong>'+esc(it.n)+'</strong><small>'+esc([it.cy,it.var&&it.var.length?it.var.slice(0,3).join(', '):''].filter(Boolean).join(' \u00b7 '))+'</small></span></button>';
   });
-  if(cap)html+='<button class="fbx-more-btn" data-act="gseg" data-v="'+s.id+'">Show all '+items.length+' in '+esc(s.name)+'</button>';
  });
  h+=html||'<div class="fbx-empty">Nothing matches that search.</div>';
- h+='<div class="fbx-note">'+shown+' shown.</div></div>';
+ h+='<div class="fbx-note">'+((!GVIEW.seg&&!GVIEW.q)?'Pick a group to see its items, or search by name.':shown+' shown.')+'</div></div>';
  return h;
 }
 root.addEventListener('click',function(ev){
@@ -3045,7 +3044,7 @@ root.addEventListener('click',function(ev){
  var a=t.getAttribute('data-act'),v=t.getAttribute('data-v');
  if(a==='gopen'){GVIEW.item=v;render();window.scrollTo(0,0);return}
  if(a==='gclose'){GVIEW.item='';render();return}
- if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-more-btn')){var sb=body.querySelector('[data-act="gsearch2"]');if(sb)sb.scrollIntoView({block:'center'})}return}
+ if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-dir')){var sb=body.querySelector('[data-act="gsearch2"]');if(sb)sb.scrollIntoView({block:'center'})}return}
  if(a==='gflow'){
   var seg=null,it=null;
   SEGMENTS.forEach(function(s){s.items.forEach(function(x){if(x.n===v){it=x;seg=s}})});
@@ -4596,8 +4595,6 @@ load();render();
 #fbx .fbx-tabs.fbx-more-r{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
 #fbx .fbx-tabs.fbx-more-l{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
 #fbx .fbx-tabs.fbx-more-l.fbx-more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 82%,transparent)}
-/* "show all" under each guide group */
-#fbx .fbx-more-btn{display:block;width:100%;margin:6px 0 4px;padding:9px 12px;border:1px dashed #cfcdbf;border-radius:11px;background:#fbfaf5;color:#14352a;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
 /* backup and restore */
 .fbx-data{max-width:1120px;margin:14px auto;padding:14px 16px;background:#fff;border:1px solid #e4e2d7;border-radius:14px;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#14211b;box-sizing:border-box}
 .fbx-data h3{margin:0 0 3px;font-size:15px}
@@ -4609,6 +4606,56 @@ load();render();
 .fbx-data-msg{margin-top:8px;font-size:13px;min-height:1em}
 .fbx-data-msg.ok{color:#2c5c34}.fbx-data-msg.bad{color:#9c3a29}
 @media(max-width:600px){.ag-article-body .fbx-data{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0}}
+
+/* ===== compact layout, round 2: less scrolling on phones ===== */
+@media(max-width:600px){
+ /* option lists (branches, crops, guide items) as a two-column grid */
+ #fbx .fbx-card:has(> .fbx-opt){display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+ #fbx .fbx-card:has(> .fbx-opt) > :not(.fbx-opt){grid-column:1/-1}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-opt{margin:0;padding:10px;gap:0;min-height:0}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-opt .fbx-ico{display:none}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-opt strong{font-size:13.4px;line-height:1.3}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-opt small{font-size:11.6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-eyebrow{margin:8px 0 0!important}
+ #fbx .fbx-card:has(> .fbx-opt) > .fbx-hint{margin:0}
+ /* the decorative "15 branches / 307 crops / 6 steps" panel on Farm setup */
+ #fbx .fbx-hero .fbx-stats{display:none}
+ #fbx .fbx-body > .fbx-hero{padding:12px 14px}
+ /* setup steps: Back and Continue stay on screen */
+ #fbx .fbx-wzfoot{position:sticky;bottom:0;z-index:5;background:#fff;margin:10px -14px -14px;padding:10px 14px;border-top:1px solid #e4e2d7;box-shadow:0 -8px 14px -12px rgba(20,53,42,.5)}
+ /* forms: two fields per row, the description gets the full row */
+ #fbx form .fbx-grid{grid-template-columns:1fr 1fr;gap:9px}
+ #fbx form .fbx-grid .fbx-f:has([name="desc"]),#fbx form .fbx-grid .fbx-f:has(textarea){grid-column:1/-1}
+ #fbx form .fbx-f label{font-size:11.5px}
+ #fbx form .fbx-f input,#fbx form .fbx-f select{min-width:0;width:100%;box-sizing:border-box}
+ /* budget planner: label and amount on one line */
+ #fbx .fbx-kvrow{flex-wrap:nowrap;padding:7px 10px;gap:8px}
+ #fbx .fbx-kvrow label{flex:1 1 auto;font-size:12.4px;line-height:1.3}
+ #fbx .fbx-kvrow input{flex:0 0 104px;width:104px}
+ #fbx .fbx-kvrow .fbx-hint{display:none}
+ #fbx .fbx-kv2{gap:6px}
+ /* guide filters: one scrolling line instead of seven wrapped rows */
+ #fbx .fbx-flex:has(> [data-act="gseg"]){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-right:-14px;padding-right:14px}
+ #fbx .fbx-flex:has(> [data-act="gseg"])::-webkit-scrollbar{display:none}
+ #fbx .fbx-flex:has(> [data-act="gseg"]) > *{flex:0 0 auto;white-space:nowrap}
+ /* dashboard: shorter getting-started steps */
+ #fbx .fbx-step3 p{display:none}
+ #fbx .fbx-step3{padding-top:8px;padding-bottom:8px}
+ /* tips and notes take less room */
+ #fbx .fbx-tip,#fbx .fbx-note{font-size:12px;line-height:1.45;padding:8px 10px}
+}
+/* guide group directory */
+#fbx .fbx-dir{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 12px;margin:0 0 6px;border:1px solid #e4e2d7;border-radius:11px;background:#fff;font:inherit;font-size:13.6px;font-weight:600;color:#14211b;cursor:pointer;text-align:left}
+#fbx .fbx-dir span{font-weight:500;color:#6b7a72;font-size:12.5px;white-space:nowrap;margin-left:8px}
+#fbx .fbx-dir:hover{border-color:#cfd6cf}
+/* empty dashboard: cards that only show zeros are hidden until there is data */
+#fbx .fbx-empty-hide{display:none!important}
+/* backup box: smaller */
+.fbx-data{padding:12px 14px}
+.fbx-data p{font-size:12.4px;margin-bottom:8px}
+/* overflow:hidden on the app box stopped the tab row and the setup footer from sticking; clip keeps the rounded corners without that */
+#fbx{overflow:visible!important}
+@supports (overflow:clip){#fbx{overflow:clip!important}}
 </style>
 <script>
 (function(){
@@ -4633,6 +4680,23 @@ if(tabs){
  edges();
 }
 
+/* ===== empty dashboard: hide the cards that would only show zeros and repeat the same actions ===== */
+var fbody=document.getElementById('fbxBody');
+function tidyDash(){
+ if(!fbody)return;
+ var cta=fbody.querySelector('.fbx-cta [data-act="wzstart"]');
+ var stats=fbody.querySelectorAll(':scope > .fbx-stats .fbx-stat b');
+ if(!cta||!stats.length)return;
+ var allZero=[].every.call(stats,function(b){return /^\s*\u20b9?\s*0\s*$/.test(b.textContent)});
+ if(!allZero)return;
+ [].forEach.call(fbody.children,function(c){
+  if(c.classList.contains('fbx-stats')){c.classList.add('fbx-empty-hide');return}
+  var h=c.querySelector('h3');var t=h?h.textContent.trim():'';
+  if(t==='The season so far'||t==='What needs attention'||t==='Inventory')c.classList.add('fbx-empty-hide');
+ });
+}
+if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,{childList:true});tidyDash()}
+
 /* ===== backup and restore of the farm data kept in this browser ===== */
 var KEYS=['agrihandbook_farmbox_v1','agrihandbook_farmbox_seg_v2'];
 var FORMAT='agrihandbook-farmbox-backup';
@@ -4641,7 +4705,7 @@ if(!app)return;
 var box=document.createElement('div');
 box.className='fbx-data';box.id='fbxData';
 box.innerHTML='<h3>Your farm data</h3>'+
- '<p>Farm Box saves everything only in this browser. Clearing browser data or changing phone removes it. Download a backup file to keep it safe, or to move it to another device.</p>'+
+ '<p>Saved only on this device. Keep a backup file so clearing the browser or changing phone does not lose it.</p>'+
  '<div class="fbx-data-row"><button type="button" data-fbx="backup">Download backup</button>'+
  '<label class="fbx-data-btn">Restore from backup<input type="file" accept=".json,application/json" data-fbx="restore"></label></div>'+
  '<div class="fbx-data-msg" role="status"></div>';

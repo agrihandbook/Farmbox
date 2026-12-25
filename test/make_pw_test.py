@@ -10,9 +10,10 @@ const SA=%s, BP=%s, ORIG_HEAD=%s, ORIG_LEN=%d;
 const SHOTS='/projects/sandbox/.kiro/artifacts/screenshots/';
 const R={errors:[]};
 page.on('pageerror',e=>R.errors.push(e.message));
+await page.unrouteAll({behavior:'ignoreErrors'});
 await page.setViewportSize({width:390,height:844});
-await page.route('https://farmbox.test/**',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:SA}));
-await page.goto('https://farmbox.test/');
+await page.route('https://farmbox-reg.test/**',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:SA}));
+await page.goto('https://farmbox-reg.test/');
 await page.waitForTimeout(400);
 const metrics=async()=>page.evaluate(()=>{const W=document.documentElement.clientWidth;const tb=document.getElementById('fbxTabs');const b=document.getElementById('fbxBody').getBoundingClientRect();
  return {sideScroll:document.documentElement.scrollWidth-W,contentTop:Math.round(b.top+scrollY),pageH:document.documentElement.scrollHeight,fade:tb.className.replace('fbx-tabs','').trim()}});
@@ -24,8 +25,11 @@ for(const t of ['dash','setup','units','budget','expenses','income','guides','pr
 }
 await page.click('.fbx-tab[data-t="guides"]');await page.waitForTimeout(300);
 R.chips=await page.$$eval('[data-act="gseg"].fbx-pill',b=>b.map(x=>x.textContent).join(' | '));
-R.moreButtons=await page.$$eval('.fbx-more-btn',b=>b.length);
-await page.click('.fbx-more-btn');await page.waitForTimeout(300);
+R.dirRows=await page.$$eval('.fbx-dir',b=>b.length);
+await page.fill('[data-act="gsearch2"]','tomato');await page.waitForTimeout(300);
+R.searchAll=await page.$$eval('#fbxBody .fbx-opt strong',e=>e.map(x=>x.textContent));
+await page.fill('[data-act="gsearch2"]','');await page.waitForTimeout(300);
+await page.click('.fbx-dir');await page.waitForTimeout(300);
 R.afterShowAll=await page.evaluate(()=>({items:document.querySelectorAll('#fbxBody .fbx-opt').length,active:(document.querySelector('.fbx-pill.on')||{}).textContent}));
 await page.screenshot({path:SHOTS+'v2-guides-showall.png'});
 // budget entry, then backup -> clear -> restore

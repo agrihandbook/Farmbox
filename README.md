@@ -24,6 +24,9 @@ so users can keep a copy or move to another device.
 4. Crop guides show 6 items per group with a "Show all" button.
 5. Backup and restore of farm data as a JSON file.
 6. Installable on phones ("Add to Home screen") and opens offline after the first visit.
+7. Less scrolling on phones: branch and crop choices in two columns, Back and Continue stay on screen in
+   Farm setup, form fields two per row, budget planner amounts beside their labels, Crop guides opens on a
+   list of groups, guide filters on one scrolling line, and an empty dashboard hides cards that would only show zeros.
 
 Saved farm data keeps the same storage keys, so it stays compatible.
 
