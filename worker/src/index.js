@@ -58,6 +58,31 @@ function withCommon(list) {
 
 function clean(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }
 
+/* field rules that separate look-alike problems on particular crops */
+const FIELD_RULES = [
+  { when: /chil+i|capsicum|pepper|paprika|bell/i, rule: [
+    'Field rule for chilli and capsicum (the leaf curl complex, called murda):',
+    '  - leaves curling UPWARD (boat-shaped), with silvery or bronze scarring and tiny black specks on the underside, scarred flowers: thrips;',
+    '  - leaves curling DOWNWARD (inverted boat), thick, leathery and brittle, with a narrow strap-like tip and copper or bronze sheen on the underside: mites (yellow or broad mite);',
+    '  - small, crinkled, puckered leaves with yellow mosaic or vein clearing, shortened internodes and a bushy stunted plant, often with whitefly present: chilli leaf curl virus;',
+    '  - mixed signs are common; name the one the photo supports most and mention the other.',
+  ] },
+  { when: /tomato|brinjal|eggplant|aubergine/i, rule: [
+    'Field rule for tomato and brinjal:',
+    '  - upward rolling of young leaves with yellow margins and stunting, whitefly present: leaf curl virus;',
+    '  - silvery patches and distorted young leaves: thrips; fine yellow stippling and webbing: spider mites.',
+  ] },
+  { when: /cucumber|melon|gourd|pumpkin|squash|cucurbit|watermelon/i, rule: [
+    'Field rule for cucurbits:',
+    '  - angular yellow patches limited by veins, grey-purple growth underneath: downy mildew; white powder on top: powdery mildew;',
+    '  - fine pale stippling and webbing: spider mites; silvery scarring and distorted young leaves: thrips;',
+    '  - yellow or pale leaf margins on older leaves: potassium deficiency or high EC.',
+  ] },
+];
+function fieldRules(item) {
+  return FIELD_RULES.filter(r => r.when.test(item || '')).flatMap(r => r.rule);
+}
+
 function buildPrompt(item, part, symptoms, candidates) {
   const list = candidates.map((c, i) => `${i + 1}. ${c.n} [${c.k}] - signs: ${c.s}`).join('\n');
   return [
@@ -71,6 +96,7 @@ function buildPrompt(item, part, symptoms, candidates) {
     '  3. small marks: fine pale speckles or stippling, spots, rings, holes, tunnels, powdery or downy growth;',
     '  4. insects, eggs, webbing, honeydew or black specks, especially on the underside;',
     '  5. shape: curling, cupping, crinkling, wilting, distortion of young growth.',
+    ...fieldRules(item),
     'Then compare what you saw with this list of problems:',
     list,
     'Rules:',
@@ -80,6 +106,7 @@ function buildPrompt(item, part, symptoms, candidates) {
     '- confidence is "high" only when the signs are distinctive and clearly visible; "medium" when likely but other causes fit; "low" when it is a possibility worth checking.',
     '- In seen, say exactly what you saw and where (for example: thin pale yellow rim along the leaf margin; scattered pale specks on the upper surface).',
     '- If the photos are blurred, too far, too dark, or do not show the problem, say so in quality and return no matches rather than guessing.',
+    '- When the deciding sign would be on the underside, the growing tip or the flowers and those are not shown, keep confidence at medium and say in note which close-up would confirm it.',
     '- If what you see is clearly a problem that is not in the list, put its common name in guess.',
     '- In note, in plain English under 70 words, say what to check next to confirm (for example: look at the underside with a hand lens; measure feed and drain EC). Do not give chemical names or doses.',
   ].filter(Boolean).join('\n');
