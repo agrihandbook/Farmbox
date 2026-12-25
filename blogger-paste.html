@@ -4713,7 +4713,10 @@ VIEWS.dash=function(){
 };
 
 var _setupView2=VIEWS.setup;
-VIEWS.setup=function(){return farmStrip()+_setupView2()};
+VIEWS.setup=function(){
+ var h=farmStrip()+_setupView2();
+ return h.replace('<div id="fbxWx">','<p class="fbx-hint fbx-locnote">The district and state, or your position if you press Use my location, are sent to Open-Meteo only to get the weather. Everything you type here stays on this device; the position is not saved.</p><div id="fbxWx">');
+};
 
 /* ===== round 6: the workbench holds everything for the open farm, not only the guide and protection ===== */
 var WB_SECTIONS=[['guide',null],['protect',null],['units','Units'],['budget','Budget'],['expenses','Expenses'],['income','Income'],['stock','Stock'],['cost','Cost per kg']];
@@ -4810,7 +4813,7 @@ VIEWS.protect=function(){
  var parts='<div class="fbx-f fbx-partpick"><label>Which part is shown?</label><select data-act="pppart"><option value="">Choose the part</option>'+PARTS.map(function(p){return '<option'+(PPT.part===p?' selected':'')+'>'+esc(p)+'</option>'}).join('')+'</select></div>';
  h=h.slice(0,end)+'<div class="fbx-thumbs">'+extra+more+'</div><p class="fbx-hint" style="margin:4px 0 8px">'+pptPhotos().length+' of '+PHOTO_MAX+' photos.</p>'+parts+h.slice(end);
  h=h.replace('<p class="fbx-hint" style="margin:2px 0 0">The photo is sent to the plant protection reader, which names the closest problems below. It is not saved and not shown to anyone.</p>',
-  '<p class="fbx-hint" style="margin:2px 0 0">The photos, the crop, the part and the signs you tick are sent to Google Gemini, which compares them with the problems listed for this crop. Farm Box does not keep the photos.</p>');
+  '<p class="fbx-hint" style="margin:2px 0 0">The photos, the crop, the part and the signs you tick are sent through the AgriHandbook photo reader (or its Base44 backup) to Google Gemini, which compares them with the problems listed for this crop. Farm Box does not keep the photos. Google may keep and review what is sent to its free Gemini service, so leave people and documents out of the frame.</p>');
  if(PPT.ai&&PPT.ai.observed)h=h.replace('<p class="fbx-eyebrow">From your photo</p>','<p class="fbx-eyebrow">From your photo</p><p class="fbx-observed"><b>What the reader saw:</b> '+esc(PPT.ai.observed)+'</p>');
  return h;
 };
@@ -5134,6 +5137,14 @@ load();render();
 #fbx .fbx-related-t{flex:1 1 auto;font-size:13.5px;font-weight:600;line-height:1.35}
 #fbx .fbx-related-go{flex:0 0 auto;color:#6b7a72}
 @media(min-width:601px){#fbx .fbx-related-list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}#fbx[data-tab="dash"] .fbx-body > .fbx-related{grid-column:1/-1}}
+
+/* ===== round 9: data disclosure ===== */
+.fbx-data .fbx-privacy{margin:4px 0 12px;border:1px solid #e4e2d7;border-radius:11px;background:#fbfaf5;padding:0 12px}
+.fbx-data .fbx-privacy summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:600;color:#14352a}
+.fbx-data .fbx-privacy p,.fbx-data .fbx-privacy li{font-size:12.6px;line-height:1.55;color:#43544b;margin:0 0 8px}
+.fbx-data .fbx-privacy ul{margin:0 0 8px;padding-left:18px}
+.fbx-data .fbx-privacy a{color:#14352a;font-weight:600}
+#fbx .fbx-locnote{margin:8px 0 0}
 </style>
 <script>
 (function(){
@@ -5244,6 +5255,16 @@ var box=document.createElement('div');
 box.className='fbx-data';box.id='fbxData';
 box.innerHTML='<h3>Your farm data</h3>'+
  '<p>Saved only on this device. Keep a backup file so clearing the browser or changing phone does not lose it.</p>'+
+ '<details class="fbx-privacy"><summary>How Farm Box handles your data</summary>'+
+ '<p><b>Stored on this device only.</b> Your farms, setup answers (including the state, district and village or survey number you type), units, budget, expenses, sales, buyers and vendors, stock and plant protection choices are kept in this browser. There is no account and no copy on any server, so AgriHandbook cannot see them.</p>'+
+ '<p><b>Sent only when you use these features:</b></p><ul>'+
+ '<li><b>Photo diagnosis.</b> The photos, the crop, the part shown and the signs you tick go to the AgriHandbook photo reader and on to Google Gemini. If the reader is busy, a backup reader hosted on Base44, which also uses Gemini, is used. Farm Box does not keep the photos. Google may keep and review content sent to its free Gemini service to improve its products, so do not photograph people or documents.</li>'+
+ '<li><b>Weather.</b> The district and state, or your position if you press Use my location, go to Open-Meteo to get the forecast. The position is not saved.</li>'+
+ '<li><b>AgriHandbook links.</b> Once a day the app reads the list of AgriHandbook posts. Nothing about you or your farm is sent.</li></ul>'+
+ '<p><b>Soil reports</b> you add are read on this device; only the file name and the values found are kept.</p>'+
+ '<p><b>Backup files</b> hold all your farm data in plain text. Keep them private.</p>'+
+ '<p><b>To delete everything</b>, use Delete on each farm, or clear this site\'s data in your browser settings. Data on www.agrihandbook.com and on app.agrihandbook.com is kept separately.</p>'+
+ '<p><a href="https://www.agrihandbook.com/p/privacy-policy.html" target="_blank" rel="noopener">Full privacy policy</a></p></details>'+
  '<div class="fbx-data-row"><button type="button" data-fbx="backup">Download backup</button>'+
  '<label class="fbx-data-btn">Restore from backup<input type="file" accept=".json,application/json" data-fbx="restore"></label></div>'+
  '<div class="fbx-data-msg" role="status"></div>';

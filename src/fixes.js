@@ -106,6 +106,16 @@ var box=document.createElement('div');
 box.className='fbx-data';box.id='fbxData';
 box.innerHTML='<h3>Your farm data</h3>'+
  '<p>Saved only on this device. Keep a backup file so clearing the browser or changing phone does not lose it.</p>'+
+ '<details class="fbx-privacy"><summary>How Farm Box handles your data</summary>'+
+ '<p><b>Stored on this device only.</b> Your farms, setup answers (including the state, district and village or survey number you type), units, budget, expenses, sales, buyers and vendors, stock and plant protection choices are kept in this browser. There is no account and no copy on any server, so AgriHandbook cannot see them.</p>'+
+ '<p><b>Sent only when you use these features:</b></p><ul>'+
+ '<li><b>Photo diagnosis.</b> The photos, the crop, the part shown and the signs you tick go to the AgriHandbook photo reader and on to Google Gemini. If the reader is busy, a backup reader hosted on Base44, which also uses Gemini, is used. Farm Box does not keep the photos. Google may keep and review content sent to its free Gemini service to improve its products, so do not photograph people or documents.</li>'+
+ '<li><b>Weather.</b> The district and state, or your position if you press Use my location, go to Open-Meteo to get the forecast. The position is not saved.</li>'+
+ '<li><b>AgriHandbook links.</b> Once a day the app reads the list of AgriHandbook posts. Nothing about you or your farm is sent.</li></ul>'+
+ '<p><b>Soil reports</b> you add are read on this device; only the file name and the values found are kept.</p>'+
+ '<p><b>Backup files</b> hold all your farm data in plain text. Keep them private.</p>'+
+ '<p><b>To delete everything</b>, use Delete on each farm, or clear this site\'s data in your browser settings. Data on www.agrihandbook.com and on app.agrihandbook.com is kept separately.</p>'+
+ '<p><a href="https://www.agrihandbook.com/p/privacy-policy.html" target="_blank" rel="noopener">Full privacy policy</a></p></details>'+
  '<div class="fbx-data-row"><button type="button" data-fbx="backup">Download backup</button>'+
  '<label class="fbx-data-btn">Restore from backup<input type="file" accept=".json,application/json" data-fbx="restore"></label></div>'+
  '<div class="fbx-data-msg" role="status"></div>';
