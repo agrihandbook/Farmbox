@@ -49,7 +49,27 @@ _m=_re.search(r'<div class="fbx-leaf">(<svg.*?</svg>)</div>',body,_re.S)
 assert _m, 'fbx-leaf svg not found'
 body=body[:_m.start(1)]+rd('src/logo-mark.svg')+body[_m.end(1):]
 # 4. step navigation, Skip, delete unfinished setup: runs inside the app so it can use the app's own state
-body=swap(body,"\nload();render();\n})();","\n"+rd('src/core-patch.js')+"\nload();render();\n})();")
+# the AgriHandbook posts and pages the app links to: refreshed from the site's feed at build time,
+# the saved copy is used when the site cannot be reached
+import json as _json, urllib.request as _ur
+def _feed(kind):
+    u='https://www.agrihandbook.com/feeds/%s/summary?alt=json&max-results=500'%kind
+    d=_json.load(_ur.urlopen(_ur.Request(u,headers={'User-Agent':'FarmBoxBuild/1.0'}),timeout=30))
+    out=[]
+    for x in d['feed'].get('entry',[]):
+        link=[l['href'] for l in x['link'] if l['rel']=='alternate'][0]
+        out.append({'t':x['title']['$t'],'u':link.replace('https://www.agrihandbook.com',''),'l':[c['term'] for c in x.get('category',[])],'k':'post' if kind=='posts' else 'page'})
+    return out
+_snap=os.path.join(here,'src','links-snapshot.json')
+try:
+    _links=_feed('posts')+_feed('pages')
+    open(_snap,'w',encoding='utf8').write(_json.dumps(_links,ensure_ascii=False,indent=0))
+    print('links snapshot refreshed:',len(_links))
+except Exception as _e:
+    _links=_json.load(open(_snap,encoding='utf8'))
+    print('links snapshot kept (site not reachable):',len(_links))
+_links=[x for x in _links if not any(k in x['u'] for k in ('/p/privacy-policy','/p/terms-of-service','/p/disclaimer','/p/contact-us','/p/about-agrihandbook','/p/farm-box-'))]
+body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+"\nload();render();\n})();")
 
 # 5. add the fixes layer at the end of the page content
 body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'

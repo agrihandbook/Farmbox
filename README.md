@@ -16,7 +16,7 @@ so users can keep a copy or move to another device.
 - `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `core-patch.js`, `manifest.webmanifest`, `sw.js`, icons.
 - `build.py`  builds all outputs from `original/` and `src/`. Run `python3 build.py` after any change.
 - `test/make_pw_test.py`  writes a Playwright script that checks both builds on a 390 x 844 phone screen.
-- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`, `test/make_r6_test.py`, `test/make_r7_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
+- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`, `test/make_r6_test.py`, `test/make_r7_test.py`, `test/make_r8_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
 
 ## Changes from the Blogger version
 1. Phone layout uses the full screen width, with a shorter header.
@@ -48,7 +48,10 @@ so users can keep a copy or move to another device.
 16. Photo diagnosis goes to our own reader (`worker/`, Cloudflare Worker with Gemini) with up to 3 photos,
     the affected part and the ticked signs; the answer shows what the reader saw. The Base44 reader is the backup.
     The workbench's Plant protection section is the full diagnosis tool on the farm's crop.
-17. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+17. "On AgriHandbook" links in each section, picked for the open farm's crop: crop guides, mandi prices,
+    calculators and schemes. The app reads the site's post list once a day, so new posts appear without an app
+    update; `src/links-snapshot.json` (refreshed by `build.py`) is the built-in copy.
+18. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
