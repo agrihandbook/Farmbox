@@ -4703,7 +4703,7 @@ function farmFirstCard(){
 }
 function farmStrip(){
  if(!(S.farms||[]).length)return '';
- var word={setup:'Setting up',dash:'Showing'}[tab]||'Entries go to';
+ var word={setup:'Setting up'}[tab]||'Entries go to';
  return '<div class="fbx-farmstrip"><label class="fbx-farmstrip-l" for="fbxFarmMenu">'+word+'</label>'+
   '<select id="fbxFarmMenu" class="fbx-farmmenu" data-act="farmmenu" aria-label="Farm">'+farmOptions()+'</select>'+
   '<span class="fbx-farmstrip-s">Season '+esc(S.season)+'</span></div>';
@@ -4736,7 +4736,7 @@ function compareCard(){
 }
 var _dashView2=VIEWS.dash;
 VIEWS.dash=function(){
- var h=farmStrip()+_dashView2(),c=compareCard();
+ var h=_dashView2(),c=compareCard();
  if(!c)return h;
  var at='<div class="fbx-stats">';
  return h.indexOf(at)>=0?h.replace(at,c+at):h+c;
@@ -4755,7 +4755,6 @@ guideWorkbench=function(){
  if(!ok)WSEC='guide';
  var bar='<div class="fbx-card fbx-wb"><div class="fbx-wb-head"><div><p class="fbx-eyebrow">Workbench</p><h3 class="fbx-h2" style="margin:2px 0 0">'+esc(openFarmName()||it.n)+'</h3>'+
   '<p class="fbx-hint" style="margin:2px 0 0">Everything for this farm in one place. Entries made here are the same as in the tabs above.</p></div></div>'+
-  farmStrip()+
   '<div class="fbx-wb-nav" role="tablist">'+WB_SECTIONS.filter(function(x){return x[1]===null||BASE_VIEWS[x[0]]}).map(function(x){
    var on=WSEC===x[0];
    return '<button class="fbx-wb-tab'+(on?' on':'')+'" role="tab" aria-selected="'+on+'" data-act="wsec" data-v="'+x[0]+'">'+esc(wbLabel(x[0]))+'</button>';

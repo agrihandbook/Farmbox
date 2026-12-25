@@ -21,7 +21,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  await page.click('#fbxBody [data-act="go"][data-v="guides"]').catch(async()=>{await tab('guides')}); await page.waitForTimeout(250);
  log(P+'opened from dashboard Workbench button, tab',await page.$eval('.fbx-tab.on',e=>e.dataset.t));
  log(P+'sections',await page.$$eval('.fbx-wb-tab',b=>b.map(x=>x.textContent.trim())));
- log(P+'farm menu in workbench',await page.$eval('.fbx-wb #fbxFarmMenu',s=>s.options[s.selectedIndex].text).catch(()=>'MISSING'));
+ log(P+'farm menu in workbench (should be none)',!!await page.$('.fbx-wb #fbxFarmMenu'));
  await page.screenshot({path:SHOTS+'r6-'+vp.n+'-workbench.png'});
  const secs=await page.$$eval('.fbx-wb-tab',b=>b.map(x=>x.dataset.v));
  for(const v of secs){
@@ -42,12 +42,15 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  await page.fill('.fbx-wb-body form[data-act="budget"] input[name="planned"]','4000');await page.click('.fbx-wb-body form[data-act="budget"] button[type="submit"]');await page.waitForTimeout(300);
  await tab('dash'); log(P+'dashboard planned',await page.$$eval('.fbx-stat',s=>s.map(x=>x.textContent.replace(/\s+/g,' ').trim()).slice(0,2)));
  // second farm: the workbench follows the farm menu
- await page.selectOption('#fbxFarmMenu','__new');await page.waitForTimeout(300); await setupFarm('Wheat');
+ await tab('expenses'); await page.selectOption('#fbxFarmMenu','__new');await page.waitForTimeout(300); await setupFarm('Wheat');
  await tab('guides'); await page.click('.fbx-wb-tab[data-v="expenses"]');await page.waitForTimeout(250);
  log(P+'wheat workbench title',await page.$eval('.fbx-wb h3',e=>e.textContent)); log(P+'wheat sees paddy expense',(await page.textContent('#fbxBody')).includes('urea from workbench'));
- const pid=await page.$eval('.fbx-wb #fbxFarmMenu',s=>[...s.options].find(o=>/^Paddy/.test(o.text)).value);
- await page.selectOption('.fbx-wb #fbxFarmMenu',pid);await page.waitForTimeout(300);
+ await tab('expenses');const pid=await page.$eval('#fbxFarmMenu',s=>[...s.options].find(o=>/^Paddy/.test(o.text)).value);
+ await page.selectOption('#fbxFarmMenu',pid);await page.waitForTimeout(300);await tab('guides');
  log(P+'after switching in workbench',{title:await page.$eval('.fbx-wb h3',e=>e.textContent),section:await page.$eval('.fbx-wb-tab.on',e=>e.textContent),sees:(await page.textContent('#fbxBody')).includes('urea from workbench')});
+ await tab('dash'); log(P+'farm menu on dashboard (should be none)',!!await page.$('#fbxFarmMenu'));
+ for(const t of ['setup','units','budget','expenses','income','cost']){await tab(t);log(P+'menu on '+t,!!await page.$('#fbxFarmMenu'))}
+ await tab('dash'); await page.screenshot({path:SHOTS+'r7-'+vp.n+'-dash.png'});
  log(P+'side scroll',await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth));
  }catch(e){R.steps.push(P+'STOPPED: '+e.message.split('\n')[0]);await page.screenshot({path:SHOTS+'r6-'+vp.n+'-stopped.png'}).catch(()=>{})}
 }

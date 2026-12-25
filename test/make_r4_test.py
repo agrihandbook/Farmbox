@@ -42,7 +42,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  await page.screenshot({path:SHOTS+'r5-'+vp.n+'-dash.png',fullPage:true});
  const wheatBtn=await page.$$('.fbx-compare [data-act="farmopen"]'); await wheatBtn[1].click();await page.waitForTimeout(300);
  log(P+'after tapping Wheat in table',await page.$eval('#fbxFarmMenu',s=>s.options[s.selectedIndex].text)); await tab('expenses'); log(P+'expenses',await seen());
- await page.selectOption('#fbxFarmMenu','__all');await page.waitForTimeout(300); log(P+'compare from header goes to',await page.$eval('.fbx-tab.on',e=>e.dataset.t));
+ await tab('expenses'); await page.selectOption('#fbxFarmMenu','__all');await page.waitForTimeout(300); log(P+'compare from header goes to',await page.$eval('.fbx-tab.on',e=>e.dataset.t));
  // reload keeps the open farm
  await page.reload();await page.waitForTimeout(300); log(P+'after reload open farm',await page.$eval('#fbxFarmMenu',s=>s.options[s.selectedIndex].text));
  log(P+'side scroll',await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth));
