@@ -93,8 +93,7 @@ function switchFarm(id){
 /* header: the title shows the open farm's name */
 function renderFarmPick(){
  var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
- if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
- else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+ h1.textContent='Your farm at a glance';
 }
 function farmOptions(){
  var list=S.farms||[];

@@ -105,3 +105,5 @@
 #fbx .fbx-hero{border-radius:0}
 @media(min-width:601px){#fbx .fbx-tab{padding:7px 12px!important;font-size:13px!important}#fbx .fbx-tabs{gap:6px!important}#fbx .fbx-hero{border-radius:20px 20px 0 0!important}}
 @media(min-width:601px){#fbx .fbx-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}#fbx .fbx-tabs::-webkit-scrollbar{display:none}#fbx .fbx-tab{padding:7px 11px!important;font-size:12.8px!important;gap:5px!important;flex:0 0 auto}}
+
+#fbx .fbx-hero .fbx-hsub{font-weight:600;color:rgba(255,255,255,.82)}

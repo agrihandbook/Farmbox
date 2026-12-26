@@ -280,11 +280,13 @@ function tkHero(){
  k.textContent='Farm Box \u00b7 Season '+S.season;
  if(!sub)return;
  var it=curItem(),t=tk(),bits=[];
- var nm=(openFarmName()||'').toLowerCase();if(it&&(it.n.toLowerCase()!==nm||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
+ var nm=(openFarmName()||'').trim(),e=farmById(S.active);
+ if(nm)bits.push(nm+(F.br&&!F.done?' (unfinished)':''));
+ if(it&&(it.n.toLowerCase()!==nm.toLowerCase()||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
  var a=parseFloat(F.area)||0;if(a)bits.push(a+(a===1?' acre':' acres'));
  if(F.district||F.state)bits.push([F.district,F.state].filter(Boolean).join(', '));
  if(t&&t.status!=='closed'){var d=tkDiff(t.anchor,today());bits.push(d>=0?'day '+d+' of the season':(-d)+' days to sowing')}
- var line=bits.join(' \u00b7 ');sub.textContent=bits.length?line.charAt(0).toUpperCase()+line.slice(1):'Costs, income and the season plan for each farm, in one place.';
+ var line=bits.join(' \u00b7 ');sub.textContent=bits.length?line:'Costs, income and the season plan for each farm, in one place.';
 }
 var _renderTheme=render;
 render=function(){_renderTheme();tkIcons();tkHero()};
