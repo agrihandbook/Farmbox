@@ -69,7 +69,7 @@ except Exception as _e:
     _links=_json.load(open(_snap,encoding='utf8'))
     print('links snapshot kept (site not reachable):',len(_links))
 _links=[x for x in _links if not any(k in x['u'] for k in ('/p/privacy-policy','/p/terms-of-service','/p/disclaimer','/p/contact-us','/p/about-agrihandbook','/p/farm-box-'))]
-body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+"\nload();render();\n})();")
+body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+'\n'+rd('src/season-templates.js')+'\n'+rd('src/season.js')+"\nload();render();\n})();")
 
 # 5. add the fixes layer at the end of the page content
 body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'
