@@ -16,7 +16,7 @@ so users can keep a copy or move to another device.
 - `src/`  the changes layered on top of the original: `fixes.css`, `fixes.js`, `core-patch.js`, `manifest.webmanifest`, `sw.js`, icons.
 - `build.py`  builds all outputs from `original/` and `src/`. Run `python3 build.py` after any change.
 - `test/make_pw_test.py`  writes a Playwright script that checks both builds on a 390 x 844 phone screen.
-- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`, `test/make_r6_test.py`, `test/make_r7_test.py`, `test/make_r8_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
+- `test/make_ux_test.py`, `test/make_r3_test.py`, `test/make_r4_test.py`, `test/make_r6_test.py`, `test/make_r7_test.py`, `test/make_r8_test.py`, `test/make_r10_test.py`  measure scrolling, test the setup flow, and test several farms, on phone and desktop.
 
 ## Changes from the Blogger version
 1. Phone layout uses the full screen width, with a shorter header.
@@ -54,7 +54,13 @@ so users can keep a copy or move to another device.
 18. Data disclosures: "How Farm Box handles your data" in the farm data box, notes where data leaves the
     device (photo diagnosis, Use my location), and `privacy/farm-box-privacy-section.html` for the site's
     privacy policy page.
-19. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+19. Season tracker (Season tab, Workbench section, "This week" card on the Dashboard): start a season from
+    the sowing, transplanting or planting date, and the crop template lays out dated operations. Mark each
+    done (with its cost, which goes into Expenses) or skipped, add your own, move the date, record the harvest
+    by grade, see cost per acre, cost per kg, yield per acre and gross margin, share the season as a link
+    (data after #, compressed), and close it into Past seasons.
+    Templates: `src/season-templates.js`, 12 crops, DRAFT until reviewed by an agronomist; each names its source.
+20. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
@@ -64,3 +70,5 @@ Saved farm data keeps the same storage keys, so it stays compatible.
 1. Edit files in `src/` (or `build.py` for edits to the original code).
 2. Raise `VERSION` in `src/sw.js` so installed copies fetch the new version.
 3. Run `python3 build.py` and commit `docs/` with the change.
+
+`test/season_jsdom_test.js` runs the season tracker checks without a browser: `node test/season_jsdom_test.js` (needs `npm install jsdom`).

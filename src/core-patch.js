@@ -356,6 +356,7 @@ function relatedFor(where,crop){
  else if(where==='expenses'||where==='stock'){add(c.guide.slice(0,1),'Cost and profit');add(hydro?hydroCalc:fert,'Calculator');if(hydro)add(ec,'Guide');add(hire,'Machinery')}
  else if(where==='income'||where==='cost'){add(c.mandi,'Mandi prices');add(mandiHub,'Mandi prices');add(c.guide.slice(0,1),'Cost and profit');add(pmfby,'Insurance')}
  else if(where==='protect'){add(hydro?ec:fert,hydro?'Guide':'Deficiency symptoms');if(hydro)add(hydroMgmt,'Guide');add(protectPage,'Reference');add(c.guide.slice(0,1),'Crop guide');add(pmfby,'Crop insurance')}
+ else if(where==='season'){add(c.guide.slice(0,1),'Crop guide');add(hydro?hydroCalc:fert,'Calculator');add(c.mandi,'Mandi prices');add(pmfby,'Insurance')}
  else if(where==='guide'){add(c.guide.slice(0,2),'Crop guide');add(pop,'Calculator');add(hydro?hydroCalc:fert,'Calculator');add(c.mandi,'Mandi prices')}
  return out.slice(0,5);
 }
@@ -364,7 +365,7 @@ function relatedCard(){
  if(tab==='guides'){if(!curItem())return '';where=WSEC}
  if(tab==='protect'||(tab==='guides'&&WSEC==='protect'))crop=PPT.item||crop;
  if(where==='setup'&&!(F.br))return '';
- if(!{dash:1,setup:1,units:1,budget:1,expenses:1,income:1,stock:1,cost:1,protect:1,guide:1}[where])return '';
+ if(!{dash:1,setup:1,units:1,budget:1,expenses:1,income:1,stock:1,cost:1,protect:1,guide:1,season:1}[where])return '';
  var list=relatedFor(where,crop);if(!list.length)return '';
  return '<div class="fbx-card fbx-related"><p class="fbx-eyebrow">On AgriHandbook</p><h3 class="fbx-h2" style="margin:2px 0 8px">Read and calculate'+(crop?' for '+esc(crop):'')+'</h3><ul class="fbx-related-list">'+
   list.map(function(x){return '<li><a href="'+esc(SITE+x.u)+'" target="_blank" rel="noopener"><span class="fbx-related-tag">'+esc(x.tag)+'</span><span class="fbx-related-t">'+esc(x.t.split(':')[0])+'</span><span class="fbx-related-go" aria-hidden="true">\u2197</span></a></li>'}).join('')+'</ul></div>';

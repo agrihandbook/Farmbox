@@ -206,3 +206,36 @@
 .fbx-data .fbx-privacy ul{margin:0 0 8px;padding-left:18px}
 .fbx-data .fbx-privacy a{color:#14352a;font-weight:600}
 #fbx .fbx-locnote{margin:8px 0 0}
+
+/* ===== round 10: season tracker ===== */
+#fbx .fbx-tk-head{border-top:4px solid #2b7a52}
+#fbx .fbx-tk-count{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:#43544b}
+#fbx .fbx-tk-count b{color:#14211b;font-size:15px}
+#fbx .fbx-tk-draft{border-left:4px solid #c8973f;font-size:12.4px;line-height:1.5}
+#fbx .fbx-tk-draft a{color:#14352a;font-weight:600}
+#fbx .fbx-opgroup{margin:0 0 12px}
+#fbx details.fbx-opgroup{border:1px solid #e4e2d7;border-radius:11px;padding:0 10px;background:#fbfaf5}
+#fbx details.fbx-opgroup > summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:600;color:#14352a}
+#fbx details.fbx-opgroup > summary span{color:#6b7a72;font-weight:500;margin-left:4px}
+#fbx .fbx-op{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;justify-content:space-between;padding:10px 12px;margin:0 0 8px;border:1px solid #e4e2d7;border-radius:12px;background:#fff}
+#fbx .fbx-op-late{border-left:4px solid #b4452f}
+#fbx .fbx-op-due{border-left:4px solid #c8973f}
+#fbx .fbx-op-done,#fbx .fbx-op-skipped{opacity:.8;background:#fbfaf5}
+#fbx .fbx-op-main{flex:1 1 220px;min-width:0}
+#fbx .fbx-op-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#fbx .fbx-op-top b{font-size:13.8px}
+#fbx .fbx-op-pill{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#fbf1dc;color:#8a6417}
+#fbx .fbx-op-late .fbx-op-pill{background:#fbe6e2;color:#9c3a29}
+#fbx .fbx-op-done .fbx-op-pill{background:#e7f0e6;color:#2c5c34}
+#fbx .fbx-op-meta{font-size:12px;color:#6b7a72;margin-top:2px}
+#fbx .fbx-op-note{font-size:12.4px;color:#43544b;line-height:1.5;margin-top:4px}
+#fbx .fbx-op-btns{display:flex;gap:6px;flex-wrap:wrap}
+#fbx .fbx-op-form{flex:1 1 100%;margin-top:4px;padding-top:8px;border-top:1px dashed #e4e2d7}
+#fbx .fbx-tk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:601px){#fbx .fbx-tk-stats{grid-template-columns:repeat(4,minmax(0,1fr))}#fbx[data-tab="dash"] .fbx-body > .fbx-tk-week{grid-column:1/-1}}
+#fbx .fbx-stat b.neg{color:#9c3a29}
+#fbx .fbx-tk-cats{display:grid;gap:6px;margin-top:12px}
+#fbx .fbx-tk-cat{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:8px;font-size:12.6px}
+#fbx .fbx-tk-bar{height:8px;border-radius:999px;background:#efeee6;overflow:hidden}
+#fbx .fbx-tk-bar i{display:block;height:100%;background:#2b7a52}
+#fbx .fbx-tk-week{border-left:4px solid #2b7a52}
