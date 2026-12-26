@@ -4673,8 +4673,7 @@ function switchFarm(id){
 /* header: the title shows the open farm's name */
 function renderFarmPick(){
  var list=S.farms||[],h1=root.querySelector('.fbx-hero .fbx-h1');if(!h1)return;
- if(list.length&&S.active)h1.textContent=farmLabel(farmById(S.active)||{name:openFarmName()});
- else h1.textContent=F.br?openFarmName()+' (unfinished)':'Your farm at a glance';
+ h1.textContent='Your farm at a glance';
 }
 function farmOptions(){
  var list=S.farms||[];
@@ -5440,11 +5439,13 @@ function tkHero(){
  k.textContent='Farm Box \u00b7 Season '+S.season;
  if(!sub)return;
  var it=curItem(),t=tk(),bits=[];
- var nm=(openFarmName()||'').toLowerCase();if(it&&(it.n.toLowerCase()!==nm||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
+ var nm=(openFarmName()||'').trim(),e=farmById(S.active);
+ if(nm)bits.push(nm+(F.br&&!F.done?' (unfinished)':''));
+ if(it&&(it.n.toLowerCase()!==nm.toLowerCase()||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
  var a=parseFloat(F.area)||0;if(a)bits.push(a+(a===1?' acre':' acres'));
  if(F.district||F.state)bits.push([F.district,F.state].filter(Boolean).join(', '));
  if(t&&t.status!=='closed'){var d=tkDiff(t.anchor,today());bits.push(d>=0?'day '+d+' of the season':(-d)+' days to sowing')}
- var line=bits.join(' \u00b7 ');sub.textContent=bits.length?line.charAt(0).toUpperCase()+line.slice(1):'Costs, income and the season plan for each farm, in one place.';
+ var line=bits.join(' \u00b7 ');sub.textContent=bits.length?line:'Costs, income and the season plan for each farm, in one place.';
 }
 var _renderTheme=render;
 render=function(){_renderTheme();tkIcons();tkHero()};
@@ -5815,6 +5816,8 @@ load();render();
 #fbx .fbx-hero{border-radius:0}
 @media(min-width:601px){#fbx .fbx-tab{padding:7px 12px!important;font-size:13px!important}#fbx .fbx-tabs{gap:6px!important}#fbx .fbx-hero{border-radius:20px 20px 0 0!important}}
 @media(min-width:601px){#fbx .fbx-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}#fbx .fbx-tabs::-webkit-scrollbar{display:none}#fbx .fbx-tab{padding:7px 11px!important;font-size:12.8px!important;gap:5px!important;flex:0 0 auto}}
+
+#fbx .fbx-hero .fbx-hsub{font-weight:600;color:rgba(255,255,255,.82)}
 </style>
 <script>
 (function(){
