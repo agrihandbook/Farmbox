@@ -20,7 +20,7 @@ await page.setViewportSize({width:390,height:844});
 await page.goto(HOST);await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForTimeout(2500);
 R.feedLoaded=await page.evaluate(()=>{try{const c=JSON.parse(localStorage.getItem('agrihandbook_links_v1')||'null');return c?c.list.length:0}catch(e){return 'err'}});
 R.links['no farm, dashboard']=await grab();
-for(const [br,sub,crop] of [['^Agronomy',null,'Paddy'],['^Horticulture','^Olericulture','Tomato']]){
+for(const [br,sub,crop] of [['^Field crops',null,'Paddy'],['^Vegetables',null,'Tomato']]){
  if(crop!=='Paddy'){await tab('expenses');await page.selectOption('#fbxFarmMenu','__new');await page.waitForTimeout(300)}
  await setup(br,sub,crop);
  for(const t of ['dash','units','budget','expenses','income','cost']){await tab(t);R.links[crop+' '+t]=await grab()}

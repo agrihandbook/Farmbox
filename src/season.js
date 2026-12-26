@@ -282,7 +282,7 @@ function tkHero(){
  var it=curItem(),t=tk(),bits=[];
  var nm=(openFarmName()||'').trim(),e=farmById(S.active);
  if(nm)bits.push(nm+(F.br&&!F.done?' (unfinished)':''));
- if(it&&(it.n.toLowerCase()!==nm.toLowerCase()||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
+ if(it&&nm.toLowerCase().indexOf(it.n.toLowerCase())<0)bits.push(it.n+(F.variant?' ('+F.variant+')':''));
  var a=parseFloat(F.area)||0;if(a)bits.push(a+(a===1?' acre':' acres'));
  if(F.district||F.state)bits.push([F.district,F.state].filter(Boolean).join(', '));
  if(t&&t.status!=='closed'){var d=tkDiff(t.anchor,today());bits.push(d>=0?'day '+d+' of the season':(-d)+' days to sowing')}

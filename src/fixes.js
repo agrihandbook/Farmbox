@@ -41,7 +41,7 @@ if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,
 /* ===== long choice lists become a dropdown (phone and desktop) =====
    The app still renders its buttons; they are hidden and the dropdown clicks the chosen one,
    so every choice keeps going through the app's own handlers. */
-var PICK_ACTS={sbr:'branch',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
+var PICK_ACTS={sbr:'group',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
 var PICK_MIN=9;
 function pickWord(act,first){
  if(act==='sitem'){var h=fbody&&fbody.querySelector('h3');var m=h&&/^Which\s+(\w+)/.exec(h.textContent);return m?m[1].toLowerCase():'one'}

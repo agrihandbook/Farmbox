@@ -19,7 +19,7 @@ const submit=async(f)=>{f.dispatchEvent(new w.Event('submit',{bubbles:true,cance
 const setup=async(br,sub,crop)=>{await tab('setup');await sel('.fbx-pickbox[data-for="sbr"] select',o=>br.test(o.text));if(sub){if($('.fbx-pickbox[data-for="sseg"] select'))await sel('.fbx-pickbox[data-for="sseg"] select',o=>sub.test(o.text));else{$('#fbxBody [data-act="sseg"][data-v="veg"]').click();await tick()}}await sel('.fbx-pickbox[data-for="sitem"] select',o=>o.text===crop);for(let i=0;i<6;i++){const b=$('[data-act="sskip"]');if(!b)break;const t=b.textContent;b.click();await tick();if(/save/i.test(t))break}};
 log('season tab',!!$('.fbx-tab[data-t="season"]')+' after '+$('.fbx-tab[data-t="season"]').previousElementSibling.dataset.t);
 await tab('season');log('no farm',T('#fbxBody h3'));
-await setup(/^Agronomy/,null,'Wheat');
+await setup(/^Field crops/,null,'Wheat');
 await tab('season');log('start card',T('#fbxBody h3'));log('draft note',T('.fbx-tk-draft').slice(0,110));
 $('form[data-act="tkbegin"] input[name="anchor"]').value=iso(-30);await submit($('form[data-act="tkbegin"]'));
 log('head',T('.fbx-tk-head h3'));log('counts',T('.fbx-tk-count'));
@@ -58,7 +58,7 @@ await tab('expenses');log('imported expense',$('#fbxBody').textContent.includes(
 // damaged link
 let w2=boot('https://z.test/#s=zAAAAbroken');await tick(500);log('damaged link',(w2.document.querySelector('.fbx-card.fbx-draft .fbx-hint')||{}).textContent);
 // crop without a template, then closing wheat
-await tab('expenses');await sel('#fbxFarmMenu',o=>o.value==='__new');await setup(/^Horticulture/,/^Olericulture/,'Cucumber');
+await tab('expenses');await sel('#fbxFarmMenu',o=>o.value==='__new');await setup(/^Vegetables/,null,'Cucumber');
 await tab('season');log('no-template',T('#fbxBody .fbx-card .fbx-hint').slice(0,70));await submit($('form[data-act="tkbegin"]'));log('no-template counts',T('.fbx-tk-count'));
 await tab('expenses');await sel('#fbxFarmMenu',o=>/Wheat/.test(o.text));await tab('season');$('[data-act="tkclose"]').click();await tick();
 log('after close',T('#fbxBody .fbx-card:not(.fbx-farmstrip) h3')+' | past: '+T('.fbx-card:last-of-type .fbx-row'));

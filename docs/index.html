@@ -1956,7 +1956,7 @@ function stepList(){
 }
 function stepLabel(k,idx){
  var s=curSeg(),it=curItem();
- if(k==='br')return 'Branch';
+ if(k==='br')return 'Group';
  if(k==='sub')return 'Sub-branch';
  if(k==='item')return s?(s.unit==='Crop'?'Crop':s.unit):'Crop';
  if(k==='var')return it&&it.g==='apiary'?'Bee type':(it&&(it.g==='aqua'||it.g==='cea'||it.g==='mach'||it.g==='irri')?'Type':'Variety type');
@@ -2023,12 +2023,12 @@ function vLanding(){
  var h='<div class="fbx-hero" style="border-radius:16px;margin-bottom:14px;background:linear-gradient(160deg,#14352a,#1d4b39)">'+
   '<div class="fbx-hero-row"><div><p class="fbx-eyebrow" style="color:#c8973f">Farm Box</p>'+
   '<h1 class="fbx-h1" style="color:#fff">What are you farming?</h1>'+
-  '<p class="fbx-hsub" style="color:#cfe0d4">Pick your branch and Farm Box builds the whole plan around it: the crop, animal or unit, its types, the guide, your site, your weather, and the seed, breed or stock that suits you.</p></div>'+
+  '<p class="fbx-hsub" style="color:#cfe0d4">Search for your crop or pick its group, and Farm Box builds the whole plan around it: the crop, animal or unit, its types, the guide, your site, your weather, and the seed, breed or stock that suits you.</p></div>'+
   '<div class="fbx-leaf">'+IC.leaf+'</div></div>'+
-  '<div class="fbx-stats" style="margin-top:14px"><div class="fbx-stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)"><b style="color:#fff">'+BRANCHES.length+'</b><span style="color:#cfe0d4">branches</span></div>'+
-  '<div class="fbx-stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)"><b style="color:#fff">'+SEGMENTS.reduce(function(a,s){return a+s.items.length},0)+'</b><span style="color:#cfe0d4">crops and species</span></div>'+
+  '<div class="fbx-stats" style="margin-top:14px"><div class="fbx-stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)"><b style="color:#fff">'+BRANCHES.filter(function(b){return !b.hidden}).length+'</b><span style="color:#cfe0d4">farm types</span></div>'+
+  '<div class="fbx-stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)"><b style="color:#fff">'+BRANCHES.filter(function(b){return !b.hidden}).reduce(function(a,b){return a+b.count},0)+'</b><span style="color:#cfe0d4">crops and species</span></div>'+
   '<div class="fbx-stat" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)"><b style="color:#fff">6</b><span style="color:#cfe0d4">steps to a plan</span></div></div></div>';
- h+='<div class="fbx-card"><h3 class="fbx-h2">Choose your branch</h3><p class="fbx-hint">Every branch runs its own flow and its own guide library.</p>';
+ h+='<div class="fbx-card"><h3 class="fbx-h2">Or choose a group</h3><p class="fbx-hint">Each group runs its own setup and its own guide library.</p>';
  GRPS.forEach(function(g){
   var list=BRANCHES.filter(function(b){return b.grp===g.id});
   if(!list.length)return;
@@ -2058,7 +2058,7 @@ function stepBody(k){
  if(k==='guide')return vGuide();
  if(k==='protect')return vProtect();
  if(k==='br'){
-  var h='<h3 class="fbx-h2">Which branch of agriculture is this?</h3><p class="fbx-hint">Pick the branch, then the sub-branch inside it, as in the classification.</p>';
+  var h='<h3 class="fbx-h2">Which group is it in?</h3><p class="fbx-hint">Or search for the crop, animal or type above.</p>';
   GRPS.forEach(function(g){
    var list=BRANCHES.filter(function(b){return b.grp===g.id});
    if(!list.length)return;
@@ -2084,7 +2084,7 @@ function stepBody(k){
   h+='<p class="fbx-hint">'+s.items.length+' in this branch. Search if the list is long.</p>';
   h+='<div class="fbx-f" style="margin:10px 0"><input data-act="ssearch" value="'+esc(root.getAttribute('data-sq')||'')+'" placeholder="Search '+esc(s.unit.toLowerCase())+'"></div>';
   var byGroup={},order=[];
-  items.forEach(function(it){if(!byGroup[it.g]){byGroup[it.g]=[];order.push(it.g)}byGroup[it.g].push(it)});
+  items.forEach(function(it){var gk=it.dg||it.g;if(!byGroup[gk]){byGroup[gk]=[];order.push(gk)}byGroup[gk].push(it)});
   order.forEach(function(g){
    h+='<p class="fbx-eyebrow" style="margin:14px 0 7px">'+esc(GROUPLABEL[g]||g)+'</p>';
    byGroup[g].forEach(function(it){
@@ -4208,7 +4208,7 @@ function pickAdvice(it){
 /* ---------- step names ---------- */
 function stepLabel(k,idx){
  var s=curSeg(),it=curItem(),p=prof();
- if(k==='br')return 'Branch';
+ if(k==='br')return 'Group';
  if(k==='sub')return 'Sub-branch';
  if(k==='item')return s?(s.unit==='Crop'?'Crop':s.unit):'Crop';
  if(k==='var')return varLabel(it);
@@ -4588,7 +4588,7 @@ root.addEventListener('change',function(ev){
 });
 
 
-var LINKS_SNAPSHOT=[{"t": "Commercial Cultivation of Wheat in Soil", "u": "/2026/12/commercial-cultivation-of-wheat-in-soil.html", "k": "post"}, {"t": "Agriculture Infrastructure Fund: Loan Limits, Subvention and How to Apply", "u": "/2026/12/agriculture-infrastructure-fund-loan.html", "k": "post"}, {"t": "Apiculture Equipment: Hive Parts, Tools and the Cost of a Bee Unit", "u": "/2026/12/apiculture-equipment-hive-parts-tools.html", "k": "post"}, {"t": "Feed EC, Drain EC and How Often to Irrigate: A CEA Starter Guide", "u": "/2026/12/feed-ec-drain-ec-and-how-often-to.html", "k": "post"}, {"t": "Vegetable Seedling Nursery Profit: Cost Per Tray and Returns", "u": "/2026/12/vegetable-seedling-nursery-profit-cost.html", "k": "post"}, {"t": "Strawberry Cultivation Profit Per Acre: Plants, Runners and Returns", "u": "/2026/12/strawberry-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Vertical Farming Profit Per Square Foot: Three Systems Costed on 100 Square Feet", "u": "/2026/12/vertical-farming-profit-per-square-foot.html", "k": "post"}, {"t": "Custom Hiring Centre Profit: Machinery Cost, Hire Rates and Returns", "u": "/2026/12/custom-hiring-centre-profit-machinery.html", "k": "post"}, {"t": "Poplar Agroforestry Profit Per Acre: Trees, Intercrops and Seven Years", "u": "/2026/12/poplar-agroforestry-profit-per-acre.html", "k": "post"}, {"t": "Sugarcane Profit Per Acre: FRP, Recovery and Mill Returns", "u": "/2026/12/sugarcane-profit-per-acre-frp-recovery.html", "k": "post"}, {"t": "Lac Cultivation Profit Per Acre: Host Trees, Brood and Sticklac Returns", "u": "/2026/12/lac-cultivation-profit-per-acre-host.html", "k": "post"}, {"t": "Sericulture Profit Per Acre: Mulberry, DFLs and Cocoon Returns", "u": "/2026/12/sericulture-profit-per-acre-mulberry.html", "k": "post"}, {"t": "Composite Fish Culture Profit Per Acre: Pond Cost, Stocking and Returns", "u": "/2026/12/composite-fish-culture-profit-per-acre.html", "k": "post"}, {"t": "Cattle Feed Formulation: Cost Per Tonne and a Least-Cost Ration", "u": "/2026/12/cattle-feed-formulation-cost-per-tonne.html", "k": "post"}, {"t": "Goat Farming Profit Per 50 Does: Cost, Kidding and Returns", "u": "/2026/12/goat-farming-profit-per-50-does-cost.html", "k": "post"}, {"t": "Dairy Farming Profit Per Cow: Cost, Feed and Returns", "u": "/2026/12/dairy-farming-profit-per-cow-cost-feed.html", "k": "post"}, {"t": "Lemongrass Cultivation Profit Per Acre: Oil Yield, Distillation and Returns", "u": "/2026/12/lemongrass-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Marigold Cultivation Profit Per Acre: Cost, Yield and Flower Market Returns", "u": "/2026/12/marigold-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Turmeric Cultivation Profit Per Acre: Cost, Curing and Returns", "u": "/2026/12/turmeric-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Oyster Mushroom Cultivation Profit Per 100 Bags: Cost, Yield and Returns", "u": "/2026/12/oyster-mushroom-cultivation-profit-per.html", "k": "post"}, {"t": "Vermicompost Production Unit Profit Per Tonne: Cost, Beds and Returns", "u": "/2026/12/vermicompost-production-unit-profit-per.html", "k": "post"}, {"t": "Broiler Poultry Farming Profit Per 1,000 Birds: Cost, Feed and Returns", "u": "/2026/12/broiler-poultry-farming-profit-per-1000.html", "k": "post"}, {"t": "Chickpea (Gram) Cultivation Profit Per Acre: Cost, Yield and MSP Returns", "u": "/2026/12/chickpea-gram-cultivation-profit-per.html", "k": "post"}, {"t": "Drip Irrigation Subsidy Calculator 2026: Subsidy per Acre and Your Share", "u": "/2026/12/drip-irrigation-subsidy-calculator-2026.html", "k": "post"}, {"t": "Coconut Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-coconut-in.html", "k": "post"}, {"t": "Pradhan Mantri Kisan Maandhan Yojana: Pension, Contribution and Enrolment", "u": "/2026/12/pradhan-mantri-kisan-maandhan-yojana.html", "k": "post"}, {"t": "Commercial Forestry Profit Per Acre: Species, Rotation and Returns", "u": "/2026/12/commercial-forestry-in-india-species.html", "k": "post"}, {"t": "Napier Grass Cultivation Profit Per Acre: Cost, Yield and Fodder Returns", "u": "/2026/12/commercial-cultivation-of-napier-grass.html", "k": "post"}, {"t": "Kisan Credit Card: Limit, Interest and the 4 Per Cent Route", "u": "/2026/12/kisan-credit-card-limit-interest-and-4.html", "k": "post"}, {"t": "Pradhan Mantri Fasal Bima Yojana: Cover, Premium, Enrolment and Claims", "u": "/2026/12/pradhan-mantri-fasal-bima-yojana-cover.html", "k": "post"}, {"t": "Moringa Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-moringa.html", "k": "post"}, {"t": "Queen Bee Rearing Profit Per Colony: Cost, Yield and Returns", "u": "/2026/12/the-queen-bee-biology-queen-rearing-and.html", "k": "post"}, {"t": "Hydroponic Tomato Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-tomato-under.html", "k": "post"}, {"t": "Classifications of Agriculture", "u": "/2026/12/classifications-of-agriculture.html", "k": "post"}, {"t": "Orchard Planting Systems: Square, Rectangular, Hexagonal, Quincunx, Pit and Contour", "u": "/2026/12/orchard-planting-systems-square.html", "k": "post"}, {"t": "Paddy Cultivation Profit Per Acre: Cost, Yield and MSP Returns", "u": "/2026/12/commercial-cultivation-of-paddy-rice.html", "k": "post"}, {"t": "PM-KISAN Samman Nidhi: Eligibility, Instalments, e-KYC and Payment Failures", "u": "/2026/12/pm-kisan-samman-nidhi-eligibility.html", "k": "post"}, {"t": "Plant Population: Definition, Importance and How It Is Calculated", "u": "/2026/12/plant-population-definition-importance.html", "k": "post"}, {"t": "Nutrient Management in Hydroponics and Nutrient Formulation Maker", "u": "/2026/12/nutrient-management-in-hydroponics-and.html", "k": "post"}, {"t": "Papaya Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-papaya-in-soil.html", "k": "post"}, {"t": "Plant Population Calculator: Plants per Hectare and per Acre", "u": "/2026/12/plant-population-calculator-plants-per.html", "k": "post"}, {"t": "Recommended Plant Populations by Crop Category: Field Crops", "u": "/2026/12/recommended-plant-populations-by-crop.html", "k": "post"}, {"t": "Tomato Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-tomato-in-soil.html", "k": "post"}, {"t": "Capsicum (Bell Pepper) Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-bell-pepper.html", "k": "post"}, {"t": "What Hydroponics Really Costs and Where It Pays", "u": "/2026/12/the-reality-of-hydroponics-that-no-talk.html", "k": "post"}, {"t": "My Farm Season Tracker: What Is Due This Week, and What It Cost", "u": "/p/my-farm-season-tracker-what-is-due-this.html", "k": "page"}, {"t": "Crop Plan Simulator: Cash Flow, Break-even Price and Risk", "u": "/p/crop-plan-simulator-cash-flow-break.html", "k": "page"}, {"t": "Agriculture News Today: Daily Farm, Mandi and Policy Updates", "u": "/p/ag-news.html", "k": "page"}, {"t": "All Posts by Category", "u": "/p/all-posts-by-category.html", "k": "page"}, {"t": "Fisheries and Aquaculture: Classification, Systems and Economics", "u": "/p/fisheries-and-aquaculture-branch.html", "k": "page"}, {"t": "Vermiculture and Vermicompost: Earthworms, Beds and Nutrient Value", "u": "/p/vermiculture.html", "k": "page"}, {"t": "Mushroom Fungiculture: Species, Compost, Cropping Rooms and Returns", "u": "/p/mushroom-fungiculture.html", "k": "page"}, {"t": "Lac Culture: Host Trees, Strains, Crops and Returns", "u": "/p/lac-culture.html", "k": "page"}, {"t": "Agricultural Economics and Extension: Costs, Markets, Credit and Advisory Work", "u": "/p/agricultural-economics-and-extension.html", "k": "page"}, {"t": "Agricultural Engineering and Protected Cultivation: Machinery, Irrigation and Structures", "u": "/p/agricultural-engineering-and-protected.html", "k": "page"}, {"t": "Genetics, Plant Breeding and Biotechnology: Methods, Varieties and Seed", "u": "/p/genetics-plant-breeding-and.html", "k": "page"}, {"t": "Plant Protection: Entomology, Pathology, Nematology and Weed Science", "u": "/p/plant-protection.html", "k": "page"}, {"t": "Soil Science and Agricultural Chemistry: Classification, Testing and Nutrient Management", "u": "/p/soil-science-and-agricultural-chemistry.html", "k": "page"}, {"t": "Paddy Prices Today: Mandi Rates by State and Market", "u": "/p/paddy-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Maize Prices Today: Mandi Rates by State and Market", "u": "/p/maize-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Gram Prices Today: Mandi Rates by State and Market", "u": "/p/gram-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Mustard Prices Today: Mandi Rates by State and Market", "u": "/p/mustard-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Cotton Prices Today: Mandi Rates by State and Market", "u": "/p/cotton-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Soyabean Prices Today: Mandi Rates by State and Market", "u": "/p/soyabean-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Potato Prices Today: Mandi Rates by State and Market", "u": "/p/potato-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Tomato Prices Today: Mandi Rates by State and Market", "u": "/p/tomato-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Wheat Prices Today: Mandi Rates by State and Market", "u": "/p/wheat-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Mandi Prices Today: Daily APMC Rates for Major Crops", "u": "/p/mandi-prices-today-daily-apmc-rates-for.html", "k": "page"}, {"t": "Onion Prices Today: Mandi Rates by State and Market", "u": "/p/onion-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Government Schemes and Subsidy Deadlines", "u": "/p/government-schemes-and-subsidy-deadlines.html", "k": "page"}, {"t": "Jobs and Career", "u": "/p/jobs-and-career.html", "k": "page"}, {"t": "AGRICULTURE", "u": "/p/agriculture.html", "k": "page"}, {"t": "Agronomy and Field Crops: Classification, Cropping Systems and Practices", "u": "/p/agronomy-and-field-crops.html", "k": "page"}, {"t": "Horticulture", "u": "/p/horticulture.html", "k": "page"}, {"t": "Animal Husbandry", "u": "/p/animal-husbandry.html", "k": "page"}, {"t": "Apiculture and Beekeeping", "u": "/p/apiculture-and-beekeeping.html", "k": "page"}, {"t": "Sericulture and Other Branches", "u": "/p/sericulture-and-other-branches.html", "k": "page"}, {"t": "Forestry and Agroforestry", "u": "/p/forestry-and-agroforestry.html", "k": "page"}, {"t": "Agricultural Engineering and Economics", "u": "/p/agricultural-engineering-and-economics.html", "k": "page"}, {"t": "CEA and Hydroponics", "u": "/p/cea-and-hydroponics.html", "k": "page"}, {"t": "Agrictionary", "u": "/p/agrictionary.html", "k": "page"}, {"t": "Plant Population and Spacing Calculator", "u": "/p/plant-population-and-spacing-calculator.html", "k": "page"}, {"t": "Crop Cultivation", "u": "/p/crop-cultivation.html", "k": "page"}, {"t": "Hydroponic Nutrient Calculator: Grams, ppm and the Weighing List", "u": "/p/hydroponic-nutrient-calculator-grams.html", "k": "page"}, {"t": "Nutrient Management in Hydroponics: A Complete Guide", "u": "/p/nutrient-management-in-hydroponics.html", "k": "page"}, {"t": "Hybrid Seed Production: The Hot Pepper Protocol", "u": "/p/hybrid-seed-production-hot-pepper.html", "k": "page"}, {"t": "Fertilizer Application in Soil: Methods, Deficiency Symptoms and Calculator", "u": "/p/fertilizer-application-in-soil-methods.html", "k": "page"}];
+var LINKS_SNAPSHOT=[{"t": "Feed EC and pH by Crop: The Reference Bands and How to Set Them", "u": "/2026/12/feed-ec-and-ph-by-crop-reference-bands.html", "k": "post"}, {"t": "Commercial Cultivation of Wheat in Soil", "u": "/2026/12/commercial-cultivation-of-wheat-in-soil.html", "k": "post"}, {"t": "Agriculture Infrastructure Fund: Loan Limits, Subvention and How to Apply", "u": "/2026/12/agriculture-infrastructure-fund-loan.html", "k": "post"}, {"t": "Apiculture Equipment: Hive Parts, Tools and the Cost of a Bee Unit", "u": "/2026/12/apiculture-equipment-hive-parts-tools.html", "k": "post"}, {"t": "Feed EC, Drain EC and How Often to Irrigate: A CEA Starter Guide", "u": "/2026/12/feed-ec-drain-ec-and-how-often-to.html", "k": "post"}, {"t": "Vegetable Seedling Nursery Profit: Cost Per Tray and Returns", "u": "/2026/12/vegetable-seedling-nursery-profit-cost.html", "k": "post"}, {"t": "Strawberry Cultivation Profit Per Acre: Plants, Runners and Returns", "u": "/2026/12/strawberry-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Vertical Farming Profit Per Square Foot: Three Systems Costed on 100 Square Feet", "u": "/2026/12/vertical-farming-profit-per-square-foot.html", "k": "post"}, {"t": "Custom Hiring Centre Profit: Machinery Cost, Hire Rates and Returns", "u": "/2026/12/custom-hiring-centre-profit-machinery.html", "k": "post"}, {"t": "Poplar Agroforestry Profit Per Acre: Trees, Intercrops and Seven Years", "u": "/2026/12/poplar-agroforestry-profit-per-acre.html", "k": "post"}, {"t": "Sugarcane Profit Per Acre: FRP, Recovery and Mill Returns", "u": "/2026/12/sugarcane-profit-per-acre-frp-recovery.html", "k": "post"}, {"t": "Lac Cultivation Profit Per Acre: Host Trees, Brood and Sticklac Returns", "u": "/2026/12/lac-cultivation-profit-per-acre-host.html", "k": "post"}, {"t": "Sericulture Profit Per Acre: Mulberry, DFLs and Cocoon Returns", "u": "/2026/12/sericulture-profit-per-acre-mulberry.html", "k": "post"}, {"t": "Composite Fish Culture Profit Per Acre: Pond Cost, Stocking and Returns", "u": "/2026/12/composite-fish-culture-profit-per-acre.html", "k": "post"}, {"t": "Cattle Feed Formulation: Cost Per Tonne and a Least-Cost Ration", "u": "/2026/12/cattle-feed-formulation-cost-per-tonne.html", "k": "post"}, {"t": "Goat Farming Profit Per 50 Does: Cost, Kidding and Returns", "u": "/2026/12/goat-farming-profit-per-50-does-cost.html", "k": "post"}, {"t": "Dairy Farming Profit Per Cow: Cost, Feed and Returns", "u": "/2026/12/dairy-farming-profit-per-cow-cost-feed.html", "k": "post"}, {"t": "Lemongrass Cultivation Profit Per Acre: Oil Yield, Distillation and Returns", "u": "/2026/12/lemongrass-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Marigold Cultivation Profit Per Acre: Cost, Yield and Flower Market Returns", "u": "/2026/12/marigold-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Turmeric Cultivation Profit Per Acre: Cost, Curing and Returns", "u": "/2026/12/turmeric-cultivation-profit-per-acre.html", "k": "post"}, {"t": "Oyster Mushroom Cultivation Profit Per 100 Bags: Cost, Yield and Returns", "u": "/2026/12/oyster-mushroom-cultivation-profit-per.html", "k": "post"}, {"t": "Vermicompost Production Unit Profit Per Tonne: Cost, Beds and Returns", "u": "/2026/12/vermicompost-production-unit-profit-per.html", "k": "post"}, {"t": "Broiler Poultry Farming Profit Per 1,000 Birds: Cost, Feed and Returns", "u": "/2026/12/broiler-poultry-farming-profit-per-1000.html", "k": "post"}, {"t": "Chickpea (Gram) Cultivation Profit Per Acre: Cost, Yield and MSP Returns", "u": "/2026/12/chickpea-gram-cultivation-profit-per.html", "k": "post"}, {"t": "Drip Irrigation Subsidy Calculator 2026: Subsidy per Acre and Your Share", "u": "/2026/12/drip-irrigation-subsidy-calculator-2026.html", "k": "post"}, {"t": "Coconut Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-coconut-in.html", "k": "post"}, {"t": "Pradhan Mantri Kisan Maandhan Yojana: Pension, Contribution and Enrolment", "u": "/2026/12/pradhan-mantri-kisan-maandhan-yojana.html", "k": "post"}, {"t": "Commercial Forestry Profit Per Acre: Species, Rotation and Returns", "u": "/2026/12/commercial-forestry-in-india-species.html", "k": "post"}, {"t": "Napier Grass Cultivation Profit Per Acre: Cost, Yield and Fodder Returns", "u": "/2026/12/commercial-cultivation-of-napier-grass.html", "k": "post"}, {"t": "Kisan Credit Card: Limit, Interest and the 4 Per Cent Route", "u": "/2026/12/kisan-credit-card-limit-interest-and-4.html", "k": "post"}, {"t": "Pradhan Mantri Fasal Bima Yojana: Cover, Premium, Enrolment and Claims", "u": "/2026/12/pradhan-mantri-fasal-bima-yojana-cover.html", "k": "post"}, {"t": "Moringa Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-moringa.html", "k": "post"}, {"t": "Queen Bee Rearing Profit Per Colony: Cost, Yield and Returns", "u": "/2026/12/the-queen-bee-biology-queen-rearing-and.html", "k": "post"}, {"t": "Hydroponic Tomato Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-tomato-under.html", "k": "post"}, {"t": "Classifications of Agriculture", "u": "/2026/12/classifications-of-agriculture.html", "k": "post"}, {"t": "Orchard Planting Systems: Square, Rectangular, Hexagonal, Quincunx, Pit and Contour", "u": "/2026/12/orchard-planting-systems-square.html", "k": "post"}, {"t": "Paddy Cultivation Profit Per Acre: Cost, Yield and MSP Returns", "u": "/2026/12/commercial-cultivation-of-paddy-rice.html", "k": "post"}, {"t": "PM-KISAN Samman Nidhi: Eligibility, Instalments, e-KYC and Payment Failures", "u": "/2026/12/pm-kisan-samman-nidhi-eligibility.html", "k": "post"}, {"t": "Plant Population: Definition, Importance and How It Is Calculated", "u": "/2026/12/plant-population-definition-importance.html", "k": "post"}, {"t": "Nutrient Management in Hydroponics and Nutrient Formulation Maker", "u": "/2026/12/nutrient-management-in-hydroponics-and.html", "k": "post"}, {"t": "Papaya Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-papaya-in-soil.html", "k": "post"}, {"t": "Plant Population Calculator: Plants per Hectare and per Acre", "u": "/2026/12/plant-population-calculator-plants-per.html", "k": "post"}, {"t": "Recommended Plant Populations by Crop Category: Field Crops", "u": "/2026/12/recommended-plant-populations-by-crop.html", "k": "post"}, {"t": "Tomato Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-tomato-in-soil.html", "k": "post"}, {"t": "Capsicum (Bell Pepper) Cultivation Profit Per Acre: Cost, Yield and Net Returns", "u": "/2026/12/commercial-cultivation-of-bell-pepper.html", "k": "post"}, {"t": "What Hydroponics Really Costs and Where It Pays", "u": "/2026/12/the-reality-of-hydroponics-that-no-talk.html", "k": "post"}, {"t": "My Farm Season Tracker: What Is Due This Week, and What It Cost", "u": "/p/my-farm-season-tracker-what-is-due-this.html", "k": "page"}, {"t": "Crop Plan Simulator: Cash Flow, Break-even Price and Risk", "u": "/p/crop-plan-simulator-cash-flow-break.html", "k": "page"}, {"t": "Agriculture News Today: Daily Farm, Mandi and Policy Updates", "u": "/p/ag-news.html", "k": "page"}, {"t": "All Posts by Category", "u": "/p/all-posts-by-category.html", "k": "page"}, {"t": "Fisheries and Aquaculture: Classification, Systems and Economics", "u": "/p/fisheries-and-aquaculture-branch.html", "k": "page"}, {"t": "Vermiculture and Vermicompost: Earthworms, Beds and Nutrient Value", "u": "/p/vermiculture.html", "k": "page"}, {"t": "Mushroom Fungiculture: Species, Compost, Cropping Rooms and Returns", "u": "/p/mushroom-fungiculture.html", "k": "page"}, {"t": "Lac Culture: Host Trees, Strains, Crops and Returns", "u": "/p/lac-culture.html", "k": "page"}, {"t": "Agricultural Economics and Extension: Costs, Markets, Credit and Advisory Work", "u": "/p/agricultural-economics-and-extension.html", "k": "page"}, {"t": "Agricultural Engineering and Protected Cultivation: Machinery, Irrigation and Structures", "u": "/p/agricultural-engineering-and-protected.html", "k": "page"}, {"t": "Genetics, Plant Breeding and Biotechnology: Methods, Varieties and Seed", "u": "/p/genetics-plant-breeding-and.html", "k": "page"}, {"t": "Plant Protection: Entomology, Pathology, Nematology and Weed Science", "u": "/p/plant-protection.html", "k": "page"}, {"t": "Soil Science and Agricultural Chemistry: Classification, Testing and Nutrient Management", "u": "/p/soil-science-and-agricultural-chemistry.html", "k": "page"}, {"t": "Paddy Prices Today: Mandi Rates by State and Market", "u": "/p/paddy-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Maize Prices Today: Mandi Rates by State and Market", "u": "/p/maize-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Gram Prices Today: Mandi Rates by State and Market", "u": "/p/gram-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Mustard Prices Today: Mandi Rates by State and Market", "u": "/p/mustard-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Cotton Prices Today: Mandi Rates by State and Market", "u": "/p/cotton-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Soyabean Prices Today: Mandi Rates by State and Market", "u": "/p/soyabean-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Potato Prices Today: Mandi Rates by State and Market", "u": "/p/potato-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Tomato Prices Today: Mandi Rates by State and Market", "u": "/p/tomato-prices-today-mandi-rates-by.html", "k": "page"}, {"t": "Wheat Prices Today: Mandi Rates by State and Market", "u": "/p/wheat-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Mandi Prices Today: Daily APMC Rates for Major Crops", "u": "/p/mandi-prices-today-daily-apmc-rates-for.html", "k": "page"}, {"t": "Onion Prices Today: Mandi Rates by State and Market", "u": "/p/onion-prices-today-mandi-rates-by-state.html", "k": "page"}, {"t": "Government Schemes and Subsidy Deadlines", "u": "/p/government-schemes-and-subsidy-deadlines.html", "k": "page"}, {"t": "Jobs and Career", "u": "/p/jobs-and-career.html", "k": "page"}, {"t": "AGRICULTURE", "u": "/p/agriculture.html", "k": "page"}, {"t": "Agronomy and Field Crops: Classification, Cropping Systems and Practices", "u": "/p/agronomy-and-field-crops.html", "k": "page"}, {"t": "Horticulture", "u": "/p/horticulture.html", "k": "page"}, {"t": "Animal Husbandry", "u": "/p/animal-husbandry.html", "k": "page"}, {"t": "Apiculture and Beekeeping", "u": "/p/apiculture-and-beekeeping.html", "k": "page"}, {"t": "Sericulture and Other Branches", "u": "/p/sericulture-and-other-branches.html", "k": "page"}, {"t": "Forestry and Agroforestry", "u": "/p/forestry-and-agroforestry.html", "k": "page"}, {"t": "Agricultural Engineering and Economics", "u": "/p/agricultural-engineering-and-economics.html", "k": "page"}, {"t": "CEA and Hydroponics", "u": "/p/cea-and-hydroponics.html", "k": "page"}, {"t": "Agrictionary", "u": "/p/agrictionary.html", "k": "page"}, {"t": "Plant Population and Spacing Calculator", "u": "/p/plant-population-and-spacing-calculator.html", "k": "page"}, {"t": "Crop Cultivation", "u": "/p/crop-cultivation.html", "k": "page"}, {"t": "Hydroponic Nutrient Calculator: Grams, ppm and the Weighing List", "u": "/p/hydroponic-nutrient-calculator-grams.html", "k": "page"}, {"t": "Nutrient Management in Hydroponics: A Complete Guide", "u": "/p/nutrient-management-in-hydroponics.html", "k": "page"}, {"t": "Hybrid Seed Production: The Hot Pepper Protocol", "u": "/p/hybrid-seed-production-hot-pepper.html", "k": "page"}, {"t": "Fertilizer Application in Soil: Methods, Deficiency Symptoms and Calculator", "u": "/p/fertilizer-application-in-soil-methods.html", "k": "page"}];
 /* ===== Farm Box round 3 (inside the app): step chips you can click, Skip on optional steps,
    delete an unfinished setup, and an "Unfinished setup" card on the dashboard ===== */
 var OPTIONAL_STEPS={'var':1,loc:1,land:1,pick:1};
@@ -4966,6 +4966,163 @@ function placeRelated(){
 }
 var _renderWithLinks=render;
 render=function(){_renderWithLinks();placeRelated()};
+
+/* ===== Catalogue restructure: farm types only in setup, one step to the crop, search, fuller crop data =====
+   Data marked DRAFT below was added from general Indian package-of-practice knowledge and needs review. */
+(function(){
+ function seg(id){for(var i=0;i<SEGMENTS.length;i++)if(SEGMENTS[i].id===id)return SEGMENTS[i];return null}
+ function take(fromId,test){var s=seg(fromId);if(!s)return [];var out=[],keep=[];s.items.forEach(function(it){(test(it)?out:keep).push(it)});s.items=keep;return out}
+ function addSeg(o){if(!seg(o.id))SEGMENTS.push(o);return seg(o.id)}
+ /* new segments split out of mixed ones */
+ addSeg({id:'fod',name:'Fodder and Forage',unit:'Crop',blurb:'Fodder crops and perennial grasses for livestock',ic:'leaf',items:take('agro',function(it){return it.g==='fodder'||it.g==='grass'})});
+ addSeg({id:'organic',name:'Organic and Natural Farming',unit:'Practice',blurb:'Organic and natural farming methods, biofertilisers and certification',ic:'leaf',items:take('agro',function(it){return it.g==='organic'})});
+ addSeg({id:'cea',name:'Protected and Soilless Farming',unit:'System',blurb:'Hydroponic, aquaponic and grow-bag systems',ic:'machine',items:take('eng',function(it){return it.g==='cea'})});
+ addSeg({id:'seedprod',name:'Seed Production',unit:'Crop',blurb:'Hybrid and certified seed production and processing',ic:'seed',items:take('seed',function(it){return it.g==='seed'})});
+
+ [['veg','Vegetables'],['hort','Fruits'],['flor','Flowers and ornamentals'],['agro','Field crops'],['live','Livestock'],['forest','Trees and agroforestry'],['mush','Mushrooms']].forEach(function(r){var x=seg(r[0]);if(x)x.name=r[1]});
+ /* farm types only; single-segment branches skip the sub-branch step */
+ GRPS.length=0;
+ [{id:'crop',label:'Field crops',note:'Cereals, pulses, oilseeds, fibre, sugarcane and fodder'},
+  {id:'hort',label:'Horticulture',note:'Vegetables, fruits, flowers, spices, plantation and medicinal crops'},
+  {id:'animal',label:'Animals and fish',note:'Livestock, poultry and aquaculture'},
+  {id:'allied',label:'Allied enterprises',note:'Trees, protected farming, silk, honey, lac, mushrooms, compost and seed'}].forEach(function(g){GRPS.push(g)});
+ var keep={};BRANCHES.forEach(function(b){keep[b.id]=b});
+ function br(id,name,grp,sub,note,ic){var o=keep[id]||{};return {id:id,name:name,grp:grp,subs:[sub],note:note,ic:ic||o.ic||'leaf',count:0}}
+ var FARM=[
+  br('agronomy','Field crops','crop','agro','Cereals, millets, pulses, oilseeds, fibre and sugarcane'),
+  br('fodder','Fodder and forage','crop','fod','Fodder crops and perennial grasses','leaf'),
+  br('vegetables','Vegetables','hort','veg','Fruit vegetables, cucurbits, cole crops, roots and leafy greens','crops'),
+  br('fruits','Fruits','hort','hort','Tropical, subtropical and temperate fruit','crops'),
+  br('flowers','Flowers and ornamentals','hort','flor','Cut and loose flowers, nursery and ornamental grasses','crops'),
+  br('spices','Spices','hort','spice','Pepper, cardamom, turmeric, ginger and tree spices','crops'),
+  br('plantation','Plantation crops','hort','plant','Coconut, arecanut, cashew, tea, coffee, rubber and oil palm','crops'),
+  br('medicinal','Medicinal and aromatic plants','hort','med','Medicinal herbs and aromatic oil crops','crops'),
+  br('animal','Livestock','animal','live','Dairy cattle, buffalo, goat, sheep, pig and rabbit'),
+  br('poultry','Poultry','animal','poul','Layers, broilers, desi birds, duck, turkey and quail',(keep.animal||{}).ic),
+  br('fisheries','Fisheries and aquaculture','animal','aqua',(keep.fisheries||{}).note||'Freshwater, brackish and marine production'),
+  br('forestry','Trees and agroforestry','allied','forest','Timber, farm trees and agroforestry'),
+  br('protected','Protected and soilless farming','allied','cea','Hydroponics, aquaponics, grow bags and vertical towers',(keep.engineering||{}).ic),
+  br('sericulture','Sericulture','allied','seri',(keep.sericulture||{}).note||'Silk'),
+  br('apiculture','Apiculture','allied','api',(keep.apiculture||{}).note||'Bee keeping'),
+  br('lac','Lac culture','allied','lac',(keep.lac||{}).note||'Lac'),
+  br('mushroom','Mushroom cultivation','allied','mush',(keep.mushroom||{}).note||'Mushrooms'),
+  br('vermiculture','Vermicompost','allied','vermi',(keep.vermiculture||{}).note||'Vermicompost'),
+  br('seedprod','Seed production','allied','seedprod','Hybrid and certified seed of field and vegetable crops',(keep.breeding||{}).ic)];
+ /* reference topics: kept as hidden branches so farms set up on them earlier still open; read in Crop guides */
+ var REF=[['ref-landscape','landscape'],['ref-post','post'],['ref-vet','vet'],['ref-soil','soil'],['ref-protection','protection'],['ref-breeding','seed'],['ref-engineering','eng'],['ref-extension','ext'],['ref-organic','organic']].map(function(r){var s=seg(r[1]);return {id:r[0],name:s?s.name:r[1],grp:'ref',subs:[r[1]],note:s?s.blurb||'':'',ic:s&&s.ic||'leaf',count:0,hidden:true}});
+ BRANCHES.length=0;FARM.concat(REF).forEach(function(b){BRANCHES.push(b)});
+ BRANCHES.forEach(function(b){b.count=b.subs.reduce(function(n,id){var s=seg(id);return n+(s?s.items.length:0)},0)});
+
+ /* display groups (the crop's own group, which decides its protection sheet and questions, is not changed) */
+ var FRUIT_DG={Mango:'tropical',Banana:'tropical',Papaya:'tropical',Sapota:'tropical',Jackfruit:'tropical',Pineapple:'tropical',Avocado:'tropical','Dragon fruit':'arid',
+  Guava:'subtropical',Pomegranate:'arid','Sweet orange':'citrus','Acid lime':'citrus',Mandarin:'citrus',Grape:'subtropical',Litchi:'subtropical','Custard apple':'arid',Apple:'temperate',Strawberry:'temperate'};
+ (seg('hort')||{items:[]}).items.forEach(function(it){if(FRUIT_DG[it.n])it.dg='fr-'+FRUIT_DG[it.n]});
+ (seg('spice')||{items:[]}).items.forEach(function(it){it.dg='spice'});
+ [['fr-tropical','Tropical fruits'],['fr-subtropical','Subtropical fruits'],['fr-citrus','Citrus'],['fr-arid','Dryland and arid fruits'],['fr-temperate','Temperate fruits'],
+  ['spice','Spices'],['plantation','Plantation crops'],['breeding','Breeding methods'],['lac','Lac culture'],['landscape','Landscape practices'],['protection','Plant protection'],['soil','Soil and nutrients'],['vermi','Vermicompost'],['fodder','Fodder crops'],['grass','Perennial grasses']].forEach(function(p){GROUPLABEL[p[0]]=p[1]});
+
+ /* DRAFT: fuller types, spacing and named varieties */
+ function find(n){for(var i=0;i<SEGMENTS.length;i++)for(var j=0;j<SEGMENTS[i].items.length;j++)if(SEGMENTS[i].items[j].n===n)return SEGMENTS[i].items[j];return null}
+ var TYPES={
+  'Tomato':['Hybrid determinate','Hybrid indeterminate','Desi or open pollinated','Cherry tomato','Processing tomato'],
+  'Ridge gourd':['Hybrid','Open pollinated'],'Sponge gourd':['Hybrid','Open pollinated'],'Ash gourd':['Round','Long'],
+  'Broccoli':['Green','Purple sprouting'],'Knol khol':['Green','Purple'],'Beetroot':['Round','Cylindrical'],'Turnip':['Asiatic','European'],
+  'Cabbage':['Early','Mid season','Late','Red cabbage'],'Cluster bean':['Vegetable','Gum (grain)'],'Dolichos bean':['Bush','Pole'],
+  'Sweet potato':['Orange flesh','White or cream flesh','Purple flesh'],'Colocasia':['Corm (arvi)','Leaf (patra)'],
+  'Coriander':['Leaf','Seed'],'Fenugreek':['Leaf (methi)','Seed'],'Dill':['Leaf','Seed'],'Celery':['Green','Self blanching'],'Spring onion':['Bunching','From bulb onion'],
+  'Cucumber':['Parthenocarpic','Open field hybrid','Desi','Pickling (gherkin)'],
+  'Pearl millet':['Hybrid','Open pollinated'],'Blackgram':['Kharif','Rabi or summer'],'Lentil':['Small seeded','Bold seeded'],
+  'Sesame':['White seeded','Black seeded'],'Safflower':['Spiny','Non spiny'],'Soybean':['Early maturing','Medium maturing'],
+  'Bajra fodder':['Single cut','Multi cut'],'Cowpea fodder':['Sole crop','Mixed with cereal fodder'],'Azolla':['Pit','Tank or trough'],
+  'Gladiolus':['Cut spike','Corm production'],'Anthurium':['Cut flower','Potted plant'],'Crossandra':['Orange','Yellow'],
+  'Turkey':['Broad breasted white','Beltsville small white'],'Guinea fowl':['Pearl','Lavender','White']};
+ Object.keys(TYPES).forEach(function(n){var it=find(n);if(!it)return;var have=it.var||[];TYPES[n].forEach(function(t){if(have.indexOf(t)<0&&!have.some(function(h){return h.toLowerCase()===t.toLowerCase()}))have.push(t)});
+  /* drop vague placeholders when real types exist */
+  it.var=have.filter(function(t){return !(have.length>2&&/^(other|local)$/i.test(t))});it.draft=true});
+ var SPACING={'Para grass':'Rooted slips 50 by 50 cm','Rhodes grass':'Rows 40 cm apart, seed or slips','Buffel grass':'Rows 50 cm apart','Anjan grass':'Rows 50 cm apart',
+  'Marvel grass':'Slips 50 by 50 cm','Setaria grass':'60 by 30 cm','Congo signal grass':'50 by 30 cm','Deenanath grass':'Rows 30 cm apart','Sudan grass':'Rows 30 cm apart'};
+ Object.keys(SPACING).forEach(function(n){var it=find(n);if(it&&!it.sp){it.sp=SPACING[n];it.draft=true}});
+ var VARS={
+  'Knol khol':[{n:'White Vienna',co:'Open pollinated',t:['open'],f:['Pale green knobs','Early, about 55 to 60 days']},{n:'Purple Vienna',co:'Open pollinated',t:['open'],f:['Purple knobs','Slightly later than White Vienna']}],
+  'Dolichos bean':[{n:'Arka Jay',co:'IIHR',t:['open'],f:['Bush type, no staking','Photo insensitive, grows year round']},{n:'Arka Vijay',co:'IIHR',t:['open'],f:['Bush type','Tender pods for fresh market']}],
+  'Colocasia':[{n:'Sree Kiran',co:'ICAR-CTCRI',t:['open'],f:['Corm type','Good cooking quality']},{n:'Sree Rashmi',co:'ICAR-CTCRI',t:['open'],f:['Corm type','High yielding']}]};
+ Object.keys(VARS).forEach(function(n){var it=find(n);if(it&&!(it.vs&&it.vs.length)){it.vs=VARS[n];it.draft=true}});
+})();
+
+/* saved farms set up on the old branches move to the new ones, keeping their crop */
+function catSegOfItem(name){
+ for(var i=0;i<BRANCHES.length;i++){var b=BRANCHES[i];if(b.hidden)continue;for(var j=0;j<b.subs.length;j++){var s=segById(b.subs[j]);if(s&&s.items.some(function(x){return x.n===name}))return {br:b.id,seg:s.id}}}
+ for(var k=0;k<SEGMENTS.length;k++)if(SEGMENTS[k].items.some(function(x){return x.n===name})){var sid=SEGMENTS[k].id;var hb=BRANCHES.filter(function(b){return b.subs.indexOf(sid)>=0})[0];return {br:hb?hb.id:'',seg:sid}}
+ return null;
+}
+function catFix(f){
+ if(!f||!f.br)return f;
+ var okBr=BRANCHES.some(function(b){return b.id===f.br&&(!f.seg||b.subs.indexOf(f.seg)>=0)});
+ var okItem=!f.item||(function(){var b=null;for(var i=0;i<BRANCHES.length;i++)if(BRANCHES[i].id===f.br)b=BRANCHES[i];var sid=f.seg||(b&&b.subs.length===1?b.subs[0]:'');var s=segById(sid);return !!(s&&s.items.some(function(x){return x.n===f.item}))})();
+ if(okBr&&okItem)return f;
+ var hit=f.item?catSegOfItem(f.item):null;
+ if(!hit&&f.seg){var hb=BRANCHES.filter(function(b){return b.subs.indexOf(f.seg)>=0})[0];if(hb)hit={br:hb.id,seg:f.seg}}
+ if(hit){f.br=hit.br;f.seg=hit.seg}
+ return f;
+}
+var _farmApplyCat=farmApply;
+farmApply=function(e){if(e&&e.f)catFix(e.f);_farmApplyCat(e);catFix(F);fSave()};
+catFix(F);
+
+/* search: one box for every crop, animal and enterprise, its types and named varieties */
+function catSearch(q){
+ q=String(q||'').toLowerCase().trim();if(q.length<2)return [];
+ var esc2=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),wordStart=new RegExp('(^|[^a-z])'+esc2);
+ var out=[];
+ BRANCHES.forEach(function(b){if(b.hidden)return;b.subs.forEach(function(sid){var s=segById(sid);if(!s)return;
+  var groupHit=wordStart.test((b.name+' '+b.note+' '+(s.blurb||'')).toLowerCase());
+  s.items.forEach(function(it){
+   var n=it.n.toLowerCase(),score=0,variant='',why='';
+   if(n===q)score=100;else if(n.indexOf(q)===0)score=85;else if(wordStart.test(n))score=70;else if(n.indexOf(q)>=0&&q.length>=4)score=50;
+   (it.var||[]).forEach(function(v){var l=v.toLowerCase();if(wordStart.test(l)){var sc=l.indexOf(q)===0?75:60;if(sc>score){score=sc;variant=v;why='type'}}});
+   if(!score)(it.vs||[]).some(function(v){if(wordStart.test(String(v.n).toLowerCase())){score=40;why='variety '+v.n;return true}});
+   if(!score&&groupHit){score=20;why='group'}
+   if(score)out.push({b:b,s:s,it:it,variant:variant,why:why,score:score});
+  });
+ })});
+ if(out.some(function(x){return x.score>=40}))out=out.filter(function(x){return x.score>=40});
+ out.sort(function(a,b){return b.score-a.score||a.it.n.localeCompare(b.it.n)});
+ return out.slice(0,10);
+}
+function catSearchCard(){
+ var q=root.getAttribute('data-fq')||'',hits=catSearch(q);
+ var h='<div class="fbx-card fbx-find"><label class="fbx-find-l" for="fbxFind">What do you grow or raise?</label>'+
+  '<input id="fbxFind" data-act="catq" value="'+esc(q)+'" placeholder="Type a crop, animal or type: tomato, cherry, goat, mushroom" autocomplete="off">';
+ if(q.trim().length>=2){
+  h+=hits.length?'<div class="fbx-find-hits">'+hits.map(function(x){
+   return '<button type="button" class="fbx-find-hit" data-act="catpick" data-seg="'+esc(x.s.id)+'" data-v="'+esc(x.it.n)+'" data-var="'+esc(x.variant)+'"><b>'+esc(x.it.n)+(x.variant?' \u00b7 '+esc(x.variant):'')+'</b><small>'+esc(x.b.name)+(x.why&&x.why.indexOf('variety')===0?' \u00b7 '+esc(x.why):'')+'</small></button>'}).join('')+'</div>'
+   :'<p class="fbx-hint" style="margin:8px 0 0">Nothing found. Try another name, or pick a group below.</p>';
+ }else h+='<p class="fbx-hint" style="margin:6px 0 0">Or pick a group below.</p>';
+ return h+'</div>';
+}
+var _setupCat=VIEWS.setup;
+VIEWS.setup=function(){
+ var h=_setupCat(),steps=stepList(),onBranch=!curBr()||steps[F.step]==='br';
+ if(!onBranch)return h;
+ /* after the dark "What are you farming?" panel when it is shown, otherwise after the name bar */
+ var mark='<div class="fbx-card"><h3 class="fbx-h2">Or choose a group</h3>',at=h.indexOf(mark);
+ if(at<0){var nb=nameBar();at=h.indexOf(nb);if(at>=0)at+=nb.length}
+ return at>=0?h.slice(0,at)+catSearchCard()+h.slice(at):catSearchCard()+h;
+};
+root.addEventListener('input',function(ev){
+ var t=ev.target;if(!t.getAttribute||t.getAttribute('data-act')!=='catq')return;
+ root.setAttribute('data-fq',t.value);var pos=t.selectionStart;render();
+ var n=document.getElementById('fbxFind');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
+});
+root.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act="catpick"]');if(!t)return;
+ var sid=t.getAttribute('data-seg'),name=t.getAttribute('data-v'),vr=t.getAttribute('data-var')||'';
+ var b=BRANCHES.filter(function(x){return !x.hidden&&x.subs.indexOf(sid)>=0})[0];if(!b)return;
+ F.br=b.id;F.seg=sid;F.item=name;F.variant=vr;F.variety='';
+ var sl=stepList(),k=vr?'loc':(sl.indexOf('var')>=0?'var':'loc');
+ F.step=Math.max(0,sl.indexOf(k));F.reach=F.step;root.removeAttribute('data-fq');fSave();render();window.scrollTo(0,0);
+ toast(name+(vr?', '+vr:'')+' selected');
+});
 
 /* ===== Season tracker: crop templates (DRAFT, not yet reviewed by an agronomist) =====
    Day numbers count from the anchor date (sowing, transplanting or planting). Negative days come before it.
@@ -5452,7 +5609,7 @@ function tkHero(){
  var it=curItem(),t=tk(),bits=[];
  var nm=(openFarmName()||'').trim(),e=farmById(S.active);
  if(nm)bits.push(nm+(F.br&&!F.done?' (unfinished)':''));
- if(it&&(it.n.toLowerCase()!==nm.toLowerCase()||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
+ if(it&&nm.toLowerCase().indexOf(it.n.toLowerCase())<0)bits.push(it.n+(F.variant?' ('+F.variant+')':''));
  var a=parseFloat(F.area)||0;if(a)bits.push(a+(a===1?' acre':' acres'));
  if(F.district||F.state)bits.push([F.district,F.state].filter(Boolean).join(', '));
  if(t&&t.status!=='closed'){var d=tkDiff(t.anchor,today());bits.push(d>=0?'day '+d+' of the season':(-d)+' days to sowing')}
@@ -5829,6 +5986,16 @@ load();render();
 @media(min-width:601px){#fbx .fbx-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}#fbx .fbx-tabs::-webkit-scrollbar{display:none}#fbx .fbx-tab{padding:7px 11px!important;font-size:12.8px!important;gap:5px!important;flex:0 0 auto}}
 
 #fbx .fbx-hero .fbx-hsub{font-weight:600;color:rgba(255,255,255,.82)}
+/* setup search */
+#fbx .fbx-find{border-top:4px solid var(--ah-gold)!important}
+#fbx .fbx-find-l{display:block;font-family:var(--ah-serif);font-weight:600;font-size:18px;margin:0 0 8px;color:var(--ah-ink)}
+#fbx #fbxFind{width:100%;box-sizing:border-box;padding:12px 14px;font-size:15px}
+#fbx .fbx-find-hits{display:grid;gap:6px;margin-top:10px}
+#fbx .fbx-find-hit{display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--ah-line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ah-ink)}
+#fbx .fbx-find-hit:hover{border-color:var(--ah-leaf);background:#fbfaf5}
+#fbx .fbx-find-hit b{display:block;font-size:14px}
+#fbx .fbx-find-hit small{display:block;font-size:12px;color:var(--ah-ink3);margin-top:2px}
+@media(min-width:601px){#fbx .fbx-find-hits{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
 </style>
 <script>
 (function(){
@@ -5874,7 +6041,7 @@ if(fbody&&window.MutationObserver){new MutationObserver(tidyDash).observe(fbody,
 /* ===== long choice lists become a dropdown (phone and desktop) =====
    The app still renders its buttons; they are hidden and the dropdown clicks the chosen one,
    so every choice keeps going through the app's own handlers. */
-var PICK_ACTS={sbr:'branch',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
+var PICK_ACTS={sbr:'group',sseg:'sub-branch',sitem:'',gopen:'item',gseg:'group'};
 var PICK_MIN=9;
 function pickWord(act,first){
  if(act==='sitem'){var h=fbody&&fbody.querySelector('h3');var m=h&&/^Which\s+(\w+)/.exec(h.textContent);return m?m[1].toLowerCase():'one'}

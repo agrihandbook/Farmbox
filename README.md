@@ -63,7 +63,12 @@ so users can keep a copy or move to another device.
 20. AgriHandbook look (`src/theme.css`): the site's fonts (Fraunces headings, Plus Jakarta Sans text, stored in
     `src/fonts/` for the web app; the Blogger page uses the site's own), a dark green header with the farm name and
     season day, icons on the tabs, pill buttons, softer cards, coloured stat tiles and a timeline rail on the Season tab.
-21. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+21. Setup catalogue (`src/catalog.js`): "What do you grow or raise?" search over every crop, animal, type and named
+    variety; 19 farm types in four groups (field crops, horticulture, animals and fish, allied), each one step to
+    the crop. Reference topics (soil, plant protection, breeding, engineering, economics, landscape, post-harvest,
+    animal health, organic practices) are read in Crop guides only. Saved farms move to the new groups by their crop.
+    Fruits are listed by climate. Types, spacing and named varieties added as DRAFT (marked `draft` on the item).
+22. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
@@ -74,4 +79,4 @@ Saved farm data keeps the same storage keys, so it stays compatible.
 2. Raise `VERSION` in `src/sw.js` so installed copies fetch the new version.
 3. Run `python3 build.py` and commit `docs/` with the change.
 
-`test/season_jsdom_test.js` runs the season tracker checks without a browser: `node test/season_jsdom_test.js` (needs `npm install jsdom`).
+`test/season_jsdom_test.js`, `test/catalog_jsdom_test.js` and `test/smoke_jsdom_test.js` run the season tracker checks without a browser: `node test/season_jsdom_test.js` (needs `npm install jsdom`).

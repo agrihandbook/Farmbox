@@ -107,3 +107,13 @@
 @media(min-width:601px){#fbx .fbx-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}#fbx .fbx-tabs::-webkit-scrollbar{display:none}#fbx .fbx-tab{padding:7px 11px!important;font-size:12.8px!important;gap:5px!important;flex:0 0 auto}}
 
 #fbx .fbx-hero .fbx-hsub{font-weight:600;color:rgba(255,255,255,.82)}
+/* setup search */
+#fbx .fbx-find{border-top:4px solid var(--ah-gold)!important}
+#fbx .fbx-find-l{display:block;font-family:var(--ah-serif);font-weight:600;font-size:18px;margin:0 0 8px;color:var(--ah-ink)}
+#fbx #fbxFind{width:100%;box-sizing:border-box;padding:12px 14px;font-size:15px}
+#fbx .fbx-find-hits{display:grid;gap:6px;margin-top:10px}
+#fbx .fbx-find-hit{display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--ah-line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ah-ink)}
+#fbx .fbx-find-hit:hover{border-color:var(--ah-leaf);background:#fbfaf5}
+#fbx .fbx-find-hit b{display:block;font-size:14px}
+#fbx .fbx-find-hit small{display:block;font-size:12px;color:var(--ah-ink3);margin-top:2px}
+@media(min-width:601px){#fbx .fbx-find-hits{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}

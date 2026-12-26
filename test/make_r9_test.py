@@ -18,7 +18,7 @@ R.openText=await page.$eval('.fbx-privacy',d=>d.innerText.replace(/\s+/g,' ').sl
 R.policyLink=await page.$eval('.fbx-privacy a',a=>a.href);
 await page.$eval('.fbx-privacy',d=>d.scrollIntoView());await page.screenshot({path:SHOTS+'r9-phone-privacy.png'});
 await tab('setup');
-const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Agronomy/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);
+const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Field crops/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);
 await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:'Paddy'});await page.waitForTimeout(250);
 for(let i=0;i<4;i++){if(await page.$('[data-act="sgeo"]'))break;const b=await page.$('[data-act="sskip"]');if(!b)break;await b.click();await page.waitForTimeout(220)}
 R.locNote=await page.$eval('.fbx-locnote',e=>e.textContent).catch(()=>'MISSING');
