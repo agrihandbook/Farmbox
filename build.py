@@ -33,6 +33,23 @@ body=swap(body," h+='<div class=\"fbx-note\">'+shown+' shown.</div></div>';",
 body=swap(body," if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();return}",
  " if(a==='gseg'){GVIEW.seg=v;GVIEW.item='';render();if(t.classList.contains('fbx-dir')){var sb=body.querySelector('[data-act=\"gsearch2\"]');if(sb)sb.scrollIntoView({block:'center'})}return}",GUIDES)
 
+# crop lists group by the display group when one is set (fruits by climate, spices apart from plantation crops)
+body=swap(body,"items.forEach(function(it){if(!byGroup[it.g]){byGroup[it.g]=[];order.push(it.g)}byGroup[it.g].push(it)});",
+ "items.forEach(function(it){var gk=it.dg||it.g;if(!byGroup[gk]){byGroup[gk]=[];order.push(gk)}byGroup[gk].push(it)});")
+# the setup landing counts only farm types
+body=swap(body,"<b style=\"color:#fff\">'+BRANCHES.length+'</b><span style=\"color:#cfe0d4\">branches</span>",
+ "<b style=\"color:#fff\">'+BRANCHES.filter(function(b){return !b.hidden}).length+'</b><span style=\"color:#cfe0d4\">farm types</span>")
+body=swap(body,"<b style=\"color:#fff\">'+SEGMENTS.reduce(function(a,s){return a+s.items.length},0)+'</b>",
+ "<b style=\"color:#fff\">'+BRANCHES.filter(function(b){return !b.hidden}).reduce(function(a,b){return a+b.count},0)+'</b>")
+body=swap(body,"<h3 class=\"fbx-h2\">Choose your branch</h3><p class=\"fbx-hint\">Every branch runs its own flow and its own guide library.</p>",
+ "<h3 class=\"fbx-h2\">Or choose a group</h3><p class=\"fbx-hint\">Each group runs its own setup and its own guide library.</p>")
+
+body=swap(body,"Pick your branch and Farm Box builds the whole plan around it:","Search for your crop or pick its group, and Farm Box builds the whole plan around it:")
+assert body.count(" if(k==='br')return 'Branch';")>=1
+body=body.replace(" if(k==='br')return 'Branch';"," if(k==='br')return 'Group';")
+body=swap(body,"<h3 class=\"fbx-h2\">Which branch of agriculture is this?</h3><p class=\"fbx-hint\">Pick the branch, then the sub-branch inside it, as in the classification.</p>",
+ "<h3 class=\"fbx-h2\">Which group is it in?</h3><p class=\"fbx-hint\">Or search for the crop, animal or type above.</p>")
+
 # 3. Your farms: every farm gets Edit and Delete (Remove used to appear only with two or more farms)
 body=swap(body,"(list.length>1?'<button class=\"fbx-btn ghost sm\" data-act=\"fdel\" data-v=\"'+e.id+'\">Remove</button>':'')",
  "'<button class=\"fbx-btn ghost sm\" data-act=\"fedit\" data-v=\"'+e.id+'\">Edit</button><button class=\"fbx-btn ghost sm\" data-act=\"fdel\" data-v=\"'+e.id+'\">Delete</button>'")
@@ -69,7 +86,7 @@ except Exception as _e:
     _links=_json.load(open(_snap,encoding='utf8'))
     print('links snapshot kept (site not reachable):',len(_links))
 _links=[x for x in _links if not any(k in x['u'] for k in ('/p/privacy-policy','/p/terms-of-service','/p/disclaimer','/p/contact-us','/p/about-agrihandbook','/p/farm-box-'))]
-body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+'\n'+rd('src/season-templates.js')+'\n'+rd('src/season.js')+"\nload();render();\n})();")
+body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+'\n'+rd('src/catalog.js')+'\n'+rd('src/season-templates.js')+'\n'+rd('src/season.js')+"\nload();render();\n})();")
 
 # 5. add the fixes layer at the end of the page content
 body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'\n'+rd('src/theme.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'

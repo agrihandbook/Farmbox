@@ -10,7 +10,7 @@ await page.unrouteAll({behavior:'ignoreErrors'});
 await page.route(HOST+'**',r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:SA}));
 const log=(k,v)=>R.steps.push(k+': '+(typeof v==='string'?v:JSON.stringify(v)));
 const tab=async t=>{await page.click('.fbx-tab[data-t="'+t+'"]');await page.waitForTimeout(200)};
-const setupFarm=async(crop)=>{await tab('setup');const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Agronomy/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:crop});await page.waitForTimeout(250);for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}};
+const setupFarm=async(crop)=>{await tab('setup');const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Field crops/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:crop});await page.waitForTimeout(250);for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}};
 for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  const P=vp.n+' ';
  try{

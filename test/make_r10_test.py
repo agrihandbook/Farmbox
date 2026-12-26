@@ -28,7 +28,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  await page.goto(HOST+vp.n);await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForTimeout(400);
  log(P+'season tab exists',!!await page.$('.fbx-tab[data-t="season"]'));
  await tab('season'); log(P+'no farm',await txt('#fbxBody h3'));
- await setup('^Agronomy',null,'Wheat');
+ await setup('^Field crops',null,'Wheat');
  await tab('season'); log(P+'start card',await txt('#fbxBody h3')); log(P+'draft note',(await txt('.fbx-tk-draft')).slice(0,90));
  await page.fill('form[data-act="tkbegin"] input[name="anchor"]',iso(-30)); await page.click('form[data-act="tkbegin"] button[type="submit"]');await page.waitForTimeout(300);
  log(P+'head',await txt('.fbx-tk-head h3')); log(P+'counts',await txt('.fbx-tk-count'));
@@ -75,7 +75,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  await tab('expenses'); log(P+'imported expense',(await page.textContent('#fbxBody')).includes('Field preparation'));
  // crop with no template
  await tab('expenses');await page.selectOption('#fbxFarmMenu','__new');await page.waitForTimeout(300);
- await setup('^Horticulture','^Olericulture','Cucumber');
+ await setup('^Vegetables',null,'Cucumber');
  await tab('season'); log(P+'no-template start',(await txt('#fbxBody .fbx-hint')).slice(0,80));
  await page.click('form[data-act="tkbegin"] button[type="submit"]');await page.waitForTimeout(300); log(P+'no-template counts',await txt('.fbx-tk-count'));
  // close the wheat season

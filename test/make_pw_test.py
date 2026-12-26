@@ -9,7 +9,7 @@ js=r'''async (page) => {
 const SA=%s, BP=%s, ORIG_HEAD=%s, ORIG_LEN=%d;
 const SHOTS='/projects/sandbox/.kiro/artifacts/screenshots/';
 const R={errors:[]};
-const quickFarm=async()=>{await page.click('.fbx-tab[data-t="setup"]');await page.waitForTimeout(250);const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Agronomy/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:'Paddy'});await page.waitForTimeout(250);for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}};
+const quickFarm=async()=>{await page.click('.fbx-tab[data-t="setup"]');await page.waitForTimeout(250);const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Field crops/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:'Paddy'});await page.waitForTimeout(250);for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}};
 
 page.on('pageerror',e=>R.errors.push(e.message));
 await page.unrouteAll({behavior:'ignoreErrors'});

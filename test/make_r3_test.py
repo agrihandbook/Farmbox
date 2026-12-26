@@ -25,11 +25,11 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  log(P+'branch step dropdown options',await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.length-1));
  log(P+'branch step height',await H());
  await page.screenshot({path:SHOTS+'r3-'+vp.n+'-branch.png'});
- const brLabel=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Horticulture/.test(t)));
+ const brLabel=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Vegetables/.test(t)));
  await pick('sbr',brLabel); log(P+'after branch',await title()); log(P+'chips',await chips());
  const subDrop=await page.$('.fbx-pickbox[data-for="sseg"] select');
  if(subDrop){const l=await page.$$eval('.fbx-pickbox[data-for="sseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Olericulture/.test(t)));await pick('sseg',l)}
- else{await page.click('#fbxBody [data-act="sseg"][data-v="veg"]');await page.waitForTimeout(250)}
+ else if(await page.$('#fbxBody [data-act="sseg"]')){await page.click('#fbxBody [data-act="sseg"][data-v="veg"]');await page.waitForTimeout(250)}
  log(P+'crop step',await title()); log(P+'crop dropdown options',await page.$$eval('.fbx-pickbox[data-for="sitem"] option',o=>o.length-1)); log(P+'crop step height',await H());
  await page.screenshot({path:SHOTS+'r3-'+vp.n+'-crop.png'});
  await pick('sitem','Tomato'); log(P+'after crop',await title()); log(P+'chips',await chips());
@@ -56,7 +56,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  log(P+'storage after delete',await page.evaluate(()=>{const f=JSON.parse(localStorage.getItem('agrihandbook_farmbox_seg_v2')||'{}');return {br:f.br,item:f.item}}));
  // a full run skipping everything optional, then Skip and save on the last step
  await tab('setup'); await pick('sbr',brLabel);
- if(await page.$('.fbx-pickbox[data-for="sseg"] select')){const l=await page.$$eval('.fbx-pickbox[data-for="sseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Olericulture/.test(t)));await pick('sseg',l)}else{await page.click('#fbxBody [data-act="sseg"][data-v="veg"]');await page.waitForTimeout(250)}
+ if(await page.$('.fbx-pickbox[data-for="sseg"] select')){const l=await page.$$eval('.fbx-pickbox[data-for="sseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Olericulture/.test(t)));await pick('sseg',l)}else if(await page.$('#fbxBody [data-act="sseg"]')){await page.click('#fbxBody [data-act="sseg"][data-v="veg"]');await page.waitForTimeout(250)}
  await pick('sitem','Tomato');
  for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const txt=(await b.textContent()).trim();await b.click();await page.waitForTimeout(250);if(/save/i.test(txt))break}
  log(P+'after skip and save tab',await page.$eval('.fbx-tab.on',e=>e.dataset.t));
@@ -66,7 +66,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  log(P+'heights',{dash:await H()});
  await page.screenshot({path:SHOTS+'r3-'+vp.n+'-dash-saved.png',fullPage:vp.n==='desk'});
  // guides: group dropdown then item dropdown
- await tab('guides'); log(P+'guides with a Horticulture farm: group rows',await page.$$eval('.fbx-dir',e=>e.filter(x=>!x.classList.contains('fbx-pick-hidden')).length)); log(P+'guides height (farm)',await H());
+ await tab('guides'); log(P+'guides with a Vegetables farm: group rows',await page.$$eval('.fbx-dir',e=>e.filter(x=>!x.classList.contains('fbx-pick-hidden')).length)); log(P+'guides height (farm)',await H());
  await page.click('.fbx-dir[data-v="veg"]'); await page.waitForTimeout(250);
  log(P+'vegetable items dropdown',await page.$$eval('.fbx-pickbox[data-for="gopen"] option',o=>o.length-1)); log(P+'guides height (group)',await H());
  await page.screenshot({path:SHOTS+'r3-'+vp.n+'-guides.png'});
@@ -76,7 +76,7 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  log(P+'farms after delete',await page.$$eval('.fbx-farmrow',r=>r.length)); log(P+'dash after last delete',await page.$eval('#fbxBody',e=>e.textContent.replace(/\s+/g,' ').slice(0,120)));
  await tab('guides'); if(await page.$('[data-act="gclose"]')){await page.click('[data-act="gclose"]');await page.waitForTimeout(250)} await page.click('.fbx-pill[data-act="gseg"][data-v=""]'); await page.waitForTimeout(250); log(P+'all-branch guide groups dropdown',await page.$$eval('.fbx-pickbox[data-for="gseg"] option',o=>o.length-1)); log(P+'guides height (all)',await H());
  await page.screenshot({path:SHOTS+'r3-'+vp.n+'-guides-all.png'});
- const g=await page.$$eval('.fbx-pickbox[data-for="gseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Agronomy/.test(t))); await pick('gseg',g);
+ const g=await page.$$eval('.fbx-pickbox[data-for="gseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Field crops/.test(t))); await pick('gseg',g);
  log(P+'agronomy items dropdown',await page.$$eval('.fbx-pickbox[data-for="gopen"] option',o=>o.length-1));
  await pick('gopen','Wheat'); log(P+'guide opened',await title());
  await tab('dash'); await page.screenshot({path:SHOTS+'r3-'+vp.n+'-dash-empty.png',fullPage:vp.n==='desk'}); log(P+'empty dash height',await H());

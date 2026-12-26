@@ -48,8 +48,8 @@ for(const vp of [{w:390,h:844,n:'phone'},{w:1280,h:800,n:'desk'}]){
  log(P+'fallback to old reader',{legacyHit,shown:(await page.textContent('#fbxBody')).includes('Legacy guess')});
  // workbench: plant protection is the full tool on the farm's crop
  await tab('setup');
- const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Horticulture/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);
- if(await page.$('.fbx-pickbox[data-for="sseg"] select')){const s=await page.$$eval('.fbx-pickbox[data-for="sseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Olericulture/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sseg"] select',{label:s})}else{await page.click('#fbxBody [data-act="sseg"][data-v="veg"]')}
+ const l=await page.$$eval('.fbx-pickbox[data-for="sbr"] option',o=>o.map(x=>x.textContent).find(t=>/^Vegetables/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sbr"] select',{label:l});await page.waitForTimeout(250);
+ if(await page.$('.fbx-pickbox[data-for="sseg"] select')){const s=await page.$$eval('.fbx-pickbox[data-for="sseg"] option',o=>o.map(x=>x.textContent).find(t=>/^Olericulture/.test(t)));await page.selectOption('.fbx-pickbox[data-for="sseg"] select',{label:s})}else if(await page.$('#fbxBody [data-act="sseg"]')){await page.click('#fbxBody [data-act="sseg"][data-v="veg"]')}
  await page.waitForTimeout(250);await page.selectOption('.fbx-pickbox[data-for="sitem"] select',{label:'Tomato'});await page.waitForTimeout(250);
  for(let i=0;i<6;i++){const b=await page.$('[data-act="sskip"]');if(!b)break;const t=(await b.textContent()).trim();await b.click();await page.waitForTimeout(220);if(/save/i.test(t))break}
  await tab('guides'); await page.click('.fbx-wb-tab[data-v="protect"]');await page.waitForTimeout(300);
