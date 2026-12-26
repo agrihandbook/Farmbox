@@ -190,11 +190,12 @@ function tkImportCard(){
 /* ---- this week on the dashboard ---- */
 function tkWeekCard(){
  var t=tk();if(!t||t.status==='closed'||!F.done)return '';
- tkSync();var g=tkGroups(),list=g.late.concat(g.week).slice(0,5);
+ tkSync();var g=tkGroups(),all=g.late.concat(g.week),list=all.slice(0,5);
  var h='<div class="fbx-card fbx-tk-week"><div class="fbx-flex" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><p class="fbx-eyebrow">This week on '+esc(openFarmName())+'</p>'+
-  '<h3 class="fbx-h2" style="margin:2px 0 0">'+(list.length?list.length+' operation'+(list.length>1?'s':'')+' due'+(g.late.length?', '+g.late.length+' late':''):'Nothing due this week')+'</h3></div><button class="fbx-btn ghost sm" data-act="go" data-v="season">Open season</button></div>';
- h+=list.map(function(o){var st=tkState(o);return '<div class="fbx-row"><div><b>'+esc(o.title)+'</b>'+(st==='late'?' <span class="fbx-op-pill">Late</span>':'')+'<div class="fbx-meta">'+esc(tkWin(o))+'</div></div><button class="fbx-btn sm" data-act="tkquick" data-id="'+o.id+'">Done</button></div>'}).join('');
+  '<h3 class="fbx-h2" style="margin:2px 0 0">'+(all.length?all.length+' to do'+(g.late.length?', '+g.late.length+' of them late':''):'Nothing due this week')+'</h3></div><button class="fbx-btn ghost sm" data-act="go" data-v="season">Open season</button></div>';
+ h+=list.map(function(o){var st=tkState(o);return '<div class="fbx-row fbx-tk-row"><div><b>'+esc(o.title)+'</b>'+(st==='late'?' <span class="fbx-op-pill">Late</span>':'')+'<div class="fbx-meta">'+esc(tkWin(o))+'</div></div><button class="fbx-btn sm" data-act="tkquick" data-id="'+o.id+'">Done</button></div>'}).join('');
  if(!list.length&&g.next.length)h+='<p class="fbx-hint" style="margin:6px 0 0">Next: '+esc(g.next[0].title)+', '+esc(tkWin(g.next[0]))+'.</p>';
+ if(all.length>list.length)h+='<p class="fbx-hint" style="margin:6px 0 0">'+(all.length-list.length)+' more in the Season tab.</p>';
  return h+'</div>';
 }
 
@@ -251,3 +252,51 @@ root.addEventListener('submit',function(ev){
  if(a==='tkmove'){var t4=tk(),na=fd.get('anchor');if(!na||na===t4.anchor)return;var dd=tkDiff(t4.anchor,na);t4.ops.forEach(function(x){if(x.status==='open'){x.from=tkDay(x.from,dd);x.to=tkDay(x.to,dd)}});t4.anchor=na;t4.status=na>today()?'planned':'active';tkSaveAll();toast('Moved by '+Math.abs(dd)+' days');return}
  if(a==='tkharvest'){var q=num(fd.get('qty'));if(!(q>0)){toast('Enter the quantity');return}var t5=tk();t5.harvest=(t5.harvest||[]).concat([{id:uid(),date:fd.get('date')||today(),qty:q,unit:fd.get('unit')||'kg',grade:fd.get('grade')||'Ungraded'}]);tkSaveAll();toast('Harvest added');return}
 },true);
+
+/* ===== visual refresh: tab icons and a header line for the open farm ===== */
+var TAB_ICONS={
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ setup:'<path d="M20 4c0 8-5 13-12 13H5c0-8 5-13 12-13z"/><path d="M4 20c2-6 6-9 11-11"/>',
+ season:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>',
+ units:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ budget:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.5"/>',
+ expenses:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ income:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ guides:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+ protect:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ cost:'<path d="M12 3v18M7 7h10M5 7l-2 6a3 3 0 0 0 6 0zM19 7l-2 6a3 3 0 0 0 6 0z"/>'
+};
+function tkIcons(){
+ var tabs=document.getElementById('fbxTabs');if(!tabs)return;
+ [].forEach.call(tabs.querySelectorAll('.fbx-tab'),function(b){
+  if(b.querySelector('svg'))return;var k=b.getAttribute('data-t'),p=TAB_ICONS[k];if(!p)return;
+  b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>');
+ });
+}
+function tkHero(){
+ var h1=root.querySelector('.fbx-hero .fbx-h1'),sub=root.querySelector('.fbx-hero .fbx-hsub');if(!h1)return;
+ var box=h1.parentNode,k=box.querySelector('.fbx-hero-kicker');
+ if(!k){k=document.createElement('p');k.className='fbx-hero-kicker';box.insertBefore(k,h1)}
+ k.textContent='Farm Box \u00b7 Season '+S.season;
+ if(!sub)return;
+ var it=curItem(),t=tk(),bits=[];
+ var nm=(openFarmName()||'').toLowerCase();if(it&&(it.n.toLowerCase()!==nm||F.variant))bits.push(it.n+(F.variant?' ('+F.variant+')':''));
+ var a=parseFloat(F.area)||0;if(a)bits.push(a+(a===1?' acre':' acres'));
+ if(F.district||F.state)bits.push([F.district,F.state].filter(Boolean).join(', '));
+ if(t&&t.status!=='closed'){var d=tkDiff(t.anchor,today());bits.push(d>=0?'day '+d+' of the season':(-d)+' days to sowing')}
+ var line=bits.join(' \u00b7 ');sub.textContent=bits.length?line.charAt(0).toUpperCase()+line.slice(1):'Costs, income and the season plan for each farm, in one place.';
+}
+var _renderTheme=render;
+render=function(){_renderTheme();tkIcons();tkHero()};
+/* arrows drawn as icons, so they show even where the font has no arrow character */
+var ARROW_SVG='<svg class="fbx-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var BACK_SVG='<svg class="fbx-arrow" style="margin:0 .25em 0 0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function tkArrows(){
+ [].forEach.call(root.querySelectorAll('button,a'),function(b){
+  if(b.querySelector('.fbx-arrow'))return;
+  var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),n,hit=[];while((n=w.nextNode()))if(/[\u2192\u2190]/.test(n.nodeValue))hit.push(n);
+  hit.forEach(function(t){var s=document.createElement('span');s.innerHTML=esc(t.nodeValue).replace(/\s*\u2192/g,ARROW_SVG).replace(/\u2190\s*/g,BACK_SVG);t.parentNode.replaceChild(s,t)});
+ });
+}
+var _renderArrows=render;
+render=function(){_renderArrows();tkArrows()};

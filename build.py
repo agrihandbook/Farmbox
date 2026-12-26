@@ -72,7 +72,7 @@ _links=[x for x in _links if not any(k in x['u'] for k in ('/p/privacy-policy','
 body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+'\n'+rd('src/season-templates.js')+'\n'+rd('src/season.js')+"\nload();render();\n})();")
 
 # 5. add the fixes layer at the end of the page content
-body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'
+body=body.rstrip()+'\n<style>\n'+rd('src/fixes.css')+'\n'+rd('src/theme.css')+'</style>\n<script>\n'+rd('src/fixes.js')+'</script>\n'
 open(os.path.join(here,'blogger-paste.html'),'w',encoding='utf8').write(body)
 
 shell='''<!doctype html>
@@ -119,9 +119,11 @@ head_add=('<link rel="manifest" href="manifest.webmanifest">\n'
  '<meta name="apple-mobile-web-app-title" content="Farm Box">\n')
 reg=("<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){"
  "window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>\n")
-page=shell.replace('<meta name="theme-color" content="#0f2a21">','<meta name="theme-color" content="#0f2a21">\n'+head_add,1).replace('</body>',reg+'</body>',1)
+page=shell.replace('<meta name="theme-color" content="#0f2a21">','<meta name="theme-color" content="#0f2a21">\n'+head_add+'<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>\n<style>'+rd('src/fonts.css')+'</style>\n',1).replace('</body>',reg+'</body>',1)
 assert head_add in page and reg in page
 open(os.path.join(app_dir,'index.html'),'w',encoding='utf8').write(page)
+os.makedirs(os.path.join(app_dir,'fonts'),exist_ok=True)
+for f in os.listdir(os.path.join(here,'src','fonts')): shutil.copy(os.path.join(here,'src','fonts',f),os.path.join(app_dir,'fonts',f))
 for f in ('manifest.webmanifest','sw.js'): shutil.copy(os.path.join(here,'src',f),os.path.join(app_dir,f))
 open(os.path.join(app_dir,'CNAME'),'w').write('app.agrihandbook.com\n')
 open(os.path.join(app_dir,'.nojekyll'),'w').write('')

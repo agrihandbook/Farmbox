@@ -1,0 +1,107 @@
+/* ===== Visual refresh: AgriHandbook look (fonts, colours, header, tabs, cards, stats, timeline) ===== */
+#fbx,.fbx-data,.fbx-site-foot{--ah-deep:#0a2318;--ah-pine:#16452e;--ah-leaf:#2b7a52;--ah-gold:#c8973f;--ah-gold2:#e5c07b;--ah-cream:#f7f4ec;--ah-line:#e8e3d3;--ah-ink:#14211b;--ah-ink2:#43544b;--ah-ink3:#6b7d73;
+ --ah-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ah-serif:'Fraunces',Georgia,'Times New Roman',serif;
+ --ah-shadow:0 1px 2px rgba(10,35,24,.05),0 10px 28px -20px rgba(10,35,24,.45)}
+#fbx,#fbx button,#fbx input,#fbx select,#fbx textarea,.fbx-data,.fbx-data button{font-family:var(--ah-sans)}
+#fbx{background:var(--ah-cream)!important;color:var(--ah-ink)}
+#fbx .fbx-body{background:transparent!important}
+
+/* header: dark panel like the site's Farm Box block */
+#fbx .fbx-hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,rgba(229,192,123,.28),transparent 45%),linear-gradient(150deg,var(--ah-pine) 0%,var(--ah-deep) 100%)!important;color:#fff;border:0!important;padding:16px 18px 18px!important}
+#fbx .fbx-hero::after{content:'';position:absolute;right:-28px;bottom:-34px;width:150px;height:150px;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 21C78 36 91 51 91 67c0 16-14 27-31 27S29 83 29 67c0-16 13-31 31-46z' fill='%23e5c07b'/%3E%3Cpath d='M60 27v76M60 47l-16-6M60 47l16-6M60 63l-19-5M60 63l19-5M60 79l-15-4M60 79l15-4' stroke='%230a2318' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+#fbx .fbx-hero .fbx-h1{font-family:var(--ah-serif);font-weight:600;color:#fff!important;font-size:24px!important;letter-spacing:-.01em;line-height:1.15!important}
+#fbx .fbx-hero .fbx-hsub{display:block!important;color:rgba(255,255,255,.72);font-size:12.5px;margin-top:4px}
+#fbx .fbx-hero-kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ah-gold2);margin:0 0 4px}
+#fbx .fbx-hero .fbx-year{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;padding:6px 12px!important;font-weight:600}
+#fbx .fbx-hero .fbx-year option{color:#14211b}
+#fbx .fbx-top{background:#fff!important}
+#fbx .fbx-brand{font-family:var(--ah-serif);font-weight:600;font-size:17px}
+
+/* tabs: pills with icons */
+#fbx .fbx-tabs{background:rgba(247,244,236,.94)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--ah-line)!important}
+#fbx .fbx-tab{display:inline-flex;align-items:center;gap:6px;border-radius:999px!important;border:1px solid var(--ah-line)!important;background:#fff!important;color:var(--ah-ink2)!important;font-weight:600!important;box-shadow:0 1px 1px rgba(10,35,24,.04)}
+#fbx .fbx-tab svg{width:15px;height:15px;flex:0 0 auto;opacity:.75}
+#fbx .fbx-tab:hover{border-color:var(--ah-leaf)!important;color:var(--ah-pine)!important}
+#fbx .fbx-tab.on{background:linear-gradient(150deg,var(--ah-pine),var(--ah-deep))!important;border-color:var(--ah-deep)!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(10,35,24,.8)}
+#fbx .fbx-tab.on svg{opacity:1;color:var(--ah-gold2)}
+
+/* cards */
+#fbx .fbx-card{background:#fff!important;border:1px solid var(--ah-line)!important;border-radius:18px!important;box-shadow:var(--ah-shadow)}
+#fbx .fbx-h2{font-family:var(--ah-serif);font-weight:600;font-size:18px!important;letter-spacing:-.005em;color:var(--ah-ink)}
+#fbx .fbx-eyebrow{color:#a87b2c!important;letter-spacing:.12em!important;font-weight:700}
+#fbx .fbx-hint{color:var(--ah-ink3)}
+#fbx .fbx-note{background:#f6f2e6!important;border-radius:12px!important;color:var(--ah-ink2)}
+
+/* getting started and other dark call-outs */
+#fbx .fbx-cta{background:radial-gradient(120% 140% at 100% 0%,rgba(229,192,123,.25),transparent 45%),linear-gradient(150deg,var(--ah-pine),var(--ah-deep))!important;border-radius:20px!important;box-shadow:var(--ah-shadow)}
+#fbx .fbx-cta h3{font-family:var(--ah-serif);font-weight:600;font-size:21px!important}
+
+/* buttons: pills like the site */
+#fbx .fbx-btn{border-radius:999px!important;font-weight:700!important;letter-spacing:.005em;transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+#fbx .fbx-btn:not(.ghost):not(.gold){background:linear-gradient(150deg,var(--ah-pine),var(--ah-deep))!important;border-color:var(--ah-deep)!important;color:#fff!important;box-shadow:0 6px 14px -9px rgba(10,35,24,.9)}
+#fbx .fbx-btn.gold,#fbx .fbx-cta .fbx-btn{background:linear-gradient(150deg,var(--ah-gold2),var(--ah-gold))!important;border-color:var(--ah-gold)!important;color:var(--ah-deep)!important}
+#fbx .fbx-btn.ghost{background:#fff!important;border:1px solid var(--ah-line)!important;color:var(--ah-pine)!important}
+#fbx .fbx-btn.ghost:hover{border-color:var(--ah-leaf)!important}
+#fbx .fbx-btn:active{transform:translateY(1px)}
+
+/* inputs */
+#fbx input:not([type=checkbox]):not([type=radio]):not([type=file]),#fbx select,#fbx textarea{border-radius:12px!important;border-color:#ddd7c5!important;background-color:#fffdf8!important}
+#fbx input:focus,#fbx select:focus,#fbx textarea:focus{outline:none!important;border-color:var(--ah-gold)!important;box-shadow:0 0 0 3px rgba(200,151,63,.22)!important}
+
+/* stat tiles: colour and an icon per figure */
+#fbx .fbx-stat{position:relative;background:#fff!important;border:1px solid var(--ah-line)!important;border-radius:16px!important;box-shadow:var(--ah-shadow);padding-left:14px!important;overflow:hidden}
+#fbx .fbx-stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ah-leaf)}
+#fbx .fbx-stat b{font-family:var(--ah-serif);font-weight:600;letter-spacing:-.01em}
+#fbx .fbx-stats > .fbx-stat:nth-child(2)::before{background:#b4452f}
+#fbx .fbx-stats > .fbx-stat:nth-child(3)::before{background:var(--ah-gold)}
+#fbx .fbx-stats > .fbx-stat:nth-child(4)::before{background:var(--ah-pine)}
+#fbx .fbx-hero .fbx-stat{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important;box-shadow:none}
+
+/* option cards and pills */
+#fbx .fbx-opt{border-radius:14px!important;border-color:var(--ah-line)!important}
+#fbx .fbx-opt.on{border-color:var(--ah-leaf)!important;box-shadow:inset 0 0 0 1px var(--ah-leaf)!important}
+#fbx .fbx-pill,#fbx .fbx-chip{border-radius:999px!important}
+#fbx .fbx-chip.on,#fbx .fbx-pill.on{background:var(--ah-pine)!important;border-color:var(--ah-pine)!important;color:#fff!important}
+
+/* season timeline: a rail with a dot per operation */
+#fbx .fbx-tk-list .fbx-opgroup > .fbx-op,#fbx .fbx-tk-list details.fbx-opgroup > .fbx-op{position:relative;margin-left:18px}
+#fbx .fbx-tk-list .fbx-opgroup > .fbx-op::before{content:'';position:absolute;left:-13px;top:-9px;bottom:-9px;width:2px;background:var(--ah-line)}
+#fbx .fbx-tk-list .fbx-opgroup > .fbx-op::after{content:'';position:absolute;left:-18px;top:14px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ah-ink3)}
+#fbx .fbx-tk-list .fbx-op-late::after{border-color:#b4452f!important;background:#fbe6e2!important}
+#fbx .fbx-tk-list .fbx-op-due::after{border-color:var(--ah-gold)!important;background:#fbf1dc!important}
+#fbx .fbx-tk-list .fbx-op-done::after{border-color:var(--ah-leaf)!important;background:var(--ah-leaf)!important}
+#fbx .fbx-op{border-radius:14px!important;border-left-width:1px!important}
+#fbx .fbx-op-late{background:#fffaf8}
+#fbx .fbx-tk-head{background:radial-gradient(120% 140% at 100% 0%,rgba(229,192,123,.22),transparent 45%),linear-gradient(150deg,var(--ah-pine),var(--ah-deep))!important;color:#fff;border:0!important}
+#fbx .fbx-tk-head .fbx-h2{color:#fff;font-size:21px!important}
+#fbx .fbx-tk-head .fbx-hint,#fbx .fbx-tk-head .fbx-tk-count{color:rgba(255,255,255,.75)!important}
+#fbx .fbx-tk-head .fbx-eyebrow{color:var(--ah-gold2)!important}
+#fbx .fbx-tk-head .fbx-tk-count span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+#fbx .fbx-tk-head .fbx-tk-count b{color:#fff!important}
+#fbx .fbx-tk-bar i{background:linear-gradient(90deg,var(--ah-leaf),var(--ah-gold))}
+
+/* workbench and farm strip */
+#fbx .fbx-wb{border-top:0!important;background:linear-gradient(180deg,#fff 0,#fff 100%)!important}
+#fbx .fbx-wb-tab{border-radius:999px!important;border-color:var(--ah-line)!important}
+#fbx .fbx-wb-tab.on{background:linear-gradient(150deg,var(--ah-pine),var(--ah-deep))!important;border-color:var(--ah-deep)!important}
+#fbx .fbx-farmstrip{background:#fff!important;border-color:var(--ah-line)!important;border-radius:16px!important;box-shadow:var(--ah-shadow)}
+#fbx .fbx-related{border-left:0!important;background:linear-gradient(180deg,#fffaf0,#fff)!important}
+#fbx .fbx-related-list a{border-radius:14px!important}
+
+/* empty states */
+#fbx .fbx-empty{border-radius:14px!important;background:#fbf8ef!important;color:var(--ah-ink3)}
+
+/* backup box and footer */
+.fbx-data{border-radius:18px!important;border-color:#e8e3d3!important;box-shadow:0 1px 2px rgba(10,35,24,.05),0 10px 28px -20px rgba(10,35,24,.45)}
+.fbx-data h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:18px!important}
+.fbx-data button,.fbx-data label.fbx-data-btn{border-radius:999px!important}
+@media(max-width:600px){#fbx .fbx-hero{padding:14px 14px 16px!important}#fbx .fbx-hero .fbx-h1{font-size:21px!important}#fbx .fbx-card{border-radius:16px!important}}
+#fbx .fbx-cta .fbx-btn:not(.ghost),#fbx .fbx-btn.gold:not(.ghost){background:linear-gradient(150deg,var(--ah-gold2),var(--ah-gold))!important;border-color:var(--ah-gold)!important;color:var(--ah-deep)!important;box-shadow:0 8px 18px -10px rgba(200,151,63,.9)}
+#fbx .fbx-hero .fbx-year{font-size:14px!important;padding:5px 28px 5px 12px!important;height:auto!important;min-height:0!important}
+#fbx .fbx-arrow{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-left:.25em}
+#fbx .fbx-tk-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:10px}
+#fbx .fbx-tk-row > .fbx-btn{flex:0 0 auto;width:auto!important}
+#fbx .fbx-top{display:none!important}
+#fbx .fbx-hero{border-radius:0}
+@media(min-width:601px){#fbx .fbx-tab{padding:7px 12px!important;font-size:13px!important}#fbx .fbx-tabs{gap:6px!important}#fbx .fbx-hero{border-radius:20px 20px 0 0!important}}
+@media(min-width:601px){#fbx .fbx-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}#fbx .fbx-tabs::-webkit-scrollbar{display:none}#fbx .fbx-tab{padding:7px 11px!important;font-size:12.8px!important;gap:5px!important;flex:0 0 auto}}

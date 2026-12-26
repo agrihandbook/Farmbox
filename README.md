@@ -60,7 +60,10 @@ so users can keep a copy or move to another device.
     by grade, see cost per acre, cost per kg, yield per acre and gross margin, share the season as a link
     (data after #, compressed), and close it into Past seasons.
     Templates: `src/season-templates.js`, 12 crops, DRAFT until reviewed by an agronomist; each names its source.
-20. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
+20. AgriHandbook look (`src/theme.css`): the site's fonts (Fraunces headings, Plus Jakarta Sans text, stored in
+    `src/fonts/` for the web app; the Blogger page uses the site's own), a dark green header with the farm name and
+    season day, icons on the tabs, pill buttons, softer cards, coloured stat tiles and a timeline rail on the Season tab.
+21. Dashboard "All farms" table: planned, spent, income and net per farm for the season, tap a farm to open it.
 
 The step navigation, Skip and delete code is in `src/core-patch.js`, which `build.py` places inside the app's own code.
 
