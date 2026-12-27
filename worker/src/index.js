@@ -1,4 +1,6 @@
-/* Farm Box photo reader.
+import { handleWx } from './wx.js';
+
+/* Farm Box photo reader and weather service.
    POST /identify  {images:[dataURL, up to 3] | image:dataURL, item, part?, symptoms?:[text], candidates:[{n,k,s,a}]}
    -> {ok:true, matches:[{n,k,s,a,confidence,seen}], guess, note, quality, model}
    The Gemini key is a Worker secret (GEMINI_API_KEY) and never reaches the browser. */
@@ -9,8 +11,8 @@ const MAX_BODY_BYTES = 9_000_000;
 const RATE = { windowMs: 10 * 60 * 1000, max: 12 };   // per visitor, per Worker instance (best effort)
 const hits = new Map();
 
-function corsHeaders(origin, env) {
-  const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+function corsHeaders(origin, env, list) {
+  const allowed = ((list && env[list]) || env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   const h = { 'Vary': 'Origin', 'Content-Type': 'application/json; charset=utf-8' };
   if (origin && allowed.includes(origin)) {
     h['Access-Control-Allow-Origin'] = origin;
@@ -246,6 +248,11 @@ export default {
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
     const { h, ok } = corsHeaders(origin, env);
+    if (url.pathname.startsWith('/wx/')) {
+      const w = corsHeaders(origin, env, 'WX_ALLOWED_ORIGINS');
+      if (req.method === 'OPTIONS') return new Response(null, { status: w.ok ? 204 : 403, headers: w.h });
+      return handleWx(req, url, w.h, w.ok);
+    }
     if (req.method === 'OPTIONS') return new Response(null, { status: ok ? 204 : 403, headers: h });
     if (url.pathname === '/health') return reply({ ok: true, key: !!env.GEMINI_API_KEY }, 200, h);
     if (url.pathname === '/models' && req.method === 'GET') return ok ? listModels(env, h) : reply({ ok: false }, 403, h);
