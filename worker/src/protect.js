@@ -68,17 +68,24 @@ async function askGemini(env, model, parts, schema, ms) {
   const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
   return JSON.parse(out);
 }
-async function runModels(env, parts, schema, budget) {
-  const models = (env.GEMINI_MODELS || 'gemini-flash-latest').split(',').map(s => s.trim()).filter(Boolean);
+/* translations go to the fast light model first; diagnosis keeps the configured order (best model first) */
+function modelOrder(env, fast) {
+  const list = (env.GEMINI_MODELS || 'gemini-flash-latest').split(',').map(s => s.trim()).filter(Boolean);
+  if (!fast) return list;
+  const lite = list.filter(m => /lite/.test(m));
+  return lite.concat(list.filter(m => !/lite/.test(m)));
+}
+async function runModels(env, parts, schema, budget, fast) {
+  const models = modelOrder(env, fast);
   const tried = [], start = Date.now();
   for (const m of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const left = budget - (Date.now() - start);
       if (left < 4000) return { tried };
-      try { return { result: await askGemini(env, m, parts, schema, Math.min(left, 30_000)), model: m }; }
+      try { return { result: await askGemini(env, m, parts, schema, Math.min(left, fast ? 20_000 : 30_000)), model: m }; }
       catch (e) {
         tried.push({ model: m, status: e.status || 0, why: e.name === 'AbortError' ? 'timed out' : (e.detail || e.message) });
-        if (e.status === 503 && attempt === 0) { await new Promise(r => setTimeout(r, 1200)); continue; }
+        if (e.status === 503 && attempt === 0 && !fast) { await new Promise(r => setTimeout(r, 1200)); continue; }
         break;
       }
     }
@@ -117,12 +124,13 @@ function buildIdPrompt(b, hasImages) {
     b.context.length ? `Other facts: ${b.context.join('; ')}.` : '',
     hasImages ? 'Look carefully at every photo like a field officer or vet: colour, lesions, swelling, posture, discharges, parasites, and the surroundings.' : 'There are no photos: reason only from the signs and facts.',
     'Compare with this list of known problems (id. name [kind] - how it looks):',
-    b.candidates.map((c, i) => `${i + 1}. ${c.n} [${c.k}] - ${c.d}`).join('\n'),
+    b.candidates.map((c, i) => `${i + 1}. ${c.n} [${c.k}${c.f ? ', ' + c.f : ''}] - ${c.d}`).join('\n'),
     'Rules:',
     '- Choose at most 3 problems from the list, best first. Give the number from the list as id. Do not invent ids.',
     '- confidence is "high" only when the signs are distinctive and clearly present. Use "medium" or "low" otherwise. Several diseases look alike, so never sound certain when you are not.',
     '- why: one or two plain sentences saying which of the signs or what you saw fits that problem, and what does not.',
     '- seen: exactly what is visible in the photos (leave empty when there are no photos).',
+    '- Do not let a common mild problem hide a dangerous one. If a problem marked reportable, zoonotic or fast-spreading could explain what you see, including late or healing stages such as scabs, scars, hair loss or dried lesions, keep it among your three with its honest confidence and say why in the why field, and put a question in ask that would confirm or rule it out.',
     '- urgency: "emergency" when an animal may die or suffer within hours or days, the disease is notifiable or can pass to people, or a crop is being destroyed fast; "soon" when it needs an expert within a day or two; otherwise "routine".',
     '- If what you see is a problem not on the list, put its common name in guess. If it is healthy or normal, return no matches and say so in summary.',
     '- ask: up to 3 short follow-up questions or checks that would best separate the leading possibilities (for example: "Is the milk clotted in one quarter or all four?").',
@@ -150,7 +158,7 @@ async function identify(req, env, headers) {
     images.push(d);
   }
   const cands = (Array.isArray(body.candidates) ? body.candidates : []).slice(0, 80).map(c => ({
-    id: clean(c && c.id, 60), n: clean(c && c.n, 90), k: clean(c && c.k, 20), d: clean(c && c.d, 330),
+    id: clean(c && c.id, 60), n: clean(c && c.n, 90), k: clean(c && c.k, 20), d: clean(c && c.d, 330), f: clean(c && c.f, 30),
   })).filter(c => c.id && c.n);
   if (!cands.length) return reply({ ok: false, error: 'no candidates' }, 400, headers);
   const b = {
@@ -159,7 +167,7 @@ async function identify(req, env, headers) {
   };
   if (!images.length && !b.signs.length && !b.text) return reply({ ok: false, error: 'nothing to read' }, 400, headers);
   const parts = [{ text: buildIdPrompt(b, images.length > 0) }].concat(images.map(d => ({ inline_data: { mime_type: d.mime, data: d.data } })));
-  const r = await runModels(env, parts, ID_SCHEMA, 50_000);
+  const r = await runModels(env, parts, ID_SCHEMA, 54_000);
   if (!r.result) { console.log('gemini failed', JSON.stringify(r.tried)); return reply({ ok: false, error: 'reader unavailable', tried: r.tried }, 502, headers); }
   const seen = new Set();
   const matches = (r.result.matches || []).slice(0, 3).map(m => {
@@ -197,7 +205,7 @@ async function translate(req, env, headers) {
       `Translate these short labels from an app for farmers into ${LANGS[lang]}. Use simple, everyday words that farmers of the region use for animal, bird, fish, bee and crop problems, not literary words. Keep the same order and the same number of labels. Keep numbers and units.`,
       JSON.stringify({ labels }),
     ].join('\n');
-    const lr = await runModels(env, [{ text: p }], LAB_SCHEMA, 40_000);
+    const lr = await runModels(env, [{ text: p }], LAB_SCHEMA, 40_000, true);
     if (!lr.result || !Array.isArray(lr.result.labels) || lr.result.labels.length !== labels.length) return reply({ ok: false, error: 'translator unavailable', tried: lr.tried }, 502, headers);
     return reply({ ok: true, labels: lr.result.labels.map(x => clean(x, 900)), model: lr.model }, 200, headers);
   }
@@ -210,7 +218,7 @@ async function translate(req, env, headers) {
     'Keep the meaning exactly. Keep numbers, units, product and disease names recognisable (disease names may stay in English in brackets after the local name if the local name is not widely known). Do not add or remove advice. Keep every id unchanged and the same arrays in the same order.',
     JSON.stringify({ items }),
   ].join('\n');
-  const r = await runModels(env, [{ text: prompt }], TR_SCHEMA, 45_000);
+  const r = await runModels(env, [{ text: prompt }], TR_SCHEMA, 45_000, true);
   if (!r.result) return reply({ ok: false, error: 'translator unavailable', tried: r.tried }, 502, headers);
   const out = (r.result.items || []).map(i => ({
     id: clean(i.id, 60), n: clean(i.n, 200), d: clean(i.d, 1200), now: arr(i.now, 12, 700), no: arr(i.no, 8, 500), vet: clean(i.vet, 500), prev: arr(i.prev, 8, 500), diff: clean(i.diff, 700),

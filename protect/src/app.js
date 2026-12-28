@@ -27,16 +27,17 @@
  var lang=function(){return SAVE.lang};
  function t(k){var d=I[SAVE.lang]||{};if(d[k]!=null)return d[k];var c=SAVE.tr[SAVE.lang+'|ui|'+k];if(c)return c;return I.en[k]!=null?I.en[k]:k}
  /* languages without a built-in screen text (Kannada, Telugu, Tamil) get it translated once, then saved on the device */
- var uiBusy={};
+ var uiBusy={},TRFAIL=0;
  function ensureUi(){
   var lg=SAVE.lang;if(lg==='en'||uiBusy[lg])return;
   var have=I[lg]||{},keys=Object.keys(I.en).filter(function(k){return have[k]==null&&!SAVE.tr[lg+'|ui|'+k]});
   if(!keys.length)return;uiBusy[lg]=1;
   var batches=[];for(var i=0;i<keys.length;i+=40)batches.push(keys.slice(i,i+40));var left=batches.length;
+  var failed=0;
   batches.forEach(function(b){
    post('/translate',{lang:lg,labels:b.map(function(k){return I.en[k]})},45000,function(ok,d){
-    if(ok&&d.labels&&d.labels.length===b.length){b.forEach(function(k,j){SAVE.tr[lg+'|ui|'+k]=d.labels[j]});persist()}
-    if(--left===0){delete uiBusy[lg];render()}
+    if(ok&&d.labels&&d.labels.length===b.length){b.forEach(function(k,j){SAVE.tr[lg+'|ui|'+k]=d.labels[j]});persist()}else failed=1;
+    if(--left===0){if(failed){setTimeout(function(){delete uiBusy[lg]},60000)}else delete uiBusy[lg];render()}
    });
   });
  }
@@ -111,7 +112,7 @@
   batches.forEach(function(b){
    post('/translate',{lang:lg,labels:b},45000,function(ok,d){
     if(ok&&d&&d.labels&&d.labels.length===b.length){b.forEach(function(s,j){SAVE.tr[lg+'|'+s]=d.labels[j]});persist()}
-    if(--left===0){delete pendingTr[key];render()}
+    if(--left===0){var k2=key;setTimeout(function(){delete pendingTr[k2]},b&&SAVE.tr[lg+'|'+b[0]]?0:60000);render()}
    });
   });
  }
@@ -192,7 +193,7 @@
   var P=pool();
   var body={seg:S.seg,subject:S.subject||(S.crop?S.crop.n:''),part:S.part,lang:SAVE.lang,
    signs:ticked.map(function(tg){return PK.label(S.seg,tg)}),text:S.text.trim(),context:ctxLines(),images:S.photos.slice(),
-   candidates:P.map(function(e){return {id:e.id,n:e.n,k:e.k,d:e.d.slice(0,300)}})};
+   candidates:P.map(function(e){return {id:e.id,n:e.n,k:e.k,d:e.d.slice(0,300),f:(e.o?'reportable':'')+(e.z?(e.o?', ':'')+'zoonotic':'')}})};
   post('/identify',body,60000,function(ok,d,code){
    if(!S.res||S.view!=='result')return;
    if(ok){S.res.ai=d;S.res.aiState='ok'}
@@ -213,12 +214,13 @@
  }
  function ensureEntryTr(){
   if(SAVE.lang==='en'||!S.res)return;
+  if(TRFAIL&&Date.now()-TRFAIL<60000)return;
   var lg=SAVE.lang,items=[];
   S.res.final.forEach(function(o){var e=o.e,k=lg+'|'+e.g+':'+e.id;if(!SAVE.tr[k]&&!pendingTr[k]){pendingTr[k]=1;items.push({id:e.g+':'+e.id,n:e.n,d:e.d,now:e.now,no:e.no,vet:e.vet||'',prev:e.prev,diff:e.diff||''})}});
   if(!items.length)return;
   post('/translate',{lang:lg,items:items},50000,function(ok,d){
    items.forEach(function(i){delete pendingTr[lg+'|'+i.id]});
-   if(ok&&d.items){d.items.forEach(function(i){SAVE.tr[lg+'|'+i.id]=i});persist()}
+   if(ok&&d.items){d.items.forEach(function(i){SAVE.tr[lg+'|'+i.id]=i});persist();TRFAIL=0}else TRFAIL=Date.now();
    render();
   });
  }
@@ -359,7 +361,7 @@
   var e=o.e,et=entryText(e),both=o.ai!=null&&o.local>0,b=bandOf(o.score,both),sg=o.hits&&o.hits.length?o.hits.map(function(tg){return x(PK.label(S.seg,tg))}):[];
   var h='<article class="match m-'+b+(e.l===2?' red':'')+'"><header><div><span class="rk">'+(i+1)+'</span><h3>'+esc(et.n)+'</h3></div><span class="band b-'+b+'">'+esc(t('b_'+b))+'</span></header>';
   h+='<div class="meter"><i style="width:'+Math.max(8,Math.round(o.score*100))+'%"></i></div><div class="tags">'+(e.o?'<span class="pill red">'+esc(t('reportable'))+'</span>':'')+(e.z?'<span class="pill amber">'+esc(t('zoonotic'))+'</span>':'')+(e.l===2?'<span class="pill red">'+esc(t('urgent'))+'</span>':'')+'<span class="pill">'+esc(kindName(e.k))+'</span></div>';
-  if(et.wait&&SAVE.lang!=='en')h+='<div class="status"><i class="spin"></i>'+esc(t('translating'))+'</div>';
+  if(et.wait&&SAVE.lang!=='en')h+=TRFAIL?'<div class="status warn">'+esc(t('tr_fail'))+' <button class="lnk" data-act="retrytr">'+esc(t('retry'))+'</button></div>':'<div class="status"><i class="spin"></i>'+esc(t('translating'))+'</div>';
   h+='<p>'+esc(et.d)+'</p>';
   var why=[];if(o.aiWhy)why.push(o.aiWhy);if(o.seen)why.push(t('seen')+': '+o.seen);if(sg.length)why.push(t('matches_signs')+': '+sg.slice(0,6).join('; '));
   if(why.length)h+='<div class="why"><b>'+esc(t('why_h'))+'</b>'+why.map(function(w){return '<p>'+esc(w)+'</p>'}).join('')+'</div>';
@@ -487,6 +489,7 @@
    case 'suggest':S.text=document.getElementById('say').value;suggestTags(S.seg,S.text).forEach(function(tg){S.signs[tg]=true});render();break;
    case 'run':S.text=(document.getElementById('say')||{value:S.text}).value;run();break;
    case 'again':resetCase();go('home');break;
+   case 'retrytr':TRFAIL=0;ensureEntryTr();render();break;
    case 'toggleen':S.showEn=!S.showEn;render();break;
    case 'share':var tx=shareText();if(navigator.share){navigator.share({text:tx}).catch(function(){})}else window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');break;
    case 'fa':S.faSel=S.faSel===v?'':v;render();break;
