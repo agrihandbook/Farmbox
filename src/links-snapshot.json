@@ -1,476 +1,433 @@
 [
 {
-"t": "Feed EC and pH by Crop: The Reference Bands and How to Set Them",
+"t": "Onion Mandi Price Gap: Rs 1,000 vs Rs 18,500 a Quintal",
+"u": "/2026/12/mandi-spread-same-quintal-of-onion-sold.html",
+"l": [
+"Engineering and Economics"
+],
+"k": "post"
+},
+{
+"t": "41°C in May, Frost in January: What Your Crop Actually Feels",
+"u": "/2026/12/how-weather-factors-influence-crop.html",
+"l": [
+"Agriculture Basics",
+"CEA and Hydroponics"
+],
+"k": "post"
+},
+{
+"t": "Kisan Credit Card Limit: Rs 3 Lakh vs Rs 5 Lakh Explained",
+"u": "/2026/12/kisan-credit-card-credit-limit-interest.html",
+"l": [
+"Schemes and Jobs"
+],
+"k": "post"
+},
+{
+"t": "Calcium Nitrate per 1,000 Litres, Down to One Litre",
+"u": "/2026/12/hydroponic-nutrient-solution-recipe.html",
+"l": [
+"CEA and Hydroponics"
+],
+"k": "post"
+},
+{
+"t": "Feed EC vs Drain EC: Is Your Crop Actually Getting It?",
 "u": "/2026/12/feed-ec-and-ph-by-crop-reference-bands.html",
 "l": [
-"Agronomy",
-"CEA and Hydroponics",
-"Hydroponics and Soilless"
+"Agriculture Basics",
+"CEA and Hydroponics"
 ],
 "k": "post"
 },
 {
-"t": "Commercial Cultivation of Wheat in Soil",
+"t": "Wheat in Soil: Variety, Sowing Date, First Irrigation",
 "u": "/2026/12/commercial-cultivation-of-wheat-in-soil.html",
 "l": [
-"Agronomy",
-"Crop Cultivation",
-"Crops",
-"Field Crops"
-],
-"k": "post"
-},
-{
-"t": "Agriculture Infrastructure Fund: Loan Limits, Subvention and How to Apply",
-"u": "/2026/12/agriculture-infrastructure-fund-loan.html",
-"l": [
-"Credit and Finance",
-"Government Schemes",
-"Schemes and planning"
-],
-"k": "post"
-},
-{
-"t": "Apiculture Equipment: Hive Parts, Tools and the Cost of a Bee Unit",
-"u": "/2026/12/apiculture-equipment-hive-parts-tools.html",
-"l": [
-"Animal Husbandry",
-"Apiculture",
-"Apiculture and Allied"
-],
-"k": "post"
-},
-{
-"t": "Feed EC, Drain EC and How Often to Irrigate: A CEA Starter Guide",
-"u": "/2026/12/feed-ec-drain-ec-and-how-often-to.html",
-"l": [
-"Agribusiness and Extension",
-"Hydroponics and Soilless"
-],
-"k": "post"
-},
-{
-"t": "Vegetable Seedling Nursery Profit: Cost Per Tray and Returns",
-"u": "/2026/12/vegetable-seedling-nursery-profit-cost.html",
-"l": [
-"Agribusiness and Extension",
+"Agriculture Basics",
 "Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Strawberry Cultivation Profit Per Acre: Plants, Runners and Returns",
-"u": "/2026/12/strawberry-cultivation-profit-per-acre.html",
+"t": "Agriculture Infrastructure Fund: Loan Limit and Subvention",
+"u": "/2026/12/agriculture-infrastructure-fund-loan.html",
 "l": [
-"Agribusiness and Extension",
-"Crop Cultivation",
-"Fruits"
+"Schemes and Jobs"
 ],
 "k": "post"
 },
 {
-"t": "Vertical Farming Profit Per Square Foot: Three Systems Costed on 100 Square Feet",
-"u": "/2026/12/vertical-farming-profit-per-square-foot.html",
+"t": "Bee Unit Cost: Hive Parts, Tools and What to Buy First",
+"u": "/2026/12/apiculture-equipment-hive-parts-tools.html",
 "l": [
-"Agribusiness and Extension",
-"Hydroponics and Soilless",
-"Vertical Farming"
-],
-"k": "post"
-},
-{
-"t": "Custom Hiring Centre Profit: Machinery Cost, Hire Rates and Returns",
-"u": "/2026/12/custom-hiring-centre-profit-machinery.html",
-"l": [
-"Agribusiness and Extension",
-"Mechanization and Post-Harvest"
-],
-"k": "post"
-},
-{
-"t": "Poplar Agroforestry Profit Per Acre: Trees, Intercrops and Seven Years",
-"u": "/2026/12/poplar-agroforestry-profit-per-acre.html",
-"l": [
-"Agribusiness and Extension",
-"Agroforestry"
-],
-"k": "post"
-},
-{
-"t": "Sugarcane Profit Per Acre: FRP, Recovery and Mill Returns",
-"u": "/2026/12/sugarcane-profit-per-acre-frp-recovery.html",
-"l": [
-"Agribusiness and Extension",
-"Commercial and Industrial Crops"
-],
-"k": "post"
-},
-{
-"t": "Lac Cultivation Profit Per Acre: Host Trees, Brood and Sticklac Returns",
-"u": "/2026/12/lac-cultivation-profit-per-acre-host.html",
-"l": [
-"Agribusiness and Extension",
-"Lac Culture"
-],
-"k": "post"
-},
-{
-"t": "Sericulture Profit Per Acre: Mulberry, DFLs and Cocoon Returns",
-"u": "/2026/12/sericulture-profit-per-acre-mulberry.html",
-"l": [
-"Agribusiness and Extension",
-"Sericulture"
-],
-"k": "post"
-},
-{
-"t": "Composite Fish Culture Profit Per Acre: Pond Cost, Stocking and Returns",
-"u": "/2026/12/composite-fish-culture-profit-per-acre.html",
-"l": [
-"Agribusiness and Extension",
-"Fisheries and Aquaculture"
-],
-"k": "post"
-},
-{
-"t": "Cattle Feed Formulation: Cost Per Tonne and a Least-Cost Ration",
-"u": "/2026/12/cattle-feed-formulation-cost-per-tonne.html",
-"l": [
-"Agribusiness and Extension",
 "Animal Husbandry",
-"Animal Nutrition and Health"
-],
-"k": "post"
-},
-{
-"t": "Goat Farming Profit Per 50 Does: Cost, Kidding and Returns",
-"u": "/2026/12/goat-farming-profit-per-50-does-cost.html",
-"l": [
-"Agribusiness and Extension",
-"Animal Husbandry",
-"Sheep and Goat"
-],
-"k": "post"
-},
-{
-"t": "Dairy Farming Profit Per Cow: Cost, Feed and Returns",
-"u": "/2026/12/dairy-farming-profit-per-cow-cost-feed.html",
-"l": [
-"Agribusiness and Extension",
-"Animal Husbandry",
-"Cattle and Dairy"
-],
-"k": "post"
-},
-{
-"t": "Lemongrass Cultivation Profit Per Acre: Oil Yield, Distillation and Returns",
-"u": "/2026/12/lemongrass-cultivation-profit-per-acre.html",
-"l": [
-"Agribusiness and Extension",
-"Crop Cultivation",
-"Crops",
-"Medicinal and Aromatic Plants"
-],
-"k": "post"
-},
-{
-"t": "Marigold Cultivation Profit Per Acre: Cost, Yield and Flower Market Returns",
-"u": "/2026/12/marigold-cultivation-profit-per-acre.html",
-"l": [
-"Agribusiness and Extension",
-"Crop Cultivation",
-"Crops",
-"Flowers and Ornamentals"
-],
-"k": "post"
-},
-{
-"t": "Turmeric Cultivation Profit Per Acre: Cost, Curing and Returns",
-"u": "/2026/12/turmeric-cultivation-profit-per-acre.html",
-"l": [
-"Agribusiness and Extension",
-"Crop Cultivation",
-"Crops",
-"Spices and Condiments"
-],
-"k": "post"
-},
-{
-"t": "Oyster Mushroom Cultivation Profit Per 100 Bags: Cost, Yield and Returns",
-"u": "/2026/12/oyster-mushroom-cultivation-profit-per.html",
-"l": [
-"Agribusiness and Extension",
-"Apiculture and Allied",
-"Mushroom Fungiculture"
-],
-"k": "post"
-},
-{
-"t": "Vermicompost Production Unit Profit Per Tonne: Cost, Beds and Returns",
-"u": "/2026/12/vermicompost-production-unit-profit-per.html",
-"l": [
-"Agribusiness and Extension",
-"Apiculture and Allied",
-"Vermiculture"
-],
-"k": "post"
-},
-{
-"t": "Broiler Poultry Farming Profit Per 1,000 Birds: Cost, Feed and Returns",
-"u": "/2026/12/broiler-poultry-farming-profit-per-1000.html",
-"l": [
-"Agribusiness and Extension",
-"Animal Husbandry",
-"Poultry"
-],
-"k": "post"
-},
-{
-"t": "Chickpea (Gram) Cultivation Profit Per Acre: Cost, Yield and MSP Returns",
-"u": "/2026/12/chickpea-gram-cultivation-profit-per.html",
-"l": [
-"Agronomy",
-"Crop Cultivation",
-"Crops",
-"Pulses and Oilseeds"
-],
-"k": "post"
-},
-{
-"t": "Drip Irrigation Subsidy Calculator 2026: Subsidy per Acre and Your Share",
-"u": "/2026/12/drip-irrigation-subsidy-calculator-2026.html",
-"l": [
-"Farm Tools",
-"Government Schemes",
-"Irrigation",
-"Schemes and planning",
-"Subsidy"
-],
-"k": "post"
-},
-{
-"t": "Coconut Cultivation Profit Per Acre: Cost, Yield and Net Returns",
-"u": "/2026/12/commercial-cultivation-of-coconut-in.html",
-"l": [
-"Coconut",
-"Crop Cultivation",
-"Crops",
-"Horticulture",
-"Plantation Crops"
-],
-"k": "post"
-},
-{
-"t": "Pradhan Mantri Kisan Maandhan Yojana: Pension, Contribution and Enrolment",
-"u": "/2026/12/pradhan-mantri-kisan-maandhan-yojana.html",
-"l": [
-"Credit and Finance",
-"Government Schemes",
-"Schemes and planning"
-],
-"k": "post"
-},
-{
-"t": "Commercial Forestry Profit Per Acre: Species, Rotation and Returns",
-"u": "/2026/12/commercial-forestry-in-india-species.html",
-"l": [
-"Crops",
-"Forestry and Agroforestry",
-"Silviculture and NTFPs"
-],
-"k": "post"
-},
-{
-"t": "Napier Grass Cultivation Profit Per Acre: Cost, Yield and Fodder Returns",
-"u": "/2026/12/commercial-cultivation-of-napier-grass.html",
-"l": [
-"Crop Cultivation",
-"Crops",
-"Fodder and Forage"
-],
-"k": "post"
-},
-{
-"t": "Kisan Credit Card: Limit, Interest and the 4 Per Cent Route",
-"u": "/2026/12/kisan-credit-card-limit-interest-and-4.html",
-"l": [
-"Agribusiness",
-"Agribusiness and Extension",
-"Credit and Finance",
-"Farm Planning",
-"Government Schemes",
-"Schemes and planning"
-],
-"k": "post"
-},
-{
-"t": "Pradhan Mantri Fasal Bima Yojana: Cover, Premium, Enrolment and Claims",
-"u": "/2026/12/pradhan-mantri-fasal-bima-yojana-cover.html",
-"l": [
-"Agribusiness",
-"Agribusiness and Extension",
-"Crop Insurance",
-"Farm Planning",
-"Government Schemes",
-"Schemes and planning"
-],
-"k": "post"
-},
-{
-"t": "Moringa Cultivation Profit Per Acre: Cost, Yield and Net Returns",
-"u": "/2026/12/commercial-cultivation-of-moringa.html",
-"l": [
-"Crop Cultivation",
-"Crops",
-"Vegetables"
-],
-"k": "post"
-},
-{
-"t": "Queen Bee Rearing Profit Per Colony: Cost, Yield and Returns",
-"u": "/2026/12/the-queen-bee-biology-queen-rearing-and.html",
-"l": [
-"Apiculture",
 "Apiculture and Allied"
 ],
 "k": "post"
 },
 {
-"t": "Hydroponic Tomato Profit Per Acre: Cost, Yield and Net Returns",
-"u": "/2026/12/commercial-cultivation-of-tomato-under.html",
+"t": "Feed EC, Drain EC and How Often to Irrigate",
+"u": "/2026/12/feed-ec-drain-ec-and-how-often-to.html",
 "l": [
-"CEA and Hydroponics",
-"Hydroponics and Soilless"
+"CEA and Hydroponics"
 ],
 "k": "post"
 },
 {
-"t": "Classifications of Agriculture",
+"t": "Seedling Nursery: Cost Per Tray and What a Tray Earns",
+"u": "/2026/12/vegetable-seedling-nursery-profit-cost.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Strawberry Profit Per Acre in India: Cost and Returns",
+"u": "/2026/12/strawberry-cultivation-profit-per-acre.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Vertical Farming: Three Systems Costed on 100 Sq Ft",
+"u": "/2026/12/vertical-farming-profit-per-square-foot.html",
+"l": [
+"CEA and Hydroponics"
+],
+"k": "post"
+},
+{
+"t": "Custom Hiring Centre: Hire Rates and Machinery Payback",
+"u": "/2026/12/custom-hiring-centre-profit-machinery.html",
+"l": [
+"Engineering and Economics"
+],
+"k": "post"
+},
+{
+"t": "Poplar Agroforestry: Seven Years to One Lump Sum",
+"u": "/2026/12/poplar-agroforestry-profit-per-acre.html",
+"l": [
+"Forestry and Agroforestry"
+],
+"k": "post"
+},
+{
+"t": "Sugarcane: FRP Pays for Sugar, Not for Cane",
+"u": "/2026/12/sugarcane-profit-per-acre-frp-recovery.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Lac: The Cheapest Farm Enterprise, Six Months a Crop",
+"u": "/2026/12/lac-cultivation-profit-per-acre-host.html",
+"l": [
+"Apiculture and Allied"
+],
+"k": "post"
+},
+{
+"t": "Sericulture Per Acre: Mulberry, DFLs and Cocoon Rates",
+"u": "/2026/12/sericulture-profit-per-acre-mulberry.html",
+"l": [
+"Apiculture and Allied"
+],
+"k": "post"
+},
+{
+"t": "One Acre of Pond: Stocking, Cost and What It Yields",
+"u": "/2026/12/composite-fish-culture-profit-per-acre.html",
+"l": [
+"Animal Husbandry"
+],
+"k": "post"
+},
+{
+"t": "Cattle Feed per Tonne: Building a Least-Cost Ration",
+"u": "/2026/12/cattle-feed-formulation-cost-per-tonne.html",
+"l": [
+"Animal Husbandry"
+],
+"k": "post"
+},
+{
+"t": "Goat Unit of 50 Does: Cost, Kidding and Mortality",
+"u": "/2026/12/goat-farming-profit-per-50-does-cost.html",
+"l": [
+"Animal Husbandry"
+],
+"k": "post"
+},
+{
+"t": "One Cow, One Year: What a Dairy Animal Really Earns",
+"u": "/2026/12/dairy-farming-profit-per-cow-cost-feed.html",
+"l": [
+"Animal Husbandry"
+],
+"k": "post"
+},
+{
+"t": "Lemongrass: Oil Yield, Distillation and Per Acre Pay",
+"u": "/2026/12/lemongrass-cultivation-profit-per-acre.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Marigold: 60 Days to Flower, and What It Returns",
+"u": "/2026/12/marigold-cultivation-profit-per-acre.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Turmeric: Nine Months, Curing Loss and Net Return",
+"u": "/2026/12/turmeric-cultivation-profit-per-acre.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Oyster Mushroom: 100 Bags, Three Weeks, What's Left",
+"u": "/2026/12/oyster-mushroom-cultivation-profit-per.html",
+"l": [
+"Apiculture and Allied"
+],
+"k": "post"
+},
+{
+"t": "Vermicompost: 75 Days a Cycle, Cost Per Tonne",
+"u": "/2026/12/vermicompost-production-unit-profit-per.html",
+"l": [
+"Apiculture and Allied"
+],
+"k": "post"
+},
+{
+"t": "Broiler Profit Per 1,000 Birds: Cost, Feed and Returns",
+"u": "/2026/12/broiler-poultry-farming-profit-per-1000.html",
+"l": [
+"Animal Husbandry"
+],
+"k": "post"
+},
+{
+"t": "Chickpea: India's Largest Pulse, MSP and Per Acre",
+"u": "/2026/12/chickpea-gram-cultivation-profit-per.html",
+"l": [
+"Agriculture Basics",
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Drip Irrigation Subsidy 2026: Rate Per Acre and Your Share",
+"u": "/2026/12/drip-irrigation-subsidy-calculator-2026.html",
+"l": [
+"Engineering and Economics",
+"Schemes and Jobs"
+],
+"k": "post"
+},
+{
+"t": "Coconut: One Planting, Sixty Years of Returns",
+"u": "/2026/12/commercial-cultivation-of-coconut-in.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "PM Kisan Maandhan Yojana: Pension and Contribution Rules",
+"u": "/2026/12/pradhan-mantri-kisan-maandhan-yojana.html",
+"l": [
+"Schemes and Jobs"
+],
+"k": "post"
+},
+{
+"t": "Commercial Forestry: Rotation Length Decides the Pay",
+"u": "/2026/12/commercial-forestry-in-india-species.html",
+"l": [
+"Crop Cultivation",
+"Forestry and Agroforestry"
+],
+"k": "post"
+},
+{
+"t": "Napier Grass: The Cheapest Green Fodder Per Acre",
+"u": "/2026/12/commercial-cultivation-of-napier-grass.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "KCC Interest: The 7% Loan That Becomes 4%",
+"u": "/2026/12/kisan-credit-card-limit-interest-and-4.html",
+"l": [
+"Agriculture Basics",
+"Engineering and Economics",
+"Schemes and Jobs"
+],
+"k": "post"
+},
+{
+"t": "PM Fasal Bima Yojana: Premium, Cover and Claim Rules",
+"u": "/2026/12/pradhan-mantri-fasal-bima-yojana-cover.html",
+"l": [
+"Agriculture Basics",
+"Engineering and Economics",
+"Schemes and Jobs"
+],
+"k": "post"
+},
+{
+"t": "Moringa: Two Products, Pods and Leaf, Two Budgets",
+"u": "/2026/12/commercial-cultivation-of-moringa.html",
+"l": [
+"Crop Cultivation"
+],
+"k": "post"
+},
+{
+"t": "Queen Rearing: Where the Profit Sits in an Apiary",
+"u": "/2026/12/the-queen-bee-biology-queen-rearing-and.html",
+"l": [
+"Apiculture and Allied"
+],
+"k": "post"
+},
+{
+"t": "Hydroponic Tomato: Value Per Square Metre, Costed",
+"u": "/2026/12/commercial-cultivation-of-tomato-under.html",
+"l": [
+"CEA and Hydroponics"
+],
+"k": "post"
+},
+{
+"t": "Classifications of Agriculture: The Map, Branch by Branch",
 "u": "/2026/12/classifications-of-agriculture.html",
 "l": [
 "Agriculture Basics",
-"Agronomy",
-"Farm Planning",
-"Horticulture",
-"Schemes and planning"
+"Crop Cultivation",
+"Schemes and Jobs"
 ],
 "k": "post"
 },
 {
-"t": "Orchard Planting Systems: Square, Rectangular, Hexagonal, Quincunx, Pit and Contour",
+"t": "Orchard Planting Systems and the Plant Count They Fix",
 "u": "/2026/12/orchard-planting-systems-square.html",
 "l": [
-"Crop Cultivation",
-"Crops",
-"Fruits",
-"Horticulture"
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Paddy Cultivation Profit Per Acre: Cost, Yield and MSP Returns",
+"t": "Paddy: 26 Quintals an Acre, and Whether It Paid",
 "u": "/2026/12/commercial-cultivation-of-paddy-rice.html",
 "l": [
-"Cereals and Millets",
-"Crop Cultivation",
-"Crops"
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "PM-KISAN Samman Nidhi: Eligibility, Instalments, e-KYC and Payment Failures",
+"t": "PM-KISAN: Eligibility, Instalments and Why Payment Fails",
 "u": "/2026/12/pm-kisan-samman-nidhi-eligibility.html",
 "l": [
-"Agribusiness and Extension",
-"Government Schemes",
-"Schemes and planning"
+"Schemes and Jobs"
 ],
 "k": "post"
 },
 {
-"t": "Plant Population: Definition, Importance and How It Is Calculated",
+"t": "Plant Population: The Number That Caps Your Yield",
 "u": "/2026/12/plant-population-definition-importance.html",
 "l": [
-"Agronomy",
-"Crop Cultivation",
-"Crops",
-"Field Crops and Agronomy"
+"Agriculture Basics",
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Nutrient Management in Hydroponics and Nutrient Formulation Maker",
+"t": "Hydroponic Nutrient Calculator: ppm to Grams Weighed",
 "u": "/2026/12/nutrient-management-in-hydroponics-and.html",
 "l": [
-"CEA and Hydroponics",
-"Hydroponics",
-"Hydroponics and CEA",
-"Hydroponics and Soilless",
-"Nutrient Management"
+"Agriculture Basics",
+"CEA and Hydroponics"
 ],
 "k": "post"
 },
 {
-"t": "Papaya Cultivation Profit Per Acre: Cost, Yield and Net Returns",
+"t": "Papaya: First Payback in Ten Months, Costed Per Acre",
 "u": "/2026/12/commercial-cultivation-of-papaya-in-soil.html",
 "l": [
-"Crop Cultivation",
-"Fruits"
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Plant Population Calculator: Plants per Hectare and per Acre",
+"t": "Plant Population Calculator: Plants per Acre and Hectare",
 "u": "/2026/12/plant-population-calculator-plants-per.html",
 "l": [
-"Agronomy",
-"Crop Cultivation",
-"Crops",
-"Field Crops and Agronomy"
+"Agriculture Basics",
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Recommended Plant Populations by Crop Category: Field Crops",
+"t": "Plant Populations by Crop: The Field Crop Reference",
 "u": "/2026/12/recommended-plant-populations-by-crop.html",
 "l": [
-"Agronomy",
-"Crop Cultivation",
-"Crops",
-"Field Crops and Agronomy"
+"Agriculture Basics",
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Tomato Cultivation Profit Per Acre: Cost, Yield and Net Returns",
+"t": "Tomato in Soil: 30 Tonnes an Acre, and the Net",
 "u": "/2026/12/commercial-cultivation-of-tomato-in-soil.html",
 "l": [
-"Crop Cultivation",
-"Crops",
-"Vegetables"
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "Capsicum (Bell Pepper) Cultivation Profit Per Acre: Cost, Yield and Net Returns",
+"t": "Capsicum: The Crop That Decides If Polyhouse Pays",
 "u": "/2026/12/commercial-cultivation-of-bell-pepper.html",
 "l": [
-"Crop Cultivation",
-"Crops",
-"Vegetables"
+"Crop Cultivation"
 ],
 "k": "post"
 },
 {
-"t": "What Hydroponics Really Costs and Where It Pays",
+"t": "What Hydroponics Really Costs, and Where It Pays",
 "u": "/2026/12/the-reality-of-hydroponics-that-no-talk.html",
 "l": [
-"Agribusiness",
 "CEA and Hydroponics",
-"Hydroponics and CEA",
-"Hydroponics and Soilless"
+"Engineering and Economics"
 ],
 "k": "post"
+},
+{
+"t": "WEATHER COMPASS : Weather, Crop Fit and Polyhouse Design for Any Place",
+"u": "/p/weather-compass-weather-crop-fit-and.html",
+"l": [],
+"k": "page"
+},
+{
+"t": "NUTRI COMPASS : Feed EC and pH Planner for Crop, Weather and Stage",
+"u": "/p/feed-ec-and-ph-for-your-crop-place-and.html",
+"l": [],
+"k": "page"
 },
 {
 "t": "My Farm Season Tracker: What Is Due This Week, and What It Cost",

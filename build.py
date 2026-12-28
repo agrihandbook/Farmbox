@@ -86,6 +86,10 @@ except Exception as _e:
     _links=_json.load(open(_snap,encoding='utf8'))
     print('links snapshot kept (site not reachable):',len(_links))
 _links=[x for x in _links if not any(k in x['u'] for k in ('/p/privacy-policy','/p/terms-of-service','/p/disclaimer','/p/contact-us','/p/about-agrihandbook','/p/farm-box-'))]
+# the standalone plant protection page points to the full Protect app (crops, animals, birds, fish, bees)
+body=swap(body,"This works on its own, with no farm setup and no saved farm.</p></div>",
+ "This works on its own, with no farm setup and no saved farm.</p>"
+ "<p class=\"fbx-hint\" style=\"margin:8px 0 0\"><a href=\"/protect/\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700\">Also try AgriHandbook Protect</a>: photo and sign check for crops, cattle, goats, poultry, pigs, fish and bees, with first aid, in five languages.</p></div>")
 body=swap(body,"\nload();render();\n})();","\n"+'var LINKS_SNAPSHOT='+_json.dumps([{'t':x['t'],'u':x['u'],'k':x['k']} for x in _links],ensure_ascii=False)+';\n'+rd('src/core-patch.js')+'\n'+rd('src/catalog.js')+'\n'+rd('src/season-templates.js')+'\n'+rd('src/season.js')+"\nload();render();\n})();")
 
 # 5. add the fixes layer at the end of the page content
