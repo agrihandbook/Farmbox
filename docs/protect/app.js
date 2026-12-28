@@ -1796,7 +1796,7 @@ en:{
  disclaimer:'This is a decision aid, not a diagnosis. It cannot replace a veterinarian, doctor or plant protection officer. Do not give medicines to animals without a vet\u2019s advice. Use only pesticides registered for your crop and follow the label.',
  b_strong:'Strong match',b_likely:'Likely',b_possible:'Possible',reportable:'Reportable',zoonotic:'Passes to people',urgent:'Urgent',
  k_emergency:'Emergency',k_metabolic:'Feeding and metabolism',k_disease:'Disease',k_parasite:'Parasite',k_injury:'Injury',k_poisoning:'Poisoning',k_pest:'Pest',k_nutrient:'Nutrient problem',k_weather:'Weather and soil',k_chemical:'Chemical injury',k_weed:'Weed',k_disorder:'Disorder',
- translating:'Translating\u2026',seen:'Seen',matches_signs:'Matches your signs',why_h:'Why this fits',do_now:'What to do now',dont:'What not to do',call_when:'When to call for help',prevent:'How to prevent it',tell_apart:'How to tell it from look-alikes',
+ translating:'Translating\u2026',tr_fail:'Translation is busy right now. Showing English.',retry:'Try again',seen:'Seen',matches_signs:'Matches your signs',why_h:'Why this fits',do_now:'What to do now',dont:'What not to do',call_when:'When to call for help',prevent:'How to prevent it',tell_apart:'How to tell it from look-alikes',
  fa_h:'Emergency first aid',fa_p:'Do these steps while you call the veterinarian or the helpline. They do not replace a vet.',
  lib_p:'Browse the problems in the knowledge base.',lib_search:'Search by name or sign',all:'All',lib_none:'Nothing matches.',
  no_cases:'No saved cases yet. Cases are saved on this phone only.',clear_cases:'Clear my cases',cases_note:'Cases are stored on this device only.',clear_confirm:'Delete all saved cases?',
@@ -1832,7 +1832,7 @@ hi:{
  disclaimer:'\u092f\u0939 \u0928\u093f\u0930\u094d\u0923\u092f \u092e\u0947\u0902 \u0938\u0939\u093e\u092f\u0924\u093e \u0939\u0948, \u0928\u093f\u0926\u093e\u0928 \u0928\u0939\u0940\u0902\u0964 \u092f\u0939 \u092a\u0936\u0941 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915, \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u092a\u094c\u0927 \u0938\u0902\u0930\u0915\u094d\u0937\u0923 \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u0915\u093e \u0935\u093f\u0915\u0932\u094d\u092a \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u092a\u0936\u0941 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915 \u0915\u0940 \u0938\u0932\u093e\u0939 \u0915\u0947 \u092c\u093f\u0928\u093e \u092a\u0936\u0941\u0913\u0902 \u0915\u094b \u0926\u0935\u093e \u0928 \u0926\u0947\u0902\u0964 \u0915\u0947\u0935\u0932 \u0905\u092a\u0928\u0940 \u092b\u0938\u0932 \u0915\u0947 \u0932\u093f\u090f \u092a\u0902\u091c\u0940\u0915\u0943\u0924 \u0915\u0940\u091f\u0928\u093e\u0936\u0915 \u0932\u0947\u0902 \u0914\u0930 \u0932\u0947\u092c\u0932 \u092a\u0922\u093c\u0915\u0930 \u0907\u0938\u094d\u0924\u0947\u092e\u093e\u0932 \u0915\u0930\u0947\u0902\u0964',
  b_strong:'\u092a\u0915\u094d\u0915\u093e \u092e\u093f\u0932\u093e\u0928',b_likely:'\u0938\u0902\u092d\u093e\u0935\u093f\u0924',b_possible:'\u0939\u094b \u0938\u0915\u0924\u093e \u0939\u0948',reportable:'\u0938\u0942\u091a\u0928\u0940\u092f',zoonotic:'\u0907\u0902\u0938\u093e\u0928\u094b\u0902 \u092e\u0947\u0902 \u092b\u0948\u0932\u0924\u093e \u0939\u0948',urgent:'\u0924\u0924\u094d\u0915\u093e\u0932',
  k_emergency:'\u0906\u092a\u093e\u0924\u0915\u093e\u0932',k_metabolic:'\u0906\u0939\u093e\u0930 \u0914\u0930 \u091a\u092f\u093e\u092a\u091a\u092f',k_disease:'\u0930\u094b\u0917',k_parasite:'\u092a\u0930\u091c\u0940\u0935\u0940',k_injury:'\u091a\u094b\u091f',k_poisoning:'\u091c\u0939\u0930',k_pest:'\u0915\u0940\u091f',k_nutrient:'\u092a\u094b\u0937\u0915 \u0924\u0924\u094d\u0935 \u0915\u0940 \u0938\u092e\u0938\u094d\u092f\u093e',k_weather:'\u092e\u094c\u0938\u092e \u0914\u0930 \u092e\u093f\u091f\u094d\u091f\u0940',k_chemical:'\u0930\u0938\u093e\u092f\u0928 \u0938\u0947 \u0928\u0941\u0915\u0938\u093e\u0928',k_weed:'\u0916\u0930\u092a\u0924\u0935\u093e\u0930',k_disorder:'\u0935\u093f\u0915\u093e\u0930',
- translating:'\u0905\u0928\u0941\u0935\u093e\u0926 \u0939\u094b \u0930\u0939\u093e \u0939\u0948\u2026',seen:'\u0926\u093f\u0916\u093e',matches_signs:'\u0906\u092a\u0915\u0947 \u0932\u0915\u094d\u0937\u0923\u094b\u0902 \u0938\u0947 \u092e\u0947\u0932',why_h:'\u092f\u0939 \u0915\u094d\u092f\u094b\u0902 \u092e\u0947\u0932 \u0916\u093e\u0924\u093e \u0939\u0948',do_now:'\u0905\u092d\u0940 \u0915\u094d\u092f\u093e \u0915\u0930\u0947\u0902',dont:'\u0915\u094d\u092f\u093e \u0928 \u0915\u0930\u0947\u0902',call_when:'\u0915\u092c \u092e\u0926\u0926 \u092c\u0941\u0932\u093e\u090f\u0902',prevent:'\u0930\u094b\u0915\u0925\u093e\u092e \u0915\u0948\u0938\u0947 \u0915\u0930\u0947\u0902',tell_apart:'\u092e\u093f\u0932\u0924\u0940-\u091c\u0941\u0932\u0924\u0940 \u0938\u092e\u0938\u094d\u092f\u093e\u0913\u0902 \u0938\u0947 \u0905\u0902\u0924\u0930',
+ translating:'\u0905\u0928\u0941\u0935\u093e\u0926 \u0939\u094b \u0930\u0939\u093e \u0939\u0948\u2026',tr_fail:'\u0905\u092d\u0940 \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u094d\u092f\u0938\u094d\u0924 \u0939\u0948\u0964 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940 \u092e\u0947\u0902 \u0926\u093f\u0916\u093e \u0930\u0939\u0947 \u0939\u0948\u0902\u0964',retry:'\u092b\u093f\u0930 \u0915\u094b\u0936\u093f\u0936 \u0915\u0930\u0947\u0902',seen:'\u0926\u093f\u0916\u093e',matches_signs:'\u0906\u092a\u0915\u0947 \u0932\u0915\u094d\u0937\u0923\u094b\u0902 \u0938\u0947 \u092e\u0947\u0932',why_h:'\u092f\u0939 \u0915\u094d\u092f\u094b\u0902 \u092e\u0947\u0932 \u0916\u093e\u0924\u093e \u0939\u0948',do_now:'\u0905\u092d\u0940 \u0915\u094d\u092f\u093e \u0915\u0930\u0947\u0902',dont:'\u0915\u094d\u092f\u093e \u0928 \u0915\u0930\u0947\u0902',call_when:'\u0915\u092c \u092e\u0926\u0926 \u092c\u0941\u0932\u093e\u090f\u0902',prevent:'\u0930\u094b\u0915\u0925\u093e\u092e \u0915\u0948\u0938\u0947 \u0915\u0930\u0947\u0902',tell_apart:'\u092e\u093f\u0932\u0924\u0940-\u091c\u0941\u0932\u0924\u0940 \u0938\u092e\u0938\u094d\u092f\u093e\u0913\u0902 \u0938\u0947 \u0905\u0902\u0924\u0930',
  fa_h:'\u0906\u092a\u093e\u0924\u0915\u093e\u0932\u0940\u0928 \u092a\u094d\u0930\u093e\u0925\u092e\u093f\u0915 \u0909\u092a\u091a\u093e\u0930',fa_p:'\u092a\u0936\u0941 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915 \u092f\u093e \u0939\u0947\u0932\u094d\u092a\u0932\u093e\u0907\u0928 \u0915\u094b \u092b\u094b\u0928 \u0915\u0930\u0924\u0947 \u0938\u092e\u092f \u092f\u0947 \u0915\u0926\u092e \u0909\u0920\u093e\u090f\u0902\u0964 \u092f\u0947 \u091a\u093f\u0915\u093f\u0924\u094d\u0938\u0915 \u0915\u093e \u0935\u093f\u0915\u0932\u094d\u092a \u0928\u0939\u0940\u0902 \u0939\u0948\u0902\u0964',
  lib_p:'\u091c\u094d\u091e\u093e\u0928\u0915\u094b\u0937 \u092e\u0947\u0902 \u0938\u092e\u0938\u094d\u092f\u093e\u090f\u0901 \u0926\u0947\u0916\u0947\u0902\u0964',lib_search:'\u0928\u093e\u092e \u092f\u093e \u0932\u0915\u094d\u0937\u0923 \u0938\u0947 \u0916\u094b\u091c\u0947\u0902',all:'\u0938\u092d\u0940',lib_none:'\u0915\u0941\u091b \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964',
  no_cases:'\u0905\u092d\u0940 \u0915\u094b\u0908 \u0938\u0939\u0947\u091c\u093e \u092e\u093e\u092e\u0932\u093e \u0928\u0939\u0940\u0902\u0964 \u092e\u093e\u092e\u0932\u0947 \u0915\u0947\u0935\u0932 \u0907\u0938 \u092b\u094b\u0928 \u092a\u0930 \u0938\u0939\u0947\u091c\u0947 \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964',clear_cases:'\u092e\u0947\u0930\u0947 \u092e\u093e\u092e\u0932\u0947 \u0939\u091f\u093e\u090f\u0902',cases_note:'\u092e\u093e\u092e\u0932\u0947 \u0915\u0947\u0935\u0932 \u0907\u0938 \u0921\u093f\u0935\u093e\u0907\u0938 \u092a\u0930 \u0930\u0939\u0924\u0947 \u0939\u0948\u0902\u0964',clear_confirm:'\u0938\u092d\u0940 \u0938\u0939\u0947\u091c\u0947 \u092e\u093e\u092e\u0932\u0947 \u092e\u093f\u091f\u093e\u090f\u0902?',
@@ -1874,16 +1874,17 @@ hi:{
  var lang=function(){return SAVE.lang};
  function t(k){var d=I[SAVE.lang]||{};if(d[k]!=null)return d[k];var c=SAVE.tr[SAVE.lang+'|ui|'+k];if(c)return c;return I.en[k]!=null?I.en[k]:k}
  /* languages without a built-in screen text (Kannada, Telugu, Tamil) get it translated once, then saved on the device */
- var uiBusy={};
+ var uiBusy={},TRFAIL=0;
  function ensureUi(){
   var lg=SAVE.lang;if(lg==='en'||uiBusy[lg])return;
   var have=I[lg]||{},keys=Object.keys(I.en).filter(function(k){return have[k]==null&&!SAVE.tr[lg+'|ui|'+k]});
   if(!keys.length)return;uiBusy[lg]=1;
   var batches=[];for(var i=0;i<keys.length;i+=40)batches.push(keys.slice(i,i+40));var left=batches.length;
+  var failed=0;
   batches.forEach(function(b){
    post('/translate',{lang:lg,labels:b.map(function(k){return I.en[k]})},45000,function(ok,d){
-    if(ok&&d.labels&&d.labels.length===b.length){b.forEach(function(k,j){SAVE.tr[lg+'|ui|'+k]=d.labels[j]});persist()}
-    if(--left===0){delete uiBusy[lg];render()}
+    if(ok&&d.labels&&d.labels.length===b.length){b.forEach(function(k,j){SAVE.tr[lg+'|ui|'+k]=d.labels[j]});persist()}else failed=1;
+    if(--left===0){if(failed){setTimeout(function(){delete uiBusy[lg]},60000)}else delete uiBusy[lg];render()}
    });
   });
  }
@@ -1958,7 +1959,7 @@ hi:{
   batches.forEach(function(b){
    post('/translate',{lang:lg,labels:b},45000,function(ok,d){
     if(ok&&d&&d.labels&&d.labels.length===b.length){b.forEach(function(s,j){SAVE.tr[lg+'|'+s]=d.labels[j]});persist()}
-    if(--left===0){delete pendingTr[key];render()}
+    if(--left===0){var k2=key;setTimeout(function(){delete pendingTr[k2]},b&&SAVE.tr[lg+'|'+b[0]]?0:60000);render()}
    });
   });
  }
@@ -2039,7 +2040,7 @@ hi:{
   var P=pool();
   var body={seg:S.seg,subject:S.subject||(S.crop?S.crop.n:''),part:S.part,lang:SAVE.lang,
    signs:ticked.map(function(tg){return PK.label(S.seg,tg)}),text:S.text.trim(),context:ctxLines(),images:S.photos.slice(),
-   candidates:P.map(function(e){return {id:e.id,n:e.n,k:e.k,d:e.d.slice(0,300)}})};
+   candidates:P.map(function(e){return {id:e.id,n:e.n,k:e.k,d:e.d.slice(0,300),f:(e.o?'reportable':'')+(e.z?(e.o?', ':'')+'zoonotic':'')}})};
   post('/identify',body,60000,function(ok,d,code){
    if(!S.res||S.view!=='result')return;
    if(ok){S.res.ai=d;S.res.aiState='ok'}
@@ -2060,12 +2061,13 @@ hi:{
  }
  function ensureEntryTr(){
   if(SAVE.lang==='en'||!S.res)return;
+  if(TRFAIL&&Date.now()-TRFAIL<60000)return;
   var lg=SAVE.lang,items=[];
   S.res.final.forEach(function(o){var e=o.e,k=lg+'|'+e.g+':'+e.id;if(!SAVE.tr[k]&&!pendingTr[k]){pendingTr[k]=1;items.push({id:e.g+':'+e.id,n:e.n,d:e.d,now:e.now,no:e.no,vet:e.vet||'',prev:e.prev,diff:e.diff||''})}});
   if(!items.length)return;
   post('/translate',{lang:lg,items:items},50000,function(ok,d){
    items.forEach(function(i){delete pendingTr[lg+'|'+i.id]});
-   if(ok&&d.items){d.items.forEach(function(i){SAVE.tr[lg+'|'+i.id]=i});persist()}
+   if(ok&&d.items){d.items.forEach(function(i){SAVE.tr[lg+'|'+i.id]=i});persist();TRFAIL=0}else TRFAIL=Date.now();
    render();
   });
  }
@@ -2206,7 +2208,7 @@ hi:{
   var e=o.e,et=entryText(e),both=o.ai!=null&&o.local>0,b=bandOf(o.score,both),sg=o.hits&&o.hits.length?o.hits.map(function(tg){return x(PK.label(S.seg,tg))}):[];
   var h='<article class="match m-'+b+(e.l===2?' red':'')+'"><header><div><span class="rk">'+(i+1)+'</span><h3>'+esc(et.n)+'</h3></div><span class="band b-'+b+'">'+esc(t('b_'+b))+'</span></header>';
   h+='<div class="meter"><i style="width:'+Math.max(8,Math.round(o.score*100))+'%"></i></div><div class="tags">'+(e.o?'<span class="pill red">'+esc(t('reportable'))+'</span>':'')+(e.z?'<span class="pill amber">'+esc(t('zoonotic'))+'</span>':'')+(e.l===2?'<span class="pill red">'+esc(t('urgent'))+'</span>':'')+'<span class="pill">'+esc(kindName(e.k))+'</span></div>';
-  if(et.wait&&SAVE.lang!=='en')h+='<div class="status"><i class="spin"></i>'+esc(t('translating'))+'</div>';
+  if(et.wait&&SAVE.lang!=='en')h+=TRFAIL?'<div class="status warn">'+esc(t('tr_fail'))+' <button class="lnk" data-act="retrytr">'+esc(t('retry'))+'</button></div>':'<div class="status"><i class="spin"></i>'+esc(t('translating'))+'</div>';
   h+='<p>'+esc(et.d)+'</p>';
   var why=[];if(o.aiWhy)why.push(o.aiWhy);if(o.seen)why.push(t('seen')+': '+o.seen);if(sg.length)why.push(t('matches_signs')+': '+sg.slice(0,6).join('; '));
   if(why.length)h+='<div class="why"><b>'+esc(t('why_h'))+'</b>'+why.map(function(w){return '<p>'+esc(w)+'</p>'}).join('')+'</div>';
@@ -2334,6 +2336,7 @@ hi:{
    case 'suggest':S.text=document.getElementById('say').value;suggestTags(S.seg,S.text).forEach(function(tg){S.signs[tg]=true});render();break;
    case 'run':S.text=(document.getElementById('say')||{value:S.text}).value;run();break;
    case 'again':resetCase();go('home');break;
+   case 'retrytr':TRFAIL=0;ensureEntryTr();render();break;
    case 'toggleen':S.showEn=!S.showEn;render();break;
    case 'share':var tx=shareText();if(navigator.share){navigator.share({text:tx}).catch(function(){})}else window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener');break;
    case 'fa':S.faSel=S.faSel===v?'':v;render();break;

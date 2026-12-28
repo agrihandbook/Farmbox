@@ -6,6 +6,7 @@ globalThis.fetch=async(url,init)=>{
   const body=JSON.parse(init.body),text=body.contents[0].parts[0].text;
   globalThis.__lastPrompt=text;
   let out;
+  if(process.env.TRFAIL&&/Translate/.test(text))return new Response('{"error":{"status":"UNAVAILABLE","message":"busy"}}',{status:503});
   if(/Translate this farm health advice/.test(text)){const j=JSON.parse(text.slice(text.indexOf('{"items"')));out={items:j.items.map(i=>({...i,n:'['+(/Hindi/.test(text)?'hi':'xx')+'] '+i.n,d:'[tr] '+i.d}))}}
   else if(/Translate these short labels/.test(text)){const j=JSON.parse(text.slice(text.indexOf('{"labels"')));out={labels:j.labels.map(s=>'~'+s)}}
   else{const m=[...text.matchAll(/^(\d+)\. (.+?) \[/gm)];const pick=(re)=>{const x=m.find(a=>re.test(a[2]));return x?+x[1]:1};
