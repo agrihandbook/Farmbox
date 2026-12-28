@@ -10,3 +10,5 @@ GEMINI_MODELS = "gemini-flash-latest,gemini-3.5-flash,gemini-flash-lite-latest"
 ALLOWED_ORIGINS = "https://app.agrihandbook.com,https://www.agrihandbook.com,https://agrihandbook.com"
 # The weather service answers the same sites, plus local test pages on this port (public weather data only).
 WX_ALLOWED_ORIGINS = "https://app.agrihandbook.com,https://www.agrihandbook.com,https://agrihandbook.com,http://127.0.0.1:8791,http://localhost:8791"
+# Protect (crop, livestock, fish and bee health) answers the same sites, plus a local test page on this port.
+PROTECT_ALLOWED_ORIGINS = "https://app.agrihandbook.com,https://www.agrihandbook.com,https://agrihandbook.com,http://127.0.0.1:8792,http://localhost:8792"

@@ -1,4 +1,5 @@
 import { handleWx } from './wx.js';
+import { handleProtect } from './protect.js';
 
 /* Farm Box photo reader and weather service.
    POST /identify  {images:[dataURL, up to 3] | image:dataURL, item, part?, symptoms?:[text], candidates:[{n,k,s,a}]}
@@ -248,6 +249,7 @@ export default {
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
     const { h, ok } = corsHeaders(origin, env);
+    if (url.pathname.startsWith('/protect/')) return handleProtect(req, url, env);
     if (url.pathname.startsWith('/wx/')) {
       const w = corsHeaders(origin, env, 'WX_ALLOWED_ORIGINS');
       if (req.method === 'OPTIONS') return new Response(null, { status: w.ok ? 204 : 403, headers: w.h });
