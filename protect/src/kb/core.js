@@ -44,11 +44,12 @@
   opt=opt||{};var out=[],set={};ticked.forEach(function(t){set[t]=1});
   if(!ticked.length)return out;
   PK.pool(seg,opt.crop).forEach(function(e){
-   var hit=0,keyHit=0,hits=[];
-   e.st.forEach(function(t){if(set[t]){hit+=e.sw[t];hits.push(t);if(e.sw[t]>=2)keyHit++}});
+   var hit=0,keyHit=0,hits=[],top=0;
+   e.st.forEach(function(t){if(set[t]){hit+=e.sw[t];hits.push(t);if(e.sw[t]>=2)keyHit++;if(e.sw[t]>top)top=e.sw[t]}});
    if(!hit)return;
    var cover=hit/e.sum,explain=hits.length/ticked.length;
-   var score=0.6*cover+0.4*explain+0.05*keyHit;
+   /* coverage of the sheet, how much of what was ticked it explains, and a bonus when a hallmark sign (weight 4 or 5) is ticked */
+   var score=0.5*cover+0.4*explain+0.04*keyHit+(top>=4?0.08*(top-3):0);
    out.push({e:e,score:score,hits:hits,cover:cover,explain:explain});
   });
   out.sort(function(a,b){return b.score-a.score||b.e.l-a.e.l});

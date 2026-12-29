@@ -210,7 +210,7 @@
   if(r.final[0]&&r.final[0].e.l===2)lvl=2;
   if(r.ai&&r.ai.urgency==='emergency'&&r.final.length)lvl=2;else if(r.ai&&r.ai.urgency==='soon'&&lvl<1)lvl=1;
   if(redFlags().length&&S.seg!=='plant')lvl=Math.max(lvl,2);
-  if(PK.ruleOut&&PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id})).length&&lvl<1)lvl=1;
+  if(PK.ruleOut&&PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'').length&&lvl<1)lvl=1;
   if(S.seg==='plant')lvl=Math.min(lvl,1);
   r.urgency=lvl;
  }
@@ -341,7 +341,7 @@
    var top=r.final[0],steps=top&&top.e.l===2?entryText(top.e).now.slice(0,3):[];
    h+='<div class="emerg"><div class="em-h">'+ic('alert',24)+'<b>'+esc(t('em_h'))+'</b></div><p>'+esc(S.seg==='plant'?t('em_plant'):t('em_p'))+'</p>'+(S.seg!=='plant'?(steps.length?'<p class="em-s">'+esc(t('em_first'))+'</p><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>':'')+'<button class="btn red" data-act="go" data-v="firstaid">'+esc(t('firstaid'))+'</button>':'')+'</div>';
   }else if(urg===1)h+='<div class="soon">'+ic('clock',18)+' '+esc(t('soon_p'))+'</div>';
-  var roTop=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}));
+  var roTop=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'');
   if(roTop.length)h+='<div class="notif"><b>'+esc(t('ro_h'))+':</b> '+esc(roTop.map(function(z){return entryText(z.e).n}).join(', '))+'. '+esc(t('ro_short'))+'</div>';
   if(r.final.slice(0,2).some(function(o){return o.e.o}))h+='<div class="notif"><b>'+esc(t('notif_h'))+'</b> '+esc(t('notif_p'))+'</div>';
   if(r.final.slice(0,2).some(function(o){return o.e.z}))h+='<div class="zoo"><b>'+esc(t('zoo_h'))+'</b> '+esc(t('zoo_p'))+'</div>';
@@ -354,7 +354,7 @@
   if(!r.final.length){
    h+='<div class="card"><h3>'+esc(t('none_h'))+'</h3><p>'+esc(r.ai&&r.ai.guess?t('none_guess')+' '+r.ai.guess+'. ':'')+esc(t('none_p'))+'</p></div>';
   }
-  var ro=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}));
+  var ro=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'');
   var roH='';ro.forEach(function(ro1){var e=ro1.e,et=entryText(e),keys=e.st.filter(function(tg){return e.sw[tg]>=3}).slice(0,4).map(function(tg){return x(PK.label(S.seg,tg))});
    roH+='<article class="ruleout"><header>'+ic('alert',18)+'<b>'+esc(t('ro_h'))+': '+esc(et.n)+'</b></header><div class="tags">'+(e.o?'<span class="pill red">'+esc(t('reportable'))+'</span>':'')+(e.z?'<span class="pill amber">'+esc(t('zoonotic'))+'</span>':'')+'</div><p>'+esc(t('ro_p'))+'</p>'+(keys.length?'<p><b>'+esc(t('ro_check'))+':</b> '+esc(keys.join('; '))+'</p>':'')+(et.diff?'<p class="muted sm">'+esc(et.diff)+'</p>':'')+'<button class="lnk" data-act="openro" data-id="'+e.id+'">'+esc(t('ro_more'))+'</button></article>'});
   r.final.forEach(function(o,i){h+=matchCard(o,i);if(i===0)h+=roH});

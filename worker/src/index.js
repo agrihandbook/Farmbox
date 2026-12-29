@@ -61,6 +61,21 @@ function withCommon(list) {
   return list.concat(extra);
 }
 
+
+/* added to these crops' lists when missing, so the reader can name them */
+const CROP_EXTRA = [
+  { when: /tomato|potato|brinjal|eggplant|aubergine/i, list: [
+    { n: 'Tomato leaf miner (Tuta absoluta)', k: 'Pest', s: 'Wide irregular blotch mines: white, papery, see-through patches with dark frass inside, leaflets drying or folding; holes in the growing tip, stems and fruit (pinholes near the stalk)', a: 'Remove and destroy mined leaves and bored fruit in a closed bag, Tuta pheromone traps, insect net in nurseries and polyhouses, neem or Bt on young caterpillars, a registered insecticide rotated by group if damage rises' },
+    { n: 'Serpentine leaf miner (Liriomyza)', k: 'Pest', s: 'Thin winding snake-like white trails of even width with a fine dark line of frass, many tiny pale feeding punctures, on leaves only', a: 'Remove mined leaves, yellow sticky traps, neem seed kernel extract, protect natural enemies' },
+  ] },
+];
+function withCropExtra(list, item) {
+  const key = v => String(v || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  const have = list.map(c => key(c.n));
+  const extra = CROP_EXTRA.filter(r => r.when.test(item || '')).flatMap(r => r.list).filter(c => !have.some(h => h.includes(key(c.n).split(' ').slice(0, 2).join(' '))));
+  return list.concat(extra);
+}
+
 function clean(v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); }
 
 /* field rules that separate look-alike problems on particular crops */
@@ -72,6 +87,7 @@ const FIELD_RULES = [
     '  3. mites (yellow or broad mite): leaves curling DOWNWARD, thick, glossy, leathery and brittle with a narrow strap-like tip and copper sheen underneath, and NO mosaic or blistering;',
     '  4. mixed signs are common; name the one the photo supports most and mention the other. Puckered, blistered or mosaic young leaves should never be put down to mites alone.',
   ] },
+  { when: /tomato|potato|brinjal|eggplant|aubergine/i, rule: ['Field rule for leaf mines on tomato, potato and brinjal. Look closely at the shape of every mine:', '  1. TOMATO LEAF MINER (Tuta absoluta): wide, irregular BLOTCH mines, i.e. patches where the leaf is white or pale, papery and see-through (the green tissue is eaten from inside, leaving the two skins), often with dark grains of frass inside; blotches join and leaflets dry or fold; also holes or tunnels in the growing tip, stems or fruit (pinholes near the stalk). On tomato, blotch mines like this mean Tuta absoluta, even when there are also many small pale spots.', '  2. SERPENTINE LEAF MINER (Liriomyza): THIN, winding, snake-like trails of even width that slowly widen, with a fine dark line of frass along the trail; plus many tiny pale feeding punctures; never in fruit or stems.', '  3. Do not call blotch mines thrips, mites, spray burn or a leaf spot disease: thrips and mites give silvery streaks or fine stippling on the surface, not hollow see-through patches; leaf spots have rings or a coloured margin and are not hollow.', '  4. When the photo shows white papery patches on tomato leaves, name Tuta absoluta first unless the mines are clearly thin winding trails.'] },
   { when: /tomato|brinjal|eggplant|aubergine/i, rule: [
     'Field rule for tomato and brinjal:',
     '  - upward rolling of young leaves with yellow margins and stunting, whitefly present: leaf curl virus; mosaic, blistering or fern-like narrow leaves: mosaic virus;',
@@ -184,9 +200,9 @@ async function identify(req, env, headers) {
   const item = clean(body.item, 80);
   const part = clean(body.part, 40);
   const symptoms = (Array.isArray(body.symptoms) ? body.symptoms : []).slice(0, 20).map(s => clean(s, 80)).filter(Boolean);
-  const candidates = withCommon((Array.isArray(body.candidates) ? body.candidates : []).slice(0, 60).map(c => ({
+  const candidates = withCommon(withCropExtra((Array.isArray(body.candidates) ? body.candidates : []).slice(0, 60).map(c => ({
     n: clean(c && c.n, 80), k: clean(c && c.k, 20), s: clean(c && c.s, 400), a: clean(c && c.a, 400),
-  })).filter(c => c.n));
+  })).filter(c => c.n), item));
 
   const parts = [{ text: buildPrompt(item, part, symptoms, candidates) }]
     .concat(images.map(d => ({ inline_data: { mime_type: d.mime, data: d.data } })));
