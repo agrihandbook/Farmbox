@@ -10,10 +10,13 @@ const C=[
  ['fish','surface floating many','lowdo',1],['fish','ulcer many coldsnap','eus',1],['fish','whitespots rubbing','ich',1],['fish','whitespot redbody lethargic','wssv',1],['fish','lice rubbing','argulus',1],
  ['bee','ropy sunken patchy','afb',1],['bee','sacs patchy absconded','tsb',1],['bee','varroa deformed','varroa',1],['bee','webs','waxmoth',1],['bee','deadfront nofly aggressive','pesticide',1],
  ['silk','swollen wander','grasserie',1],['silk','soft offleaf','flacherie',1],
- ['plant','interveinal yellow_young','fe_def',2],['plant','blossomend','ca_def',1],['plant','galls stunt','nematode',1],['plant','crinkle curl stunt whitefly','virus',1],['plant','powder','powdery',1],['plant','rust','rust',1],['plant','wiltperm vascular','fusarium',2],['plant','wiltperm vascular ooze','bwilt',2],['plant','damping','damping',1],['plant','speckle web','mites',1],['plant','aphids curl honeydew','aphids',1],['plant','mealy honeydew ants','mealybug',1],['plant','caterpillar holes','faw',3],['plant','termite','termite',1],['plant','downy yellow_old','downy',1],['plant','mine','leafminer',1]];
-const CROP={faw:'cereal',rust:'cereal',termite:'cane',mites:'solanum',aphids:'solanum',fusarium:'solanum',bwilt:'solanum',downy:'cucurbit',powdery:'cucurbit'};
+ ['plant','interveinal yellow_young','fe_def',2],['plant','blossomend','ca_def',1],['plant','galls stunt','nematode',1],['plant','crinkle curl stunt whitefly','virus',1],['plant','powder','powdery',1],['plant','rust','rust',1],['plant','wiltperm vascular','fusarium',2],['plant','wiltperm vascular ooze','bwilt',2],['plant','damping','damping',1],['plant','speckle web','mites',1],['plant','aphids curl honeydew','aphids',1],['plant','mealy honeydew ants','mealybug',1],['plant','caterpillar holes','faw',3],['plant','termite','termite',1],['plant','downy yellow_old','downy',1],['plant','mine','leafminer',1],['plant','mine speckle','leafminer',1],['plant','blotch frassmine','tuta',1],['plant','blotch frassmine pinhole stemmine','tuta',1],['plant','blotch speckle','tuta',2]];
+const CROP={tuta:'solanum',faw:'cereal',rust:'cereal',termite:'cane',mites:'solanum',aphids:'solanum',fusarium:'solanum',bwilt:'solanum',downy:'cucurbit',powdery:'cucurbit'};
 let bad=0;
 for(const [seg,tags,want,k] of C){const r=PK.match(seg,tags.split(' '),{crop:(CROP[want]||'')});const top=r.slice(0,k).map(x=>x.e.id);if(!top.includes(want)){bad++;console.log('MISS',seg,tags,'want',want,'got',r.slice(0,4).map(x=>x.e.id+':'+x.score.toFixed(2)).join(' '))}}
 // crop-group filtering: a cereal never gets a cucurbit-only sheet
 const r=PK.match('plant',['powder'],{crop:'cereal'});if(r.some(x=>x.e.seg&&x.e.seg.length&&!x.e.seg.includes('cereal'))){bad++;console.log('crop filter failed')}
-console.log(C.length+1,'cases,',bad,'failed');process.exit(bad?1:0);
+require('../src/kb/ruleout.js');
+if(!PK.ruleOut('plant',['leafminer','thrips'],'solanum').some(x=>x.e.id==='tuta')){bad++;console.log('tuta rule-out missing on tomato')}
+if(PK.ruleOut('plant',['leafminer'],'cucurbit').some(x=>x.e.id==='tuta')){bad++;console.log('tuta rule-out wrongly on cucurbit')}
+console.log(C.length+3,'cases,',bad,'failed');process.exit(bad?1:0);

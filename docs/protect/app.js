@@ -44,11 +44,12 @@
   opt=opt||{};var out=[],set={};ticked.forEach(function(t){set[t]=1});
   if(!ticked.length)return out;
   PK.pool(seg,opt.crop).forEach(function(e){
-   var hit=0,keyHit=0,hits=[];
-   e.st.forEach(function(t){if(set[t]){hit+=e.sw[t];hits.push(t);if(e.sw[t]>=2)keyHit++}});
+   var hit=0,keyHit=0,hits=[],top=0;
+   e.st.forEach(function(t){if(set[t]){hit+=e.sw[t];hits.push(t);if(e.sw[t]>=2)keyHit++;if(e.sw[t]>top)top=e.sw[t]}});
    if(!hit)return;
    var cover=hit/e.sum,explain=hits.length/ticked.length;
-   var score=0.6*cover+0.4*explain+0.05*keyHit;
+   /* coverage of the sheet, how much of what was ticked it explains, and a bonus when a hallmark sign (weight 4 or 5) is ticked */
+   var score=0.5*cover+0.4*explain+0.04*keyHit+(top>=4?0.08*(top-3):0);
    out.push({e:e,score:score,hits:hits,cover:cover,explain:explain});
   });
   out.sort(function(a,b){return b.score-a.score||b.e.l-a.e.l});
@@ -1187,9 +1188,9 @@
  var PK=(typeof window!=='undefined'?window:globalThis).PK||require('./core.js');
  PK.SEGS.plant={name:'Crops and trees',ic:'leaf'};
  PK.signs('plant',
- 'On the leaves: yellow_old=Older (lower) leaves turning yellow; yellow_young=Youngest leaves pale or yellow; interveinal=Yellow between the veins, veins stay green; pale_all=Whole plant pale green; spots=Spots or patches; rings=Spots with rings (target pattern); waterspot=Water-soaked or greasy patches; holes=Holes or chewed edges; mine=Winding white tunnels in the leaf; curl=Leaves curling, cupping or rolling; crinkle=Crinkled, puckered or mosaic pattern; powder=White powder on the leaf; downy=Grey or purple fuzz under the leaf; rust=Orange or brown powdery pustules; scorch=Dry brown edges or tips; honeydew=Sticky shine or black sooty coating; speckle=Fine pale speckles or silvering; web=Fine webbing; redpurple=Red or purple colour||'+
+ 'On the leaves: yellow_old=Older (lower) leaves turning yellow; yellow_young=Youngest leaves pale or yellow; interveinal=Yellow between the veins, veins stay green; pale_all=Whole plant pale green; spots=Spots or patches; rings=Spots with rings (target pattern); waterspot=Water-soaked or greasy patches; holes=Holes or chewed edges; mine=Thin winding (snake-like) white trails in the leaf; blotch=Irregular patches (blotches) of papery, see-through leaf; frassmine=Dark grains of droppings (frass) inside the mines; webtip=Growing tip or leaves webbed or folded with droppings; curl=Leaves curling, cupping or rolling; crinkle=Crinkled, puckered or mosaic pattern; powder=White powder on the leaf; downy=Grey or purple fuzz under the leaf; rust=Orange or brown powdery pustules; scorch=Dry brown edges or tips; honeydew=Sticky shine or black sooty coating; speckle=Fine pale speckles or silvering; web=Fine webbing; redpurple=Red or purple colour||'+
  'On stems and roots: wilt=Wilts in the day, recovers at night; wiltperm=Whole plant wilts and dies; stunt=Stunted, slow growth; dieback=Tips or branches dying back; ooze=Gum, ooze or cankers on the stem; borehole=Holes in stem with sawdust or frass; collarrot=Rot or lesions at the base of the stem; damping=Seedlings collapsing; cut=Plants cut off at the base; galls=Knots or galls on roots; rootrot=Brown or rotten roots; patchy=Damage in patches in the field; vascular=Brown streaks inside the cut stem||'+
- 'Flowers, fruit and grain: fruitrot=Fruit rotting; fruitholes=Holes or grubs in fruit; fruitspots=Spots, scabs or sunken patches on fruit; fruitdrop=Flowers or young fruit dropping; crack=Fruit cracking or splitting; blossomend=Dark sunken patch at the fruit tip; deformed=Misshapen fruit or leaves; whiteear=White, empty or chaffy ears and panicles; mouldgrain=Mouldy or discoloured grain; poorset=Many flowers but poor fruit set||'+
+ 'Flowers, fruit and grain: fruitrot=Fruit rotting; fruitholes=Holes or grubs in fruit; pinhole=Tiny pinholes on fruit, often near the stalk; stemmine=Mines or holes in the stem or growing tip; fruitspots=Spots, scabs or sunken patches on fruit; fruitdrop=Flowers or young fruit dropping; crack=Fruit cracking or splitting; blossomend=Dark sunken patch at the fruit tip; deformed=Misshapen fruit or leaves; whiteear=White, empty or chaffy ears and panicles; mouldgrain=Mouldy or discoloured grain; poorset=Many flowers but poor fruit set||'+
  'Insects and animals you can see: aphids=Clusters of small soft insects; whitefly=Tiny white flies under leaves; caterpillar=Caterpillars or droppings; beetle=Beetles or fat grubs in the soil; mealy=White cottony masses; scale=Hard brown bumps on stems or fruit; ants=Ants climbing the plant; hopper=Small jumping hoppers; termite=Termites or mud tubes; rodent=Rat, bird, monkey or animal damage; snail=Slime trails, snails or slugs||'+
  'Special problems: bolting=Flowering too early (bolting) or small premature heads; lodged=Crop fallen over; redleaf=Leaves turning red early; budrot=Bud or spear leaf rotting with a foul smell; lowquality=Low oil, low quality or no flower buds; sunscald=White papery sun-scorched patch; capmould=Mould, bubbles or patches on mushroom cap or bed; flies=Small flies around the beds; turfpatch=Brown or straw-coloured patches in turf or lawn; leaffold=Leaves folded and glued with white streaks; bugs=Sucking bugs on shoots and ears');
  var ALL=[
@@ -1379,12 +1380,20 @@
   no:'Do not spray on hot days',
   prev:'Pruning, ants control, clean planting material',
   diff:'Mealybugs are soft and powdery.'},
- {id:'leafminer',n:'Leaf miner',k:'pest',s:'mine:5 speckle:1',l:0,
-  d:'White winding tunnels (mines) on leaves made by tiny larvae feeding inside the leaf.',
-  now:'Remove and burn badly mined leaves|Use yellow sticky traps for adults and neem seed kernel extract (5%)|Use a registered systemic insecticide only if the plant is young and the mining is heavy',
-  no:'Do not use broad-spectrum sprays that kill the parasitoids',
-  prev:'Clean nursery, removal of infested leaves, avoid heavy nitrogen',
-  diff:'Fungal leaf spots are not tunnel-like.'},
+ {id:'leafminer',n:'Serpentine leaf miner (Liriomyza)',k:'pest',s:'mine:5 speckle:2',l:0,alt:'American serpentine leaf miner|Liriomyza trifolii',
+  d:'Larvae of a tiny yellow-and-black fly feed inside the leaf and leave a THIN, WINDING, snake-like white trail that slowly gets wider. A fine dark line of droppings runs along the trail. The adult female also makes many tiny pale feeding punctures on the leaf. It mines leaves only, never the fruit or stem. Common on tomato, beans, cucurbits, chrysanthemum, gerbera and many vegetables.',
+  now:'Pick off and destroy badly mined leaves|Yellow sticky traps for the adult flies|Spray neem seed kernel extract (5%) or neem oil on young leaves|Use a registered systemic insecticide only if young plants are heavily mined, following the label',
+  no:'Do not use broad-spectrum sprays again and again: they kill the small wasps that control this pest',
+  prev:'Raise clean seedlings under insect net|Remove weeds and crop residue|Avoid excess nitrogen',
+  diff:'Serpentine leaf miner: thin wandering trails that do not open into wide blotches, on leaves only. Tomato leaf miner (Tuta absoluta): wide, irregular, papery see-through BLOTCHES with dark droppings piled inside, plus holes in fruit, stems and the growing tip. On tomato, blotch mines mean Tuta.'},
+ {id:'tuta',n:'Tomato leaf miner (Tuta absoluta)',k:'pest',s:'blotch:5 frassmine:4 pinhole:3 stemmine:3 webtip:2 caterpillar:1 mine:1 fruitholes:1',seg:'solanum rootbulb',l:1,
+  alt:'South American tomato pinworm|Tuta|Tomato pinworm|Phthorimaea absoluta',
+  d:'A small moth whose caterpillars eat inside tomato leaves and make wide, IRREGULAR BLOTCH mines: patches of leaf turn white, papery and see-through, with dark droppings inside. Mines join up and leaves dry out. Caterpillars also bore into the growing tip, stems and fruit, leaving pinholes, often near the stalk, and rot. Caterpillars are cream to greenish or pinkish, up to 8 mm, with a dark band behind the head. Adults are grey-brown moths about 6 mm long that fly at dawn and dusk. It spreads fast and can destroy a tomato crop. It also attacks potato, brinjal and nightshade weeds. It has spread across India since 2014.',
+  now:'Pick and destroy all mined leaves, damaged tips and infested fruit in a closed bag, then bury or burn them. Do not leave them in the field|Hang Tuta pheromone traps: 2 to 4 per acre to watch for the moth, or 15 to 20 per acre for mass trapping, and change the lure as the label says|In a polyhouse, use 40 to 50 mesh insect net on vents, a double door, and light or water traps|Spray neem seed kernel extract (5%) or Bacillus thuringiensis while caterpillars are small, and release egg parasitoids (Trichogramma) where available|If damage keeps rising, spray an insecticide registered for Tuta on tomato in India, as your agriculture officer or KVK advises. Rotate products from different groups and keep to the waiting period before harvest|After harvest, uproot and destroy the old crop and remove nightshade weeds',
+  no:'Do not spray the same insecticide again and again: Tuta quickly becomes resistant|Do not leave infested plant waste or culled fruit lying in or near the field|Do not bring seedlings from an infested nursery|Do not grow tomato after tomato without a break',
+  vet:'Tell your agriculture officer or KVK the same week if mines are spreading or fruit is being bored. Early control saves the crop.',
+  prev:'Seedlings raised under insect net|Pheromone traps from transplanting|Crop rotation and a break between tomato crops|Remove nightshade weeds|Mulch, and keep field edges clean',
+  diff:'Tomato leaf miner (Tuta) makes wide papery BLOTCHES with dark droppings inside, and also bores fruit, stems and tips. Serpentine leaf miner (Liriomyza) makes only thin winding trails on leaves. Fruit borer (Helicoverpa) makes large round holes in fruit, not leaf mines.'},
  {id:'borer',n:'Stem and shoot borers',k:'pest',s:'borehole:5 dieback:4 wiltperm:2 whiteear:2 caterpillar:2',l:0,
   d:'Holes and frass in stems and shoots; central shoot of young plants dies ("dead heart") and ears turn white and chaffy (white ear), seen in rice, maize, sugarcane, sorghum, brinjal and tree crops.',
   now:'Remove and destroy dead hearts and bored shoots|Use pheromone traps and release Trichogramma egg parasitoids|Spray a registered insecticide (for example chlorantraniliprole or a granular product) at the threshold, directed at the base|Cut stubble and destroy residues after harvest',
@@ -1778,13 +1787,16 @@ PK.CROPGROUPS={solanum:"Brinjal, tomato, chilli, okra",cucurbit:"Gourds, melons,
   poultry:{ai:'ranikhet cholera heat coryza crd',ranikhet:'crd ib coryza ecoli heat botulism marek'},
   pig:{asf:'csf erysipelas heat pneumonia pigscour',csf:'erysipelas pneumonia pigscour'},
   fish:{wssv:'ahpnd wfs blackgill',eus:'aeromonas argulus'},
-  bee:{afb:'efb tsb chalk'}
+  bee:{afb:'efb tsb chalk'},
+  plant:{tuta:'leafminer thrips mites phyto leafspot hail snail g_fruit_borer'}
  };
- PK.ruleOut=function(seg,topIds){
+ PK.ruleOut=function(seg,topIds,group){
+  var allowed=null;if(seg==='plant'){allowed={};PK.pool('plant',group||'').forEach(function(e){allowed[e.id]=1})}
   var R=PK.RULEOUT[seg]||{},out=[];
   Object.keys(R).forEach(function(d){
    if(topIds.indexOf(d)>=0)return;
    var like=R[d].split(' '),hit=topIds.filter(function(i){return like.indexOf(i)>=0});
+   if(allowed&&!allowed[d])return;
    if(hit.length&&PK.byId[seg+':'+d])out.push({e:PK.byId[seg+':'+d],because:hit});
   });
   return out.slice(0,2);
@@ -2081,7 +2093,7 @@ hi:{
   if(r.final[0]&&r.final[0].e.l===2)lvl=2;
   if(r.ai&&r.ai.urgency==='emergency'&&r.final.length)lvl=2;else if(r.ai&&r.ai.urgency==='soon'&&lvl<1)lvl=1;
   if(redFlags().length&&S.seg!=='plant')lvl=Math.max(lvl,2);
-  if(PK.ruleOut&&PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id})).length&&lvl<1)lvl=1;
+  if(PK.ruleOut&&PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'').length&&lvl<1)lvl=1;
   if(S.seg==='plant')lvl=Math.min(lvl,1);
   r.urgency=lvl;
  }
@@ -2212,7 +2224,7 @@ hi:{
    var top=r.final[0],steps=top&&top.e.l===2?entryText(top.e).now.slice(0,3):[];
    h+='<div class="emerg"><div class="em-h">'+ic('alert',24)+'<b>'+esc(t('em_h'))+'</b></div><p>'+esc(S.seg==='plant'?t('em_plant'):t('em_p'))+'</p>'+(S.seg!=='plant'?(steps.length?'<p class="em-s">'+esc(t('em_first'))+'</p><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>':'')+'<button class="btn red" data-act="go" data-v="firstaid">'+esc(t('firstaid'))+'</button>':'')+'</div>';
   }else if(urg===1)h+='<div class="soon">'+ic('clock',18)+' '+esc(t('soon_p'))+'</div>';
-  var roTop=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}));
+  var roTop=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'');
   if(roTop.length)h+='<div class="notif"><b>'+esc(t('ro_h'))+':</b> '+esc(roTop.map(function(z){return entryText(z.e).n}).join(', '))+'. '+esc(t('ro_short'))+'</div>';
   if(r.final.slice(0,2).some(function(o){return o.e.o}))h+='<div class="notif"><b>'+esc(t('notif_h'))+'</b> '+esc(t('notif_p'))+'</div>';
   if(r.final.slice(0,2).some(function(o){return o.e.z}))h+='<div class="zoo"><b>'+esc(t('zoo_h'))+'</b> '+esc(t('zoo_p'))+'</div>';
@@ -2225,7 +2237,7 @@ hi:{
   if(!r.final.length){
    h+='<div class="card"><h3>'+esc(t('none_h'))+'</h3><p>'+esc(r.ai&&r.ai.guess?t('none_guess')+' '+r.ai.guess+'. ':'')+esc(t('none_p'))+'</p></div>';
   }
-  var ro=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}));
+  var ro=PK.ruleOut(S.seg,r.final.map(function(o){return o.e.id}),S.crop?S.crop.g:'');
   var roH='';ro.forEach(function(ro1){var e=ro1.e,et=entryText(e),keys=e.st.filter(function(tg){return e.sw[tg]>=3}).slice(0,4).map(function(tg){return x(PK.label(S.seg,tg))});
    roH+='<article class="ruleout"><header>'+ic('alert',18)+'<b>'+esc(t('ro_h'))+': '+esc(et.n)+'</b></header><div class="tags">'+(e.o?'<span class="pill red">'+esc(t('reportable'))+'</span>':'')+(e.z?'<span class="pill amber">'+esc(t('zoonotic'))+'</span>':'')+'</div><p>'+esc(t('ro_p'))+'</p>'+(keys.length?'<p><b>'+esc(t('ro_check'))+':</b> '+esc(keys.join('; '))+'</p>':'')+(et.diff?'<p class="muted sm">'+esc(et.diff)+'</p>':'')+'<button class="lnk" data-act="openro" data-id="'+e.id+'">'+esc(t('ro_more'))+'</button></article>'});
   r.final.forEach(function(o,i){h+=matchCard(o,i);if(i===0)h+=roH});

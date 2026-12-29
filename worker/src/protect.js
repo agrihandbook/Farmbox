@@ -140,6 +140,15 @@ const ID_SCHEMA = {
   required: ['quality', 'observed', 'urgency', 'matches', 'summary'],
 };
 
+
+const PLANT_RULES = [
+  { when: /tomato|potato|brinjal|eggplant|aubergine|capsicum|chilli/i, rule: ['Field rule for leaf mines on tomato, potato and brinjal. Look closely at the shape of every mine:',
+    '  1. TOMATO LEAF MINER (Tuta absoluta): wide, irregular BLOTCH mines, i.e. patches where the leaf is white or pale, papery and see-through (the green tissue is eaten from inside, leaving the two skins), often with dark grains of frass inside; blotches join and leaflets dry or fold; also holes or tunnels in the growing tip, stems or fruit (pinholes near the stalk). On tomato, blotch mines like this mean Tuta absoluta, even when there are also many small pale spots.',
+    '  2. SERPENTINE LEAF MINER (Liriomyza): THIN, winding, snake-like trails of even width that slowly widen, with a fine dark line of frass along the trail; plus many tiny pale feeding punctures; never in fruit or stems.',
+    '  3. Do not call blotch mines thrips, mites, spray burn or a leaf spot disease: thrips and mites give silvery streaks or fine stippling on the surface, not hollow see-through patches; leaf spots have rings or a coloured margin and are not hollow.',
+    '  4. When the photo shows white papery patches on tomato leaves, name Tuta absoluta first unless the mines are clearly thin winding trails.'] },
+];
+const plantRules = b => b.seg === 'plant' ? PLANT_RULES.filter(r => r.when.test(b.subject || '')).flatMap(r => r.rule) : [];
 function buildIdPrompt(b, hasImages) {
   const animal = b.seg !== 'plant';
   const lines = [
@@ -152,6 +161,7 @@ function buildIdPrompt(b, hasImages) {
     b.text ? `The farmer says: "${b.text}"` : '',
     b.context.length ? `Other facts: ${b.context.join('; ')}.` : '',
     hasImages ? 'Look carefully at every photo like a field officer or vet: colour, lesions, swelling, posture, discharges, parasites, and the surroundings.' : 'There are no photos: reason only from the signs and facts.',
+    ...plantRules(b),
     'Compare with this list of known problems (id. name [kind] - how it looks):',
     b.candidates.map((c, i) => `${i + 1}. ${c.n} [${c.k}${c.f ? ', ' + c.f : ''}] - ${c.d}`).join('\n'),
     'Rules:',
