@@ -134,3 +134,4 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .nav button:focus-visible,.btn:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (min-width:760px){.main{padding:18px 18px}.hero h1{font-size:32px}}
 @media print{.nav,.top,.bar{display:none}}
+.ruleout{background:#fff6f5;border:1.5px solid #f1b8b1;border-radius:16px;padding:12px 14px;margin:12px 0}.ruleout header{display:flex;align-items:center;gap:8px;color:#7c261d;margin-bottom:6px}.ruleout p{font-size:14px;color:var(--ink2);margin:4px 0}

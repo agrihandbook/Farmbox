@@ -20,4 +20,8 @@ for(const g in segs){const tags=new Set();(PK.SIGNS[g]||[]).forEach(G=>G.t.forEa
  const used=new Set();segs[g].forEach(e=>e.st.forEach(t=>used.add(t)));[...tags].filter(t=>!used.has(t)).forEach(t=>console.log('note: unused tag',g,t));
 }
 console.log(Object.keys(segs).map(g=>g+' '+segs[g].length).join(', '),'| total',PK.E.length,'| problems',bad);
-process.exit(bad?1:0);
+if(bad)process.exit(1);
+require(path.join(dir,'ruleout.js'));
+let rb=0;for(const g in PK.RULEOUT)for(const d in PK.RULEOUT[g]){if(!PK.byId[g+':'+d]){rb++;console.log('ERR ruleout unknown',g,d)}PK.RULEOUT[g][d].split(' ').forEach(i=>{if(!PK.byId[g+':'+i]){rb++;console.log('ERR ruleout look-alike unknown',g,i)}})}
+const t1=PK.ruleOut('cattle',['mange','ringworm','lice']).map(x=>x.e.id);if(!t1.includes('lsd')){rb++;console.log('ERR LSD not ruled out')}
+console.log('rule-out check',rb?'FAILED':'ok');if(rb)process.exit(1);
