@@ -93,6 +93,35 @@ async function runModels(env, parts, schema, budget, fast) {
   return { tried };
 }
 
+
+/* Diagnosis: the best model starts first; if it has not answered after HEDGE_MS a lighter model starts alongside it,
+   and a third one later. The first good answer wins, so one busy model does not use up the whole wait. */
+const HEDGE_MS = [0, 15_000, 28_000];
+function raceModels(env, parts, schema, budget) {
+  const list = (env.GEMINI_MODELS || 'gemini-flash-latest').split(',').map(s => s.trim()).filter(Boolean);
+  const lite = list.filter(m => /lite/.test(m)), rest = list.filter(m => !/lite/.test(m));
+  const order = [rest[0], lite[0], rest[1]].filter(Boolean).concat(list).filter((m, i, a) => m && a.indexOf(m) === i).slice(0, 3);
+  const start = Date.now(), tried = [];
+  return new Promise(resolve => {
+    let done = false, pending = order.length;
+    const timers = [];
+    const finish = v => { if (done) return; done = true; timers.forEach(clearTimeout); resolve(v); };
+    order.forEach((m, i) => {
+      timers.push(setTimeout(async () => {
+        if (done) return;
+        const left = budget - (Date.now() - start);
+        if (left < 4000) { tried.push({ model: m, status: 0, why: 'skipped, out of time' }); if (--pending === 0) finish({ tried }); return; }
+        try { const result = await askGemini(env, m, parts, schema, left); finish({ result, model: m }); }
+        catch (e) {
+          tried.push({ model: m, status: e.status || 0, why: e.name === 'AbortError' ? 'timed out' : (e.detail || e.message) });
+          if (--pending === 0) finish({ tried });
+        }
+      }, HEDGE_MS[i] || 0));
+    });
+    timers.push(setTimeout(() => finish({ tried: tried.concat([{ status: 0, why: 'out of time' }]) }), budget + 500));
+  });
+}
+
 /* ---------------- identify ---------------- */
 const ID_SCHEMA = {
   type: 'OBJECT',
@@ -167,7 +196,7 @@ async function identify(req, env, headers) {
   };
   if (!images.length && !b.signs.length && !b.text) return reply({ ok: false, error: 'nothing to read' }, 400, headers);
   const parts = [{ text: buildIdPrompt(b, images.length > 0) }].concat(images.map(d => ({ inline_data: { mime_type: d.mime, data: d.data } })));
-  const r = await runModels(env, parts, ID_SCHEMA, 54_000);
+  const r = await raceModels(env, parts, ID_SCHEMA, 54_000);
   if (!r.result) { console.log('gemini failed', JSON.stringify(r.tried)); return reply({ ok: false, error: 'reader unavailable', tried: r.tried }, 502, headers); }
   const seen = new Set();
   const matches = (r.result.matches || []).slice(0, 3).map(m => {
