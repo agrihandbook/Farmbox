@@ -1880,6 +1880,7 @@ hi:{
  var SEGORDER=['plant','cattle','smallrum','poultry','pig','fish','bee','silk'];
  var SEGCOL={plant:'#2b7a52',cattle:'#8a5a2b',smallrum:'#a0602f',poultry:'#c0762a',pig:'#b8566b',fish:'#2f7fb8',bee:'#c8973f',silk:'#6b5ca5'};
  var MAXP=3;
+ var LOGO='<svg class="ahmark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AgriHandbook"><defs><linearGradient id="agLgP" x1="0.15" x2="0.85" y1="0" y2="1"><stop offset="0" stop-color="#E5C07B"></stop><stop offset="1" stop-color="#C8973F"></stop></linearGradient></defs><rect fill="#0F2A21" height="120" rx="26" width="120"></rect><path d="M60 21 C78 36 91 51 91 67 C91 83 77 94 60 94 C43 94 29 83 29 67 C29 51 42 36 60 21 Z" fill="url(#agLgP)"></path><path d="M60 27 L60 103" opacity="0.9" stroke="#0F2A21" stroke-linecap="round" stroke-width="3.2"></path><path d="M60 47 L44 41" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path><path d="M60 47 L76 41" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path><path d="M60 63 L41 58" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path><path d="M60 63 L79 58" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path><path d="M60 79 L45 75" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path><path d="M60 79 L75 75" opacity="0.72" stroke="#0F2A21" stroke-linecap="round" stroke-width="2.3"></path></svg>';
  var POPULAR=['Paddy','Wheat','Maize','Tomato','Brinjal','Chilli','Okra','Potato','Onion','Cotton','Sugarcane','Groundnut','Soybean','Chickpea','Pigeonpea','Mustard','Banana','Mango','Coconut','Sweet orange','Grape','Cabbage','Cauliflower','Cucumber','Rose','Coffee','Tea','Turmeric'];
 
  /* ---------- saved data ---------- */
@@ -2126,7 +2127,7 @@ hi:{
  /* ---------- views ---------- */
  function topbar(){
   var back=S.view!=='home';
-  return '<header class="top"><div class="top-in">'+(back?'<button class="ibtn" data-act="home" aria-label="'+esc(t('home'))+'">'+ic('back',20)+'</button>':'<span class="mark" aria-hidden="true">'+ic('shield',22)+'</span>')+
+  return '<header class="top"><div class="top-in">'+(back?'<button class="ibtn" data-act="home" aria-label="'+esc(t('home'))+'">'+ic('back',20)+'</button>':'')+'<a class="logo" href="https://www.agrihandbook.com/" target="_blank" rel="noopener" aria-label="AgriHandbook">'+LOGO+'</a>'+
    '<div class="ttl"><b>AgriHandbook</b><span>Protect</span></div>'+
    '<label class="lang" aria-label="'+esc(t('language'))+'"><select data-act="lang">'+LANGS.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===SAVE.lang?' selected':'')+'>'+l[1]+'</option>'}).join('')+'</select></label></div></header>';
  }
