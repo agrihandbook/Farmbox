@@ -3,7 +3,7 @@
 import os, re, hashlib, shutil
 H = os.path.dirname(os.path.abspath(__file__)); S = H + '/src/'; OUT = os.path.join(H, '..', 'docs', 'protect')
 rd = lambda p: open(p, encoding='utf-8').read()
-KB = ['core','cattle','smallrum','poultry','pig','aqua','bee','plants-universal','plants-groups','plants-patch','crops','firstaid']
+KB = ['core','cattle','smallrum','poultry','pig','aqua','bee','plants-universal','plants-groups','plants-patch','crops','firstaid','ruleout']
 js = '\n'.join(rd(S + 'kb/%s.js' % k) for k in KB) + '\n' + rd(S + 'i18n.js') + '\n' + rd(S + 'app.js')
 css = rd(S + 'app.css')
 v = hashlib.sha1((js + css).encode()).hexdigest()[:8]
